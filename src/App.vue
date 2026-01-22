@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RouterView, useRoute } from 'vue-router';
+import { syncRef } from '@vueuse/core';
 import { NGlobalStyle, NMessageProvider, NNotificationProvider, darkTheme } from 'naive-ui';
 import { darkThemeOverrides, lightThemeOverrides } from './themes';
 import { layouts } from './layouts';
@@ -13,6 +14,18 @@ const theme = computed(() => (styleStore.isDarkTheme ? darkTheme : null));
 const themeOverrides = computed(() => (styleStore.isDarkTheme ? darkThemeOverrides : lightThemeOverrides));
 
 const { locale } = useI18n();
+
+// Set initial locale based on browser language or URL parameters before syncing with storage
+const browserLang = navigator.language.startsWith('zh') ? 'zh' : 'en';
+const urlParams = new URLSearchParams(window.location.search);
+const urlLang = urlParams.get('lang');
+
+// Set locale based on URL parameter first, then browser language, then stored preference
+if (urlLang && ['en', 'zh', 'de', 'es', 'fr', 'no', 'pt', 'ru', 'uk', 'vi'].includes(urlLang)) {
+  locale.value = urlLang;
+} else if (browserLang) {
+  locale.value = browserLang;
+}
 
 syncRef(
   locale,

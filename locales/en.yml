@@ -124,6 +124,21 @@ tools:
   bcrypt:
     title: Bcrypt
     description: Hash and compare text string using bcrypt. Bcrypt is a password-hashing function based on the Blowfish cipher.
+    hashCardTitle: Hash
+    yourStringLabel: 'Your string: '
+    yourStringPlaceholder: Your string to bcrypt...
+    saltCountLabel: 'Salt count: '
+    saltRoundsPlaceholder: Salt rounds...
+    copyHashButton: Copy hash
+    compareCardTitle: Compare string with hash
+    compareStringLabel: 'Your string: '
+    compareStringPlaceholder: Your string to compare...
+    compareHashLabel: 'Your hash: '
+    compareHashPlaceholder: Your hash to compare...
+    doTheyMatchLabel: 'Do they match ? '
+    yesAnswer: Yes
+    noAnswer: No
+    copyHashNotification: Hashed string copied to the clipboard
 
   crontab-generator:
     title: Crontab generator
@@ -316,6 +331,14 @@ tools:
   hash-text:
     title: Hash text
     description: 'Hash a text string using the function you need : MD5, SHA1, SHA256, SHA224, SHA512, SHA384, SHA3 or RIPEMD160'
+    inputLabel: 'Your text to hash: '
+    inputPlaceholder: 'Enter the string you want to hash...'
+    digestEncodingLabel: 'Digest encoding'
+    encodingOptions:
+      binary: 'Binary (base 2)'
+      hexadecimal: 'Hexadecimal (base 16)'
+      base64: 'Base64 (base 64)'
+      base64url: 'Base64url (base 64 safe URL characters)'
 
   json-to-toml:
     title: JSON to TOML
@@ -352,6 +375,22 @@ tools:
   uuid-generator:
     title: UUIDs generator
     description: A Universally Unique Identifier (UUID) is a 128-bit number used to identify information in computer systems. The number of possible UUIDs is 16^32, which is 2^128 or about 3.4x10^38 (which is a lot!).
+    versionLabel: UUID version
+    quantityLabel: Quantity
+    quantityPlaceholder: UUID quantity
+    namespaceLabel: Namespace
+    nameLabel: Name
+    namePlaceholder: Name
+    copyButton: Copy
+    refreshButton: Refresh
+    copyNotification: UUIDs copied to the clipboard
+    uuidsPlaceholder: Your uuids
+    invalidUuidMessage: Invalid UUID
+    namespaceOptions:
+      DNS: DNS
+      URL: URL
+      OID: OID
+      X500: X500
 
   ipv4-address-converter:
     title: IPv4 address converter
@@ -392,3 +431,16 @@ tools:
   text-to-binary:
     title: Text to ASCII binary
     description: Convert text to its ASCII binary representation and vice-versa.
+  image-url-to-base64:
+    title: Image URL to Base64
+    description: Convert image URL to Base64 encoding
+    label: Image URL address
+    placeholder: Enter image URL address
+    convert: Convert
+    copy: Copy
+    preview: Preview
+    resultLabel: Base64 encoding result
+    previewTitle: Image preview
+    previewAlt: Image preview
+    copied: Base64 encoding copied to clipboard
+    error: 'Error converting image URL to Base64: {error}'

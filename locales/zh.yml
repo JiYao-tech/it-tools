@@ -122,6 +122,21 @@ tools:
   bcrypt:
     title: 加密
     description: 使用bcrypt对文本字符串进行哈希和比较。Bcrypt是一个基于Blowfish密码的密码哈希函数。
+    hashCardTitle: 哈希
+    yourStringLabel: '您的字符串：'
+    yourStringPlaceholder: 输入您要加密的字符串...
+    saltCountLabel: '盐值计数：'
+    saltRoundsPlaceholder: 盐轮次...
+    copyHashButton: 复制哈希值
+    compareCardTitle: 将字符串与哈希值进行比较
+    compareStringLabel: '您的字符串：'
+    compareStringPlaceholder: 输入您要比较的字符串...
+    compareHashLabel: '您的哈希值：'
+    compareHashPlaceholder: 输入您要比较的哈希值...
+    doTheyMatchLabel: '是否匹配？'
+    yesAnswer: 是
+    noAnswer: 否
+    copyHashNotification: 哈希字符串已复制到剪贴板
 
   crontab-generator:
     title: Crontab 表达式生成
@@ -312,6 +327,14 @@ tools:
   hash-text:
     title: Hash 文本
     description: '使用所需的函数哈希文本字符串：MD5、SHA1、SHA256、SHA224、SHA512、SHA384、SHA3或RIPEMD160'
+    inputLabel: '您要哈希的文本：'
+    inputPlaceholder: '输入您要哈希的字符串...'
+    digestEncodingLabel: '摘要编码'
+    encodingOptions:
+      binary: '二进制 (base 2)'
+      hexadecimal: '十六进制 (base 16)'
+      base64: 'Base64 (base 64)'
+      base64url: 'Base64url (base 64 安全URL字符)'
 
   json-to-toml:
     title: JSON 转 TOML
@@ -348,6 +371,22 @@ tools:
   uuid-generator:
     title: UUIDs 生成器
     description: 通用唯一标识符（UUID）是一个128位数字，用于标识计算机系统中的信息。可能的UUID数量为16^32，即2^128或约3.4x10^38（这是一个很大的数字！）。
+    versionLabel: UUID版本
+    quantityLabel: 数量
+    quantityPlaceholder: UUID数量
+    namespaceLabel: 命名空间
+    nameLabel: 名称
+    namePlaceholder: 名称
+    copyButton: 复制
+    refreshButton: 刷新
+    copyNotification: UUID已复制到剪贴板
+    uuidsPlaceholder: 您的UUID
+    invalidUuidMessage: 无效的UUID
+    namespaceOptions:
+      DNS: DNS
+      URL: URL
+      OID: OID
+      X500: X500
 
   ipv4-address-converter:
     title: Ipv4地址转换器
@@ -388,3 +427,16 @@ tools:
   text-to-binary:
     title: 文本到 ASCII 二进制
     description: 将文本转换为其 ASCII 二进制表示形式，反之亦然。
+  image-url-to-base64:
+    title: 图片URL转Base64
+    description: 将图片URL转换为Base64编码
+    label: 图片URL地址
+    placeholder: 输入图片URL地址
+    convert: 转换
+    copy: 复制
+    preview: 预览
+    resultLabel: Base64编码结果
+    previewTitle: 图片预览
+    previewAlt: 图片预览
+    copied: Base64编码已复制到剪贴板
+    error: '转换图片URL为Base64时出错: {error}'

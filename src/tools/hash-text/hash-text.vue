@@ -5,6 +5,29 @@ import { MD5, RIPEMD160, SHA1, SHA224, SHA256, SHA3, SHA384, SHA512, enc } from 
 import InputCopyable from '../../components/InputCopyable.vue';
 import { convertHexToBin } from './hash-text.service';
 import { useQueryParam } from '@/composable/queryParams';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
+
+// Force reactivity for internationalized content
+const reactiveOptions = computed(() => [
+  {
+    label: t('tools.hash-text.encodingOptions.binary'),
+    value: 'Bin',
+  },
+  {
+    label: t('tools.hash-text.encodingOptions.hexadecimal'),
+    value: 'Hex',
+  },
+  {
+    label: t('tools.hash-text.encodingOptions.base64'),
+    value: 'Base64',
+  },
+  {
+    label: t('tools.hash-text.encodingOptions.base64url'),
+    value: 'Base64url',
+  },
+]);
 
 const algos = {
   MD5,
@@ -37,32 +60,15 @@ const hashText = (algo: AlgoNames, value: string) => formatWithEncoding(algos[al
 <template>
   <div>
     <c-card>
-      <c-input-text v-model:value="clearText" multiline raw-text placeholder="Your string to hash..." rows="3" autosize autofocus label="Your text to hash:" />
+      <c-input-text v-model:value="clearText" multiline raw-text :placeholder="t('tools.hash-text.inputPlaceholder')" rows="3" autosize autofocus :label="t('tools.hash-text.inputLabel')" />
 
       <n-divider />
 
       <c-select
         v-model:value="encoding"
         mb-4
-        label="Digest encoding"
-        :options="[
-          {
-            label: 'Binary (base 2)',
-            value: 'Bin',
-          },
-          {
-            label: 'Hexadecimal (base 16)',
-            value: 'Hex',
-          },
-          {
-            label: 'Base64 (base 64)',
-            value: 'Base64',
-          },
-          {
-            label: 'Base64url (base 64 with url safe chars)',
-            value: 'Base64url',
-          },
-        ]"
+        :label="t('tools.hash-text.digestEncodingLabel')"
+        :options="reactiveOptions"
       />
 
       <div v-for="algo in algoNames" :key="algo" style="margin: 5px 0">
