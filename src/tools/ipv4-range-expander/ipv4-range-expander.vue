@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { Exchange } from '@vicons/tabler';
+import { useI18n } from 'vue-i18n';
 import { isValidIpv4 } from '../ipv4-address-converter/ipv4-address-converter.service';
 import type { Ipv4RangeExpanderResult } from './ipv4-range-expander.types';
 import { calculateCidr } from './ipv4-range-expander.service';
 import ResultRow from './result-row.vue';
 import { useValidation } from '@/composable/validation';
-import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
 

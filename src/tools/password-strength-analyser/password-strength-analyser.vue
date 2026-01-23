@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import _ from 'lodash';
 import { getPasswordCrackTimeEstimation } from './password-strength-analyser.service';
 import { translate as t } from '@/plugins/i18n.plugin';
-import _ from 'lodash';
 
 const password = ref('');
 
@@ -39,7 +39,7 @@ function getLocalizedHumanFriendlyDuration(seconds: number) {
   const result = _.chain(timeUnits)
     .map(({ unit, secondsInUnit, plural, format = (val: any) => val }) => {
       const quantity = Math.floor(seconds / secondsInUnit);
-      let remainingSeconds = seconds % secondsInUnit;
+      const remainingSeconds = seconds % secondsInUnit;
 
       if (quantity <= 0) {
         return undefined;
@@ -63,7 +63,7 @@ const crackTimeEstimation = computed(() => {
   const localizedCrackDuration = getLocalizedHumanFriendlyDuration(originalResult.secondsToCrack);
   return {
     ...originalResult,
-    crackDurationFormatted: localizedCrackDuration
+    crackDurationFormatted: localizedCrackDuration,
   };
 });
 

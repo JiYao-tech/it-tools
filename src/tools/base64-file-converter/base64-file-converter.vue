@@ -2,12 +2,12 @@
 import { useBase64 } from '@vueuse/core';
 import type { Ref } from 'vue';
 import { nextTick, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useMessage } from 'naive-ui';
 import { useCopy } from '@/composable/copy';
 import { getExtensionFromMimeType, getMimeTypeFromBase64, previewImageFromBase64, useDownloadFileFromBase64Refs } from '@/composable/downloadBase64';
 import { useValidation } from '@/composable/validation';
 import { isValidBase64 } from '@/utils/base64';
-import { useI18n } from 'vue-i18n';
-import { useMessage } from 'naive-ui';
 import { translate as t } from '@/plugins/i18n.plugin';
 
 const { t: vueT } = useI18n();
@@ -94,7 +94,8 @@ async function copyWithI18n() {
     try {
       await navigator.clipboard.writeText(base64Result.value);
       message.success(t('tools.image-url-to-base64.copied'));
-    } catch (err) {
+    }
+    catch (err) {
       console.error('Failed to copy text: ', err);
     }
   }
@@ -105,7 +106,7 @@ async function convertImageUrlToBase64(imageUrl: string): Promise<string> {
     // 获取基础API URL，优先使用环境变量或配置，否则使用相对路径
     const baseUrl = window.location.origin;
     const apiUrl = `${baseUrl}/device-api/api/utility/image-to-base64`;
-    
+
     const response = await fetch(apiUrl, {
       method: 'POST',
       body: new URLSearchParams({ imageUrl }).toString(),
@@ -120,7 +121,8 @@ async function convertImageUrlToBase64(imageUrl: string): Promise<string> {
 
     const result = await response.text();
     return result;
-  } catch (error: any) {
+  }
+  catch (error: any) {
     console.error('Error calling image-to-base64 API:', error);
     throw new Error(`Failed to convert image URL to base64: ${error.message || error}`);
   }
@@ -134,11 +136,12 @@ async function convertImage() {
   try {
     const result = await convertImageUrlToBase64(imageUrl.value);
     base64Result.value = result;
-    
+
     // 自动复制到剪贴板
     await nextTick();
     copyWithI18n();
-  } catch (error) {
+  }
+  catch (error) {
     console.error('Full error details:', error);
     console.error('Error converting image URL to base64:', error);
     message.error(t('tools.image-url-to-base64.error', { error: (error as Error).message }));
@@ -170,7 +173,7 @@ function previewImageFromUrl() {
       mb-5
     />
 
-    <div flex justify-center gap-3 mb-5>
+    <div mb-5 flex justify-center gap-3>
       <c-button @click="convertImage">
         {{ $t('tools.image-url-to-base64.convert') }}
       </c-button>
@@ -193,7 +196,7 @@ function previewImageFromUrl() {
     />
 
     <c-modal v-model:open="showPreviewModal" :title="$t('tools.image-url-to-base64.previewTitle')" :closable="true">
-      <img :src="base64Result" :alt="$t('tools.image-url-to-base64.previewAlt')" class="preview-image" />
+      <img :src="base64Result" :alt="$t('tools.image-url-to-base64.previewAlt')" class="preview-image">
     </c-modal>
   </c-card>
 

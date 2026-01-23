@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import _ from 'lodash';
+import { useI18n } from 'vue-i18n';
 import { generateRandomMacAddress } from './mac-adress-generator.models';
 import { computedRefreshable } from '@/composable/computedRefreshable';
 import { useCopy } from '@/composable/copy';
 import { usePartialMacAddressValidation } from '@/utils/macAddress';
-import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
 

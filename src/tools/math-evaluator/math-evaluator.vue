@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { evaluate } from 'mathjs';
 
-import { withDefaultOnError } from '@/utils/defaults';
 import { useI18n } from 'vue-i18n';
+import { withDefaultOnError } from '@/utils/defaults';
 
 const { t } = useI18n();
 

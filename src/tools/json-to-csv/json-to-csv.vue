@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import JSON5 from 'json5';
+import { useI18n } from 'vue-i18n';
 import { convertArrayToCsv } from './json-to-csv.service';
 import type { UseValidationRule } from '@/composable/validation';
 import { withDefaultOnError } from '@/utils/defaults';
-import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
 

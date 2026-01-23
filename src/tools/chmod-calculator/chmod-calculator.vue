@@ -3,9 +3,8 @@ import { useThemeVars } from 'naive-ui';
 
 import InputCopyable from '../../components/InputCopyable.vue';
 import { computeChmodOctalRepresentation, computeChmodSymbolicRepresentation } from './chmod-calculator.service';
-import { translate as t } from '@/plugins/i18n.plugin';
-
 import type { Group, Scope } from './chmod-calculator.types';
+import { translate as t } from '@/plugins/i18n.plugin';
 
 const themeVars = useThemeVars();
 

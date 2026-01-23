@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { SHA1 } from 'crypto-js';
+import { useI18n } from 'vue-i18n';
 import InputCopyable from '@/components/InputCopyable.vue';
 import { macAddressValidation } from '@/utils/macAddress';
-import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
 

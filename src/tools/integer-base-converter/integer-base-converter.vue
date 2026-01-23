@@ -35,28 +35,28 @@ const error = computed(() =>
 <template>
   <div>
     <c-card>
-      <c-input-text 
-        v-model:value="input" 
-        :label="t('tools.base-converter.inputNumberLabel')" 
-        :placeholder="t('tools.base-converter.inputNumberPlaceholder')" 
-        label-position="left" 
-        label-width="110px" 
-        mb-2 
-        label-align="right" 
+      <c-input-text
+        v-model:value="input"
+        :label="t('tools.base-converter.inputNumberLabel')"
+        :placeholder="t('tools.base-converter.inputNumberPlaceholder')"
+        label-position="left"
+        label-width="110px"
+        mb-2
+        label-align="right"
       />
 
-      <n-form-item 
-        :label="t('tools.base-converter.inputBaseLabel')" 
-        label-placement="left" 
-        label-width="110" 
+      <n-form-item
+        :label="t('tools.base-converter.inputBaseLabel')"
+        label-placement="left"
+        label-width="110"
         :show-feedback="false"
       >
-        <n-input-number 
-          v-model:value="inputBase" 
-          max="64" 
-          min="2" 
-          :placeholder="t('tools.base-converter.inputBasePlaceholder')" 
-          w-full 
+        <n-input-number
+          v-model:value="inputBase"
+          max="64"
+          min="2"
+          :placeholder="t('tools.base-converter.inputBasePlaceholder')"
+          w-full
         />
       </n-form-item>
 

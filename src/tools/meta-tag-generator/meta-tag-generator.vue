@@ -11,7 +11,7 @@ const { t } = useI18n();
 // Since type guards do not work in template
 
 // Apply internationalization to schema objects
-const applyI18n = (obj: any): any => {
+function applyI18n(obj: any): any {
   if (typeof obj === 'string' && obj.startsWith('tools.og-meta-generator.')) {
     return t(obj);
   }
@@ -26,7 +26,7 @@ const applyI18n = (obj: any): any => {
     return result;
   }
   return obj;
-};
+}
 
 const metadata = ref<{ type: string; [k: string]: any }>({
   'type': 'website',

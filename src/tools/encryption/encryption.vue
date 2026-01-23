@@ -30,7 +30,7 @@ const [decryptOutput, decryptError] = computedCatch(() => algos[decryptAlgo.valu
         multiline raw-text monospace autosize flex-1
       />
       <div flex flex-1 flex-col gap-2>
-        <c-input-text :label="t('tools.encryption.yourSecretKeyLabel')" v-model:value="cypherSecret" clearable raw-text />
+        <c-input-text v-model:value="cypherSecret" :label="t('tools.encryption.yourSecretKeyLabel')" clearable raw-text />
 
         <c-select
           v-model:value="cypherAlgo"
@@ -57,7 +57,7 @@ const [decryptOutput, decryptError] = computedCatch(() => algos[decryptAlgo.valu
         multiline raw-text monospace autosize flex-1
       />
       <div flex flex-1 flex-col gap-2>
-        <c-input-text :label="t('tools.encryption.yourSecretKeyLabel')" v-model:value="decryptSecret" clearable raw-text />
+        <c-input-text v-model:value="decryptSecret" :label="t('tools.encryption.yourSecretKeyLabel')" clearable raw-text />
 
         <c-select
           v-model:value="decryptAlgo"

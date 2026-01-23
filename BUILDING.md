@@ -9,7 +9,7 @@ IT Tools 是一个为开发者提供实用在线工具的集合，采用现代�
 - **框架**: Vue 3
 - **构建工具**: Vite
 - **语言**: TypeScript
-- **样式**: UnoCSS, Less
+- **样式**: UnoCSS
 - **包管理**: pnpm
 - **UI 库**: Naive UI, Tabler Icons
 - **国际化**: Vue I18n
@@ -42,10 +42,12 @@ pnpm install
 
 - `test` / `test:unit` - 运行单元测试
 - `test:e2e` - 运行端到端测试
+- `coverage` - 运行测试并生成覆盖率报告
 - `lint` - 检查代码风格
 - `typecheck` - 类型检查
 - `release` - 发布新版本
 - `script:create:tool` - 创建新工具
+- `script:create:ui` - 创建UI组件
 
 ## 构建过程详解
 
@@ -66,7 +68,7 @@ vue-tsc --noEmit && vite build
 该脚本位于 `scripts/build-and-deploy.mjs`，包含以下步骤：
 
 1. **内存优化设置**：为 Node.js 分配更多内存（`--max_old_space_size=4096`）
-2. **平台兼容性**：针对 Windows 和非 Windows 系统分别设置环境变量
+2. **平台兼容性**：使用 cross-env 确保环境变量在不同操作系统上正确设置
 3. **执行构建**：运行 `pnpm build`
 4. **验证构建产物**：检查 `dist` 目录是否存在
 5. **清理旧文件**：删除目标目录中的旧静态资源
@@ -84,28 +86,10 @@ E:/project/device/src/main/resources/static/it-tools
 ### 基础路径配置
 
 ```typescript
-const baseUrl = process.env.BASE_URL ?? '/device-api/it-tools/';
+const baseUrl = process.env.BASE_URL ?? '/';
 ```
 
-构建的基础路径，默认为 `/device-api/it-tools/`，可以通过环境变量 `BASE_URL` 覆盖。
-
-### 代理配置
-
-开发环境中支持 API 代理：
-
-- 默认目标：`http://192.168.56.2:8080`
-- 可通过 `VITE_API_TARGET` 环境变量自定义
-- 可通过 `VITE_ENABLE_PROXY` 环境变量控制是否启用
-
-### 构建输出配置
-
-- 输出目录：`dist`
-- 清空输出目录：`true`
-- 资源文件分类存放：
-  - CSS 文件：`css/[name]-[hash].[ext]`
-  - JS 文件：`js/[name]-[hash].[ext]`
-  - 图片文件：`images/[name]-[hash].[ext]`
-  - 其他资源：`assets/[name]-[hash].[ext]`
+构建的基础路径，默认为 `/`，可以通过环境变量 `BASE_URL` 覆盖。
 
 ### 插件列表
 
@@ -127,7 +111,7 @@ const baseUrl = process.env.BASE_URL ?? '/device-api/it-tools/';
 这是项目的主要部署脚本，主要功能包括：
 
 - 内存优化：在构建时分配更多内存以避免内存不足错误
-- 平台兼容：处理 Windows 和 Unix 系统的差异
+- 平台兼容：使用 cross-env 处理不同系统的环境变量差异
 - 部署集成：将构建产物复制到 Spring Boot 项目的指定位置
 - 错误处理：提供清晰的错误信息
 
@@ -160,13 +144,19 @@ pnpm run script:create:tool <tool-name>
 - E2E 测试文件
 - 更新工具索引文件
 
+### create:ui
+
+用于快速创建UI组件的脚手架脚本（使用Hygen）：
+
+```bash
+pnpm run script:create:ui <component-name>
+```
+
 ## 环境变量
 
 ### 构建时环境变量
 
 - `BASE_URL` - 设置应用的基础路径
-- `VITE_API_TARGET` - 设置代理目标地址
-- `VITE_ENABLE_PROXY` - 控制是否启用代理
 
 ### 构建后部署
 
@@ -186,13 +176,14 @@ NODE_OPTIONS="--max_old_space_size=4096" pnpm build
 $env:NODE_OPTIONS="--max_old_space_size=4096"; pnpm build
 ```
 
+或者使用 cross-env:
+```bash
+cross-env NODE_OPTIONS="--max_old_space_size=4096" pnpm build
+```
+
 ### 类型检查错误
 
 如果类型检查失败，请检查 TypeScript 配置或修复类型错误。
-
-### 代理配置问题
-
-确保代理目标服务器正在运行且可访问。
 
 ## 部署说明
 
@@ -206,7 +197,7 @@ $env:NODE_OPTIONS="--max_old_space_size=4096"; pnpm build
 
 ## 版本发布
 
-项目使用 `standard-version` 进行版本管理：
+项目使用自定义发布脚本进行版本管理：
 
 ```bash
 pnpm run release

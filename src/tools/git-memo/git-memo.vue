@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useThemeVars } from 'naive-ui';
-import MemoEn from './git-memo.content.md';
-import MemoZh from './git-memo.content-zh.md';
 import { useI18n } from 'vue-i18n';
 import { computed } from 'vue';
+import MemoEn from './git-memo.content.md';
+import MemoZh from './git-memo.content-zh.md';
 
 const themeVars = useThemeVars();
 const { locale } = useI18n();

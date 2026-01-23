@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import db from 'oui-data';
+import { useI18n } from 'vue-i18n';
 import { macAddressValidationRules } from '@/utils/macAddress';
 import { useCopy } from '@/composable/copy';
-import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
 

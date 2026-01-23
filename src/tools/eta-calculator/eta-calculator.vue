@@ -5,8 +5,8 @@ import { addMilliseconds, formatRelative } from 'date-fns';
 
 import { enGB } from 'date-fns/locale';
 
-import { formatMsDuration } from './eta-calculator.service';
 import { useI18n } from 'vue-i18n';
+import { formatMsDuration } from './eta-calculator.service';
 
 const { t } = useI18n();
 

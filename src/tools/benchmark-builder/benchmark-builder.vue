@@ -3,10 +3,10 @@ import { Plus, Trash } from '@vicons/tabler';
 import { useStorage } from '@vueuse/core';
 import _ from 'lodash';
 
+import { useI18n } from 'vue-i18n';
 import { arrayToMarkdownTable, computeAverage, computeVariance } from './benchmark-builder.models';
 import DynamicValues from './dynamic-values.vue';
 import { useCopy } from '@/composable/copy';
-import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
 

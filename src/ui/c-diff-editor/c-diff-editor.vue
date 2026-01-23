@@ -3,9 +3,10 @@ import { useI18n } from 'vue-i18n';
 import * as monaco from 'monaco-editor';
 import { useStyleStore } from '@/stores/style.store';
 
+const props = withDefaults(defineProps<{ options?: monaco.editor.IDiffEditorOptions }>(), { options: () => ({}) });
+
 const { t } = useI18n();
 
-const props = withDefaults(defineProps<{ options?: monaco.editor.IDiffEditorOptions }>(), { options: () => ({}) });
 const { options } = toRefs(props);
 
 const editorContainer = ref<HTMLElement | null>(null);

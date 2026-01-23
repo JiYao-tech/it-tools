@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import cronstrue from 'cronstrue';
 import { isValidCron } from 'cron-validator';
+import { useI18n } from 'vue-i18n';
 import { useStyleStore } from '@/stores/style.store';
 import { translate as t } from '@/plugins/i18n.plugin';
-import { useI18n } from 'vue-i18n';
 
 function isCronValid(v: string) {
   return isValidCron(v, { allowBlankDay: true, alias: true, seconds: true });
@@ -99,18 +99,20 @@ const { locale } = useI18n();
 const cronString = computed(() => {
   // Force reactivity on locale changes
   const currentLocale = locale.value;
-  
+
   if (isCronValid(cron.value)) {
     try {
       // 尝试使用cronstrue的中文本地化，如果失败则使用英文
       const config = { ...cronstrueConfig, locale: currentLocale === 'zh' ? 'zh_CN' : 'en' };
       return cronstrue.toString(cron.value, config);
-    } catch (e) {
+    }
+    catch (e) {
       console.error('Error parsing cron expression:', e);
       // 如果解析失败，尝试不带本地化的默认配置
       try {
         return cronstrue.toString(cron.value);
-      } catch (fallbackError) {
+      }
+      catch (fallbackError) {
         return t('tools.crontab-generator.invalidCronMessage');
       }
     }

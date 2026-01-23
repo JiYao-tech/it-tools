@@ -15,15 +15,17 @@ const themeOverrides = computed(() => (styleStore.isDarkTheme ? darkThemeOverrid
 
 const { locale } = useI18n();
 
-// Set initial locale based on browser language or URL parameters before syncing with storage
-const browserLang = navigator.language.startsWith('zh') ? 'zh' : 'en';
+// Set initial locale based on URL parameters before syncing with storage
 const urlParams = new URLSearchParams(window.location.search);
 const urlLang = urlParams.get('lang');
 
-// Set locale based on URL parameter first, then browser language, then stored preference
+// Set locale based on URL parameter first, otherwise default to Chinese, then browser language
 if (urlLang && ['en', 'zh', 'de', 'es', 'fr', 'no', 'pt', 'ru', 'uk', 'vi'].includes(urlLang)) {
   locale.value = urlLang;
-} else if (browserLang) {
+}
+else {
+  // Default to Chinese, but check browser language if it's Chinese
+  const browserLang = navigator.language.startsWith('zh') ? 'zh' : 'zh';
   locale.value = browserLang;
 }
 

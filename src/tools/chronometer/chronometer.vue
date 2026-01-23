@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useRafFn } from '@vueuse/core';
 
-import { formatMs } from './chronometer.service';
 import { useI18n } from 'vue-i18n';
+import { formatMs } from './chronometer.service';
 
 const { t } = useI18n();
 
