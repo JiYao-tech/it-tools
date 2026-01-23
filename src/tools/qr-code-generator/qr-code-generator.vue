@@ -2,6 +2,7 @@
 import type { QRCodeErrorCorrectionLevel } from 'qrcode';
 import { useQRCode } from './useQRCode';
 import { useDownloadFileFromBase64 } from '@/composable/downloadBase64';
+import { translate as t } from '@/plugins/i18n.plugin';
 
 const foreground = ref('#000000ff');
 const background = ref('#ffffffff');
@@ -32,27 +33,27 @@ const { download } = useDownloadFileFromBase64({ source: qrcode, filename: 'qr-c
           label-position="left"
           label-width="130px"
           label-align="right"
-          label="Text:"
+          :label="t('tools.qrcode-generator.textLabel')"
           multiline
           rows="1"
           autosize
-          placeholder="Your link or text..."
+          :placeholder="t('tools.qrcode-generator.textPlaceholder')"
           mb-6
         />
         <n-form label-width="130" label-placement="left">
-          <n-form-item label="Foreground color:">
+          <n-form-item :label="t('tools.qrcode-generator.foregroundColorLabel')">
             <n-color-picker v-model:value="foreground" :modes="['hex']" />
           </n-form-item>
-          <n-form-item label="Background color:">
+          <n-form-item :label="t('tools.qrcode-generator.backgroundColorLabel')">
             <n-color-picker v-model:value="background" :modes="['hex']" />
           </n-form-item>
           <c-select
             v-model:value="errorCorrectionLevel"
-            label="Error resistance:"
+            :label="t('tools.qrcode-generator.errorResistanceLabel')"
             label-position="left"
             label-width="130px"
             label-align="right"
-            :options="errorCorrectionLevels.map((value) => ({ label: value, value }))"
+            :options="errorCorrectionLevels.map((value) => ({ label: t(`tools.qrcode-generator.${value}`) || value, value }))"
           />
         </n-form>
       </n-gi>
@@ -60,7 +61,7 @@ const { download } = useDownloadFileFromBase64({ source: qrcode, filename: 'qr-c
         <div flex flex-col items-center gap-3>
           <n-image :src="qrcode" width="200" />
           <c-button @click="download">
-            Download qr-code
+            {{ t('tools.qrcode-generator.downloadButton') }}
           </c-button>
         </div>
       </n-gi>

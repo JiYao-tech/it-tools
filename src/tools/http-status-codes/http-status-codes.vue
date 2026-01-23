@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { codesByCategories } from './http-status-codes.constants';
 import { useFuzzySearch } from '@/composable/fuzzySearch';
+import { translate as t } from '@/plugins/i18n.plugin';
 
 const search = ref('');
 
@@ -17,21 +18,30 @@ const codesByCategoryFiltered = computed(() => {
     return codesByCategories;
   }
 
-  return [{ category: 'Search results', codes: searchResult.value }];
+  return [{ category: t('tools.http-status-codes.searchResultsLabel'), codes: searchResult.value }];
 });
+
+// Map category labels to their translated equivalents
+const translatedCategories = {
+  '1xx informational response': t('tools.http-status-codes.informationalResponseLabel'),
+  '2xx success': t('tools.http-status-codes.successLabel'),
+  '3xx redirection': t('tools.http-status-codes.redirectionLabel'),
+  '4xx client error': t('tools.http-status-codes.clientErrorLabel'),
+  '5xx server error': t('tools.http-status-codes.serverErrorLabel'),
+};
 </script>
 
 <template>
   <div>
     <c-input-text
       v-model:value="search"
-      placeholder="Search http status..."
+      :placeholder="t('tools.http-status-codes.searchPlaceholder')"
       autofocus raw-text mb-10
     />
 
     <div v-for="{ codes, category } of codesByCategoryFiltered" :key="category" mb-8>
       <div mb-2 text-xl>
-        {{ category }}
+        {{ translatedCategories[category] || category }}
       </div>
 
       <c-card v-for="{ code, description, name, type } of codes" :key="code" mb-2>
@@ -39,7 +49,7 @@ const codesByCategoryFiltered = computed(() => {
           {{ code }} {{ name }}
         </div>
         <div op-70>
-          {{ description }} {{ type !== 'HTTP' ? `For ${type}.` : '' }}
+          {{ description }} {{ type !== 'HTTP' ? t('tools.http-status-codes.forTypeLabel', [type]) : '' }}
         </div>
       </c-card>
     </div>

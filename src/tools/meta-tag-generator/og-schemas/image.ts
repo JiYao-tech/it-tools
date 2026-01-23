@@ -1,30 +1,30 @@
 import type { OGSchemaType } from '../OGSchemaType.type';
 
 export const image: OGSchemaType = {
-  name: 'Image',
+  name: 'tools.og-meta-generator.sectionNames.image',
   elements: [
     {
       type: 'input',
-      label: 'Image url',
-      placeholder: 'The url of your website social image...',
+      label: 'tools.og-meta-generator.labels.imageUrl',
+      placeholder: 'tools.og-meta-generator.placeholders.imageUrl',
       key: 'image',
     },
     {
       type: 'input',
-      label: 'Image alt',
-      placeholder: 'The alternative text of your website social image...',
+      label: 'tools.og-meta-generator.labels.imageAlt',
+      placeholder: 'tools.og-meta-generator.placeholders.imageAlt',
       key: 'image:alt',
     },
     {
       type: 'input',
-      label: 'Width',
-      placeholder: 'Width in px of your website social image...',
+      label: 'tools.og-meta-generator.labels.width',
+      placeholder: 'tools.og-meta-generator.placeholders.width',
       key: 'image:width',
     },
     {
       type: 'input',
-      label: 'Height',
-      placeholder: 'Height in px of your website social image...',
+      label: 'tools.og-meta-generator.labels.height',
+      placeholder: 'tools.og-meta-generator.placeholders.height',
       key: 'image:height',
     },
   ],

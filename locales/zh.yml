@@ -62,7 +62,7 @@ tools:
     favorite-tools: '我的收藏'
     crypto: '加密'
     converter: '转换器'
-    web: Web
+    web: 'Web'
     images and videos: '图片和视频'
     development: '开发'
     network: '网络'
@@ -74,10 +74,43 @@ tools:
   password-strength-analyser:
     title: 密码强度分析仪
     description: 使用此密码强度分析器和破解时间估计工具来发现密码的强度。
+    passwordPlaceholder: 输入一个密码...
+    crackDurationLabel: 暴力破解此密码所需的时间
+    passwordLengthLabel: '密码长度:'
+    entropyLabel: '熵:'
+    charsetSizeLabel: '字符集大小:'
+    scoreLabel: '评分:'
+    noteLabel: '注意:'
+    noteDescription: 计算出的强度基于暴力破解所需的时间，不考虑字典攻击的可能性。
+    instantly: 立即
+    lessThanASecond: 少于一秒
+    millenium: 千年
+    millennia: 千年
+    century: 世纪
+    centuries: 世纪
+    decade: 十年
+    decades: 十年
+    year: 年
+    years: 年
+    month: 月
+    months: 月
+    week: 周
+    weeks: 周
+    day: 天
+    days: 天
+    hour: 小时
+    hours: 小时
+    minute: 分钟
+    minutes: 分钟
+    second: 秒
+    seconds: 秒
 
   chronometer:
     title: 计时器
     description: 监控事物的持续时间。基本上是一种具有简单计时器功能的计时器。
+    startButton: 开始
+    stopButton: 停止
+    resetButton: 重置
   token-generator:
     title: Token 生成器
     description: 使用您想要的字符、大写或小写字母、数字和/或符号生成随机字符串。
@@ -92,33 +125,117 @@ tools:
     button:
       copy: 复制
       refresh: 刷新
+  cDiffEditor:
+    originalText: 原始文本
+    modifiedText: 修改后文本
+
   percentage-calculator:
     title: 百分比计算器
     description: 轻松计算从一个值到另一个值的百分比，或从百分比到值的百分比。
+    whatIsLabel: 什么是
+    percentOfLabel: '% 的'
+    xIsWhatPercentOfYLabel: X 是 Y 的百分之几
+    isWhatPercentOfLabel: 是 Y 的百分之几
+    percentageIncreaseDecreaseLabel: 百分比增加/减少是多少
+    xPlaceholder: X
+    yPlaceholder: Y
+    fromPlaceholder: 从
+    toPlaceholder: 到
+    resultPlaceholder: 结果
 
   svg-placeholder-generator:
     title: SVG 占位符生成器
     description: 生成 svg 图像以用作应用程序中的占位符。
+    widthLabel: 宽度 (像素)
+    widthPlaceholder: SVG宽度...
+    heightLabel: 高度 (像素)
+    heightPlaceholder: SVG高度...
+    backgroundLabel: 背景
+    textColorLabel: 文字颜色
+    fontSizeLabel: 字体大小
+    fontSizePlaceholder: 字体大小...
+    customTextLabel: 自定义文本
+    customTextPlaceholder: 默认为 {0}x{1}
+    useExactSizeLabel: 使用精确尺寸
+    svgElementLabel: SVG HTML元素
+    svgBase64Label: SVG Base64格式
+    copySvgButton: 复制svg
+    copyBase64Button: 复制base64
+    downloadSvgButton: 下载svg
 
   json-to-csv:
     title: JSON 转 CSV
     description: 使用自动标头检测将JSON转换为CSV。
+    inputLabel: 您的原始JSON
+    inputPlaceholder: 在此处粘贴您的原始JSON...
+    outputLabel: 您的JSON的CSV版本
+    invalidJsonMessage: 提供的JSON无效。
 
   camera-recorder:
     title: 摄像机记录器
     description: 从网络摄像头或照相机拍摄照片或录制视频。
+    unsupportedBrowserMessage: 您的浏览器不支持从摄像头录制视频
+    permissionRequiredMessage: 您需要授予使用摄像头和麦克风的权限
+    browserBlockedPermissionMessage: 您的浏览器已阻止权限请求或不支持。您需要在浏览器设置中手动授予权限（通常是地址栏中的锁图标）。
+    grantPermissionButton: 授予权限
+    videoInputLabel: '视频:'
+    audioLabel: '音频:'
+    selectCameraPlaceholder: 选择摄像头
+    selectMicrophonePlaceholder: 选择麦克风
+    startWebcamButton: 启动摄像头
+    takeScreenshotButton: 拍摄截图
+    startRecordingButton: 开始录制
+    pauseButton: 暂停
+    resumeButton: 恢复
+    stopButton: 停止
+    videoRecordingNotSupportedMessage: 您的浏览器不支持视频录制
+    screenshotLabel: 截图
+    videoDisplayLabel: 视频
 
   keycode-info:
     title: Keycode 信息
     description: 查找任何按下的键的javascript键代码、代码、位置和修饰符。
+    keyLabel: '键:'
+    keycodeLabel: '键码:'
+    codeLabel: '代码:'
+    locationLabel: '位置:'
+    modifiersLabel: '修饰符:'
+    keyPlaceholder: 键名...
+    keycodePlaceholder: 键码...
+    codePlaceholder: 代码...
+    locationPlaceholder: 代码...
+    modifiersPlaceholder: 无
+    pressKeyMessage: 按下您想了解按键信息的键盘按键
 
   emoji-picker:
     title: Emoji 选择器
     description: 轻松复制和粘贴Emoji表情符号，并获得每个表情符号的unicode和code points值.
+    searchPlaceholder: 搜索表情符号 (例如 'smile')...
+    noResults: 没有结果
+    searchResult: 搜索结果
+    emojiCopiedNotification: 表情符号 {emoji} 已复制到剪贴板
+    codePointsCopiedNotification: 代码点 '{codePoints}' 已复制到剪贴板
+    unicodeCopiedNotification: Unicode '{unicode}' 已复制到剪贴板
 
   color-converter:
     title: Color 选择器
     description: 在不同格式（十六进制、rgb、hsl和css名称）之间转换颜色
+    colorPickerLabel: 颜色选择器
+    hexLabel: 十六进制
+    hexPlaceholder: 例如：#ff0000
+    rgbLabel: RGB
+    rgbPlaceholder: 例如：rgb(255, 0, 0)
+    hslLabel: HSL
+    hslPlaceholder: 例如：hsl(0, 100%, 50%)
+    hwbLabel: HWB
+    hwbPlaceholder: 例如：hwb(0, 0%, 0%)
+    lchLabel: LCH
+    lchPlaceholder: 例如：lch(53.24, 104.55, 40.85)
+    cmykLabel: CMYK
+    cmykPlaceholder: 例如：cmyk(0, 100%, 100%, 0)
+    nameLabel: 名称
+    namePlaceholder: 例如：红色
+    unknownColor: 未知
   bcrypt:
     title: 加密
     description: 使用bcrypt对文本字符串进行哈希和比较。Bcrypt是一个基于Blowfish密码的密码哈希函数。
@@ -141,18 +258,158 @@ tools:
   crontab-generator:
     title: Crontab 表达式生成
     description: 验证并生成crontab，并获取cron调度的可读描述。
+    placeholder: '* * * * *'
+    invalidCronMessage: 此cron无效
+    verboseLabel: 详细
+    use24HourTimeFormatLabel: 使用24小时制
+    daysStartAt0Label: 天从0开始
+    secondsLabel: '[可选] 秒 (0 - 59)'
+    minuteLabel: 分钟 (0 - 59)
+    hourLabel: 小时 (0 - 23)
+    dayOfMonthLabel: 每月的天数 (1 - 31)
+    monthLabel: 月份 (1 - 12) 或 jan,feb,mar,apr ...
+    dayOfWeekLabel: 每周的天数 (0 - 6, 星期日=0) 或 sun,mon ...
+    commandLabel: 命令
+    symbolLabel: 符号
+    meaningLabel: 含义
+    exampleLabel: 示例
+    equivalentLabel: 等价
+    anyValueSymbol: 任意值
+    rangeOfValuesSymbol: 范围值
+    listOfValuesSymbol: 值列表
+    stepValuesSymbol: 步长值
+    onceEveryYearSymbol: 每年1月1日凌晨午夜
+    sameAsYearlySymbol: '与每年相同'
+    onceAMonthSymbol: 每月1日凌晨午夜
+    onceAWeekSymbol: 每周日凌晨午夜
+    onceADaySymbol: 每天凌晨午夜
+    sameAsDailySymbol: '与每天相同'
+    onceAnHourSymbol: 每小时开始
+    runAtStartupSymbol: 启动时运行
+    atTranslation: 在
+    minutes: 分
+    pastTheHour: 过整点
+    everyHour: 每小时
+    everyDay: 每天
+    every: 每
+    hour: 小时
+    day: 天
+    month: 月
+    year: 年
+    sunday: 星期日
+    monday: 星期一
+    tuesday: 星期二
+    wednesday: 星期三
+    thursday: 星期四
+    friday: 星期五
+    saturday: 星期六
+    everySecond: 每秒
+    everyMinute: 每分钟
+    phraseAt40MinutesPastTheHour: 在每小时的40分
+    phraseAt40MinutesPastTheHourEveryHour: 在每小时的40分，每小时
+    phraseAt40MinutesPastTheHourEveryHourEveryDay: 在每小时的40分，每小时，每天
+    phraseAt40MinutesPastTheHourEveryHourEveryDayEveryMonth: 在每小时的40分，每小时，每天，每月
+    phraseAt40MinutesPastTheHourEveryDay: 在每小时的40分，每天
+    phraseAt40MinutesPastTheHourEveryDayEveryMonth: 在每小时的40分，每天，每月
+    phraseAt40MinutesPastTheHourEveryMonth: 在每小时的40分，每月
+    at40MinutesPastTheHour: 在每小时的40分
+    atMinute40: 在40分
+    atMinute0: 在0分
+    at0MinutesPastTheHour: 在每小时的0分
+    everyMonth: 每月
+    everyYear: 每年
+    everyWeekday: 每个工作日
+    onWeekdays: 在工作日
+    onWeekends: 在周末
+    at0040: 在00:40
+    at0000: 在00:00
+    onTheLastDayOfTheMonth: 在每月的最后一天
+    onTheLastWeekdayOfTheMonth: 在每月的最后一个工作日
+    onTheThirdMondayOfTheMonth: 在每月的第三个星期一
+    at0405: 在04:05
+    at0405AM: 在上午04:05
+    at0405PM: 在下午04:05
+    at0405OnSunday: 在星期日04:05
+    at0405OnMonday: 在星期一04:05
+    at0405OnTuesday: 在星期二04:05
+    at0405OnWednesday: 在星期三04:05
+    at0405OnThursday: 在星期四04:05
+    at0405OnFriday: 在星期五04:05
+    at0405OnSaturday: 在星期六04:05
+    at0405OnSundays: 在星期日04:05
+    at0405OnMondays: 在星期一04:05
+    at0405OnTuesdays: 在星期二04:05
+    at0405OnWednesdays: 在星期三04:05
+    at0405OnThursdays: 在星期四04:05
+    at0405OnFridays: 在星期五04:05
+    at0405OnSaturdays: 在星期六04:05
+    onThe1stOfEveryMonth: 在每月的1号
+    onThe1stOfEveryMonthAt: 在每月的1号
+    onThe1stOfEveryMonthAt0040: 在每月的1号00:40
+    onThe1stOfEveryMonthAt0000: 在每月的1号00:00
 
   http-status-codes:
     title: HTTP 状态码
     description: 所有HTTP状态的列表对其名称和含义解释。
+    searchPlaceholder: 搜索HTTP状态...
+    searchResultsLabel: 搜索结果
+    informationalResponseLabel: '1xx 信息响应'
+    successLabel: '2xx 成功'
+    redirectionLabel: '3xx 重定向'
+    clientErrorLabel: '4xx 客户端错误'
+    serverErrorLabel: '5xx 服务器错误'
+    forTypeLabel: '对于 {0}'
 
   sql-prettify:
     title: SQL 美化和格式化
     description: 在线格式化和美化您的 SQL 查询（它支持各种 SQL 方言）。
+    dialectLabel: 方言
+    dialectBigQuery: GCP BigQuery
+    dialectDB2: IBM DB2
+    dialectHive: Apache Hive
+    dialectMariaDB: MariaDB
+    dialectMySQL: MySQL
+    dialectN1QL: Couchbase N1QL
+    dialectPLSQL: Oracle PL/SQL
+    dialectPostgreSQL: PostgreSQL
+    dialectRedshift: Amazon Redshift
+    dialectSpark: Spark
+    dialectStandardSQL: 标准SQL
+    dialectSQLite: SQLite
+    dialectTSQL: SQL Server Transact-SQL
+    keywordCaseLabel: 关键字大小写
+    keywordCaseUppercase: 大写
+    keywordCaseLowercase: 小写
+    keywordCasePreserve: 保持原样
+    indentStyleLabel: 缩进样式
+    indentStyleStandard: 标准
+    indentStyleTabularLeft: 左对齐表格
+    indentStyleTabularRight: 右对齐表格
+    sqlQueryLabel: 您的SQL查询
+    sqlQueryPlaceholder: 在此处放置您的SQL查询...
+    prettifyVersionLabel: 您查询的美化版本
 
   benchmark-builder:
     title: 基准生成器
     description: 简单的在线基准构建器可以轻松比较任务的执行时间。
+    suiteNameLabel: 套件名称
+    suiteNamePlaceholder: 套件名称...
+    suiteValuesLabel: 套件数值
+    deleteSuiteLabel: 删除套件
+    addSuiteLabel: 添加套件
+    resetSuitesLabel: 重置套件
+    copyAsMarkdownLabel: 复制为markdown表格
+    copyAsBulletListLabel: 复制为项目符号列表
+    unitPlaceholder: '单位 (例如: ms)'
+    unitLabel: 单位
+    positionHeader: 位置
+    suiteHeader: 套件
+    samplesHeader: 样本
+    meanHeader: 平均值
+    varianceHeader: 方差
+    defaultSuite1Title: 套件 1
+    defaultSuite2Title: 套件 2
+    defaultSuitePrefix: 套件
 
   git-memo:
     title: Git 备忘录
@@ -161,168 +418,690 @@ tools:
   slugify-string:
     title: 打乱字符串
     description: 确保字符串 url、文件名和 id 安全。
+    inputLabel: 您要转换为slug的字符串
+    inputPlaceholder: '在此处放置您的字符串 (例如: 我的文件路径)'
+    outputLabel: 您的slug
+    outputPlaceholder: '您的slug将在此处生成 (例如: wo-de-wen-jian-lu-jing)'
+    copyButton: 复制slug
+    copyNotification: Slug已复制到剪贴板
 
   encryption:
     title: 加密/解密文本
     description: 使用加密算法（如AES、TripleDES、Rabbit或RC4）加密和解密文本明文。
+    encryptCardTitle: 加密
+    decryptCardTitle: 解密
+    yourTextLabel: '您的文本:'
+    yourTextPlaceholder: 要加密的字符串
+    yourSecretKeyLabel: '您的密钥:'
+    encryptionAlgorithmLabel: '加密算法:'
+    encryptedTextLabel: '您加密的文本:'
+    encryptedTextPlaceholder: 您的字符串哈希
+    encryptedTextInputLabel: '您加密的文本:'
+    encryptedTextInputPlaceholder: 要解密的字符串
+    decryptionErrorTitle: 解密时出错
+    decryptedTextLabel: '您解密的文本:'
+    decryptedTextPlaceholder: 您的字符串哈希
 
   random-port-generator:
     title: 随机端口生成
     description: 生成“已知”端口范围（0-1023）之外的随机端口号。
+    copyButton: 复制
+    refreshButton: 刷新
+    portCopiedNotification: 端口已复制到剪贴板
 
   yaml-prettify:
     title: YAML美化和格式化
     description: 将YAML字符串修饰为友好的可读格式。
+    sortKeysLabel: '排序键:'
+    indentSizeLabel: '缩进大小:'
+    rawYamlLabel: 您的原始YAML
+    rawYamlPlaceholder: 在此处粘贴您的原始YAML...
+    prettifiedVersionLabel: 您的YAML美化版本
+    invalidYamlMessage: 提供的YAML无效。
+
+  email-normalizer:
+    title: 邮箱标准化
+    description: 标准化电子邮件地址（规范格式、删除别名、规范化域名）。
+    rawEmailsLabel: '要标准化的原始邮箱：'
+    rawEmailsPlaceholder: 在此处放置您的邮箱（每行一个）...
+    normalizedEmailsLabel: '标准化后的邮箱：'
+    normalizedEmailsPlaceholder: 标准化后的邮箱将显示在这里...
+    clearEmailsButton: 清除邮箱
+    copyNormalizedEmailsButton: 复制标准化后的邮箱
+    normalizedEmailsCopiedNotification: 标准化后的邮箱已复制到剪贴板
 
   eta-calculator:
     title: ETA 计算器
     description: ETA（估计到达时间）计算器，用于知道任务的近似结束时间，例如下载的结束时刻。
+    exampleDescription: 举个具体的例子，如果你在3分钟内洗5个盘子，而你有500个盘子要洗，那么你需要5个小时才能把它们全部洗完。
+    amountOfElementLabel: 要消耗的元素数量
+    consumptionStartedAtLabel: 消耗开始时间
+    unitConsumedByTimeSpanLabel: 时间跨度内的单位消耗量
+    inLabel: 在
+    totalDurationLabel: 总时长
+    itWillEndLabel: 将结束于
+    timeUnits:
+      milliseconds: 毫秒
+      seconds: 秒
+      minutes: 分钟
+      hours: 小时
+      days: 天
 
   roman-numeral-converter:
     title: 罗马数字转换器
     description: 将罗马数字转换为数字，并将数字转换为罗马数字。
+    arabicToRomanCardTitle: 阿拉伯数字转罗马数字
+    romanToArabicCardTitle: 罗马数字转阿拉伯数字
+    copyButtonLabel: 复制
+    conversionRangeMessage: '我们只能转换 {0} 到 {1} 之间的数字'
+    invalidRomanMessage: 您输入的内容不是有效的罗马数字
+    romanCopiedMessage: 罗马数字已复制到剪贴板
+    arabicCopiedMessage: 阿拉伯数字已复制到剪贴板
 
   hmac-generator:
     title: Hmac 生成器
     description: 使用密钥和您喜欢的哈希函数计算基于哈希的消息身份验证代码（HMAC）。
+    plainTextLabel: 要计算哈希的明文
+    plainTextPlaceholder: 明文以计算哈希...
+    secretKeyLabel: 密钥
+    secretKeyPlaceholder: 输入密钥...
+    hashingFunctionLabel: 哈希函数
+    hashingFunctionPlaceholder: 选择一个哈希函数...
+    outputEncodingLabel: 输出编码
+    outputEncodingPlaceholder: 选择结果编码...
+    binaryEncodingLabel: 二进制(base 2)
+    hexadecimalEncodingLabel: 十六进制(base 16)
+    base64EncodingLabel: Base64(base 64)
+    base64UrlEncodingLabel: Base64-url(base 64带URL安全字符)
+    hmacLabel: 您文本的HMAC
+    hmacPlaceholder: HMAC结果...
+    copyHmacButton: 复制HMAC
 
   bip39-generator:
     title: BIP39密码生成器
     description: 从现有或随机助记符生成BIP39密码短语，或从密码短语获取助记符。
+    languageLabel: '语言:'
+    entropyLabel: '熵 (种子):'
+    passphraseLabel: '密码短语(助记词):'
+    entropyPlaceholder: 您的字符串...
+    mnemonicPlaceholder: 您的助记词...
+    entropyValidationMessage: 熵长度应>= 16，<= 32，并且是4的倍数
+    hexValidationMessage: 熵应该是十六进制字符串
+    mnemonicValidationMessage: 无效的助记词
+    entropyCopiedNotification: 熵已复制到剪贴板
+    passphraseCopiedNotification: 密码短语已复制到剪贴板
 
   base64-file-converter:
     title: Base64 文件转换器
     description: 将字符串、文件或图像转换为其 Base64 表示形式。
+    base64ToFileCardTitle: Base64到文件
+    fileNameLabel: 文件名
+    fileNamePlaceholder: 下载文件名
+    extensionLabel: 扩展名
+    extensionPlaceholder: 扩展名
+    base64StringPlaceholder: 在此处放置您的base64文件字符串...
+    previewImageButton: 预览图像
+    downloadFileButton: 下载文件
+    fileToBase64CardTitle: 文件到Base64
+    dragAndDropLabel: 将文件拖放到此处，或点击选择文件
+    fileBase64Placeholder: 文件的Base64将显示在这里
+    copyButtonLabel: 复制
+    invalidBase64Message: 无效的base64字符串
   list-converter:
     title: List 转换器
     description: 该工具可以处理基于数组的数据，并将各种更改（转置、添加前缀和后缀、反向列表、排序列表、小写值、截断值）应用于每一行。
+    trimListItemsLabel: 修剪列表项
+    removeDuplicatesLabel: 删除重复项
+    convertToLowercaseLabel: 转换为小写
+    keepLineBreaksLabel: 保留换行符
+    sortListLabel: 排序列表
+    sortAscendingLabel: 升序排序
+    sortDescendingLabel: 降序排序
+    sortAlphabeticallyPlaceholder: 按字母顺序排序
+    separatorLabel: 分隔符
+    separatorPlaceholder: ','
+    wrapItemLabel: 包装项目
+    itemPrefixPlaceholder: 项目前缀
+    itemSuffixPlaceholder: 项目后缀
+    wrapListLabel: 包装列表
+    listPrefixPlaceholder: 列表前缀
+    listSuffixPlaceholder: 列表后缀
+    inputLabel: 您的输入数据
+    inputPlaceholder: 在此处粘贴您的输入数据...
+    outputLabel: 您的转换数据
 
   base64-string-converter:
     title: Base64 字符串编码/解码
     description: 将字符串编码和解码为其 Base64 格式表示形式即可。
+    stringToBase64CardTitle: 字符串到Base64
+    encodeUrlSafeLabel: 编码URL安全
+    stringToEncodeLabel: 要编码的字符串
+    stringToEncodePlaceholder: 在此处放置您的字符串...
+    base64OfStringLabel: 字符串的Base64
+    base64OfStringPlaceholder: 您字符串的Base64编码将在这里
+    copyBase64Button: 复制Base64
+    base64ToStringCardTitle: Base64到字符串
+    decodeUrlSafeLabel: 解码URL安全
+    base64ToDecodeLabel: 要解码的Base64字符串
+    base64ToDecodePlaceholder: 您的Base64字符串...
+    decodedStringLabel: 解码的字符串
+    decodedStringPlaceholder: 解码的字符串将在这里
+    copyDecodedStringButton: 复制解码的字符串
+    invalidBase64Message: 无效的Base64字符串
+    base64CopiedNotification: Base64字符串已复制到剪贴板
+    stringCopiedNotification: 字符串已复制到剪贴板
 
   toml-to-yaml:
     title: TOML 到 YAML
     description: Parse and convert TOML to YAML.
+    inputLabel: 您的TOML
+    inputPlaceholder: 在此处粘贴您的TOML...
+    outputLabel: 来自您TOML的YAML
+    invalidTomlMessage: 提供的TOML无效。
 
   math-evaluator:
     title: 数学计算器
     description: 计算数学表达式的计算器。您可以使用sqrt、cos、sin、abs等函数。
+    expressionPlaceholder: '您的数学表达式 (例如: 2*sqrt(6) )...'
+    resultTitle: 结果
 
   json-to-yaml-converter:
     title: JSON到YAML转换器
     description: 在线转换将JSON转换为YAML。
+    inputLabel: 您的JSON
+    inputPlaceholder: 在此处粘贴您的JSON...
+    outputLabel: 来自您JSON的YAML
+    invalidJsonMessage: 提供的JSON无效。
 
   url-parser:
     title: Url分析器
     description: 解析url字符串以获取所有不同的部分（协议、来源、参数、端口、用户名密码…）
+    inputLabel: '您要解析的URL:'
+    inputPlaceholder: 您要解析的URL...
+    invalidUrlMessage: 无效的URL
+    protocolLabel: 协议
+    usernameLabel: 用户名
+    passwordLabel: 密码
+    hostnameLabel: 主机名
+    portLabel: 端口
+    pathLabel: 路径
+    paramsLabel: 参数
 
   iban-validator-and-parser:
     title: IBAN验证器和解析器
     description: 验证和分析IBAN编号。检查IBAN是否有效，并获取国家BBAN，如果它是QR-IBAN和IBAN友好格式。
+    placeholder: 输入IBAN以检查有效性...
+    examplesTitle: 有效IBAN示例
+    isValidLabel: IBAN是否有效？
+    errorsLabel: IBAN错误
+    isQRIBANLabel: IBAN是QR-IBAN吗？
+    countryCodeLabel: 国家代码
+    bbanLabel: BBAN
+    friendlyFormatLabel: IBAN友好格式
 
   user-agent-parser:
     title: 用户代理分析器
     description: 从用户代理字符串中检测和分析浏览器、引擎、操作系统、CPU和设备类型/型号。
+    inputLabel: User agent字符串
+    inputPlaceholder: 在此处放置您的user-agent...
+    browserHeading: 浏览器
+    browserNameLabel: 名称
+    browserNameUndefined: 无可用浏览器名称
+    browserVersionLabel: 版本
+    browserVersionUndefined: 无可用浏览器版本
+    engineHeading: 引擎
+    engineNameLabel: 名称
+    engineNameUndefined: 无可用引擎名称
+    engineVersionLabel: 版本
+    engineVersionUndefined: 无可用引擎版本
+    osHeading: 操作系统
+    osNameLabel: 名称
+    osNameUndefined: 无可用操作系统名称
+    osVersionLabel: 版本
+    osVersionUndefined: 无可用操作系统版本
+    deviceHeading: 设备
+    deviceModelLabel: 型号
+    deviceModelUndefined: 无可用设备型号
+    deviceTypeLabel: 类型
+    deviceTypeUndefined: 无可用设备类型
+    deviceVendorLabel: 厂商
+    deviceVendorUndefined: 无可用设备厂商
+    cpuHeading: CPU
+    cpuArchitectureLabel: 架构
+    cpuArchitectureUndefined: 无可用CPU架构
 
   numeronym-generator:
     title: 数字名称生成器
     description: 数字名是一个用数字构成缩写的词。例如，“i18n”是“国际化”的名词，其中18表示单词中第一个i和最后一个n之间的字母数。
+    wordPlaceholder: 输入一个词，例如 'internationalization'
+    numeronymPlaceholder: 您的数字名称将显示在这里，例如 'i18n'
 
   case-converter:
     title: 大小写转换
     description: 更改字符串的大小写并在不同格式之间进行选择
+    yourStringLabel: '您的字符串:'
+    yourStringPlaceholder: 您的字符串...
+    lowercaseLabel: '小写:'
+    uppercaseLabel: '大写:'
+    camelcaseLabel: '驼峰式:'
+    capitalcaseLabel: '首字母大写:'
+    constantcaseLabel: '常量式:'
+    dotcaseLabel: '点分式:'
+    headercaseLabel: '标题式:'
+    nocaseLabel: '无大小写:'
+    paramcaseLabel: '参数式:'
+    pascalcaseLabel: '帕斯卡式:'
+    pathcaseLabel: '路径式:'
+    sentencecaseLabel: '句子式:'
+    snakecaseLabel: '蛇形式:'
+    mockingcaseLabel: '模拟式:'
 
   html-entities:
     title: 转义html实体
-    description: 转义或unescape html实体（将<、>、&、“和\'替换为其html版本）
-
+    description: '转义或unescape html实体（将<、>、&、"和''替换为其html版本）'
+    escapeCardTitle: 转义html实体
+    yourStringLabel: '您的字符串:'
+    stringToEscapePlaceholder: 要转义的字符串
+    escapedStringLabel: '您的字符串已转义:'
+    escapedStringPlaceholder: 您的字符串已转义
+    copyButtonLabel: 复制
+    unescapeCardTitle: 反转义html实体
+    escapedStringInputLabel: '您的已转义字符串:'
+    stringToUnescapePlaceholder: 要反转义的字符串
+    unescapedStringLabel: '您的字符串已反转义:'
+    unescapedStringPlaceholder: 您的字符串已反转义
+  
   json-prettify:
     title: JSON美化和格式化
     description: 将JSON字符串修饰为友好的可读格式。
+    sortKeysLabel: '排序键:'
+    indentSizeLabel: '缩进大小:'
+    rawJsonLabel: 您的原始JSON
+    rawJsonPlaceholder: 在此处粘贴您的原始JSON...
+    prettifiedVersionLabel: 您的JSON美化版本
+    invalidJsonMessage: 提供的JSON无效。
 
   docker-run-to-docker-compose-converter:
     title: Docker Run 到 docker-compose 转换器
     description: 将 docker run 命令行转换为 docker-compose 文件!
+    dockerRunCommandLabel: '您的docker run命令：'
+    dockerRunPlaceholder: 您要转换的docker run命令...
+    downloadComposeButton: 下载docker-compose.yml
+    notTranslatableTitle: 这些选项无法转换为docker-compose
+    notImplementedTitle: 这些选项尚未实现，因此未转换为docker-compose
+    errorsTitle: 发生了以下错误
 
   mac-address-lookup:
     title: MAC地址查找
     description: 通过设备的MAC地址查找设备的供应商和制造商。
+    macAddressLabel: MAC地址
+    typeMacAddressPlaceholder: 输入MAC地址
+    vendorInfoLabel: 供应商信息
+    unknownVendorMessage: 此地址的供应商未知
+    copyVendorInfoButton: 复制供应商信息
+    vendorInfoCopiedNotification: 供应商信息已复制到剪贴板
 
   mime-types:
     title: mime类型
     description: 将mime类型转换为扩展，反之亦然。
+    mimeTypeToExtensionTitle: Mime类型到扩展
+    mimeTypeToExtensionDescription: 了解哪些文件扩展名与mime类型相关联
+    mimeTypePlaceholder: '在此处选择您的mimetype...(例如: application/pdf)'
+    extensionsForMimeLabel: '与 {0} mime类型关联的扩展名:'
+    fileExtensionToMimeTypeTitle: 文件扩展名到mime类型
+    fileExtensionToMimeTypeDescription: 了解哪些mime类型与文件扩展名相关联
+    extensionPlaceholder: '在此处选择您的扩展名...(例如: pdf)'
+    mimeTypeForExtensionLabel: '与 {0} 扩展名关联的mime类型:'
+    tableMimeTypeHeader: Mime类型
+    tableExtensionsHeader: 扩展名
 
   toml-to-json:
     title: TOML 到 JSON
     description: 解析TOML并将其转换为JSON。
+    inputLabel: 您的TOML
+    inputPlaceholder: 在此处粘贴您的TOML...
+    outputLabel: 来自您TOML的JSON
+    invalidTomlMessage: 提供的TOML无效。
 
   lorem-ipsum-generator:
     title: Lorem ipsum生成器
     description: Lorem ipsum是一种占位符文本，通常用于演示文档或字体的视觉形式，而不依赖于有意义的内容
+    paragraphsLabel: 段落
+    sentencesPerParagraphLabel: 每段句子数
+    wordsPerSentenceLabel: 每句单词数
+    startWithLoremIpsumLabel: 以 lorem ipsum 开头？
+    asHtmlLabel: 作为HTML？
+    loremIpsumPlaceholder: 您的lorem ipsum...
+    copyButtonLabel: 复制
+    refreshButtonLabel: 刷新
+    loremIpsumCopiedNotification: Lorem ipsum已复制到剪贴板
 
   qrcode-generator:
     title: 二维码生成器
-    description: 生成并下载url或文本的QR代码，并自定义背景和前景颜色。
-
+    description: 生成和下载url或文本的QR代码，并自定义背景和前景颜色。
+    textLabel: '文本:'
+    textPlaceholder: 您的链接或文本...
+    foregroundColorLabel: '前景色:'
+    backgroundColorLabel: '背景色:'
+    errorResistanceLabel: '错误抵抗:'
+    downloadButton: 下载二维码
+    low: 低
+    medium: 中
+    quartile: 四分位
+    high: 高
+  
   wifi-qrcode-generator:
     title: WiFi 二维码生成器
     description: 生成和下载QR码以快速连接到WiFi网络。
+    encryptionMethodLabel: 加密方式
+    noPasswordLabel: 无密码
+    wpaWpa2Label: WPA/WPA2
+    wepLabel: WEP
+    wpa2EapLabel: WPA2-EAP
+    ssidLabel: '网络名称:'
+    ssidPlaceholder: 您的WiFi网络名称...
+    hiddenSsidLabel: 隐藏网络
+    passwordLabel: '密码:'
+    passwordPlaceholder: 您的WiFi密码...
+    eapMethodLabel: EAP方法
+    identityLabel: '身份:'
+    identityPlaceholder: 您的EAP身份...
+    anonymousLabel: 匿名?
+    eapPhase2MethodLabel: EAP第二阶段方法
+    foregroundColorLabel: '前景色:'
+    backgroundColorLabel: '背景色:'
+    downloadButton: 下载二维码
 
   xml-formatter:
     title: XML 格式化
     description: 将XML字符串修饰为友好的可读格式。
+    collapseContentLabel: '折叠内容:'
+    indentSizeLabel: '缩进大小:'
+    yourXmlLabel: 您的XML
+    yourXmlPlaceholder: 在此处粘贴您的XML...
+    formattedXmlLabel: 来自您的XML的格式化XML
+    invalidXmlMessage: 提供的XML无效。
 
   temperature-converter:
     title: 温度转换器
     description: 开尔文、摄氏度、华氏度、兰金、德莱尔、牛顿、雷奥穆尔和罗默温度度数转换。
+    units:
+      kelvin: 开尔文
+      celsius: 摄氏度
+      fahrenheit: 华氏度
+      rankine: 兰金
+      delisle: 德莱尔
+      newton: 牛顿
+      reaumur: 雷奥穆尔
+      romer: 罗默
 
   chmod-calculator:
     title: Chmod 计算器
     description: 使用此在线的chmod计算器计算chmod权限和命令。
+    readPermission: 读取 (4)
+    writePermission: 写入 (2)
+    executePermission: 执行 (1)
+    ownerLabel: 所有者 (u)
+    groupLabel: 组 (g)
+    publicLabel: 公共 (o)
+    chmodCommand: chmod {0} 路径
 
   rsa-key-pair-generator:
     title: RSA密钥对生成器
     description: 生成新的随机RSA私钥和公钥pem证书。
+    bitsLabel: '位数:'
+    refreshKeyPairButton: 刷新密钥对
+    publicKeyLabel: 公钥
+    privateKeyLabel: 私钥
+    bitsValidationMessage: 位数应该在256到16384之间并且是8的倍数
 
   html-wysiwyg-editor:
     title: HTML所见即所得编辑器
     description: 在线HTML编辑器具有功能丰富的所见即所得编辑器，立即获得内容的源代码。
+    initialContent: '<h1>您好!</h1><p>欢迎使用此HTML所见即所得编辑器</p>'
+    boldLabel: 粗体
+    italicLabel: 斜体
+    strikeLabel: 删除线
+    inlineCodeLabel: 行内代码
+    heading1Label: 标题1
+    heading2Label: 标题2
+    heading3Label: 标题3
+    heading4Label: 标题4
+    bulletListLabel: 项目符号列表
+    orderedListLabel: 编号列表
+    codeBlockLabel: 代码块
+    blockquoteLabel: 引用
+    hardBreakLabel: 换行
+    clearFormatLabel: 清除格式
+    undoLabel: 撤销
+    redoLabel: 重做
 
   yaml-to-toml:
     title: YAML 到 TOML
     description: 解析YAML并将其转换为TOML。
+    inputLabel: 您的YAML
+    inputPlaceholder: 在此处粘贴您的YAML...
+    outputLabel: 来自您YAML的TOML
+    invalidYamlMessage: 提供的YAML无效。
 
   mac-address-generator:
     title: MAC 地址生成器
     description: 输入数量和前缀。MAC地址将以您选择的大小写（大写或小写）生成
+    quantityLabel: 数量
+    prefixLabel: MAC地址前缀
+    prefixPlaceholder: 设置前缀，例如 64:16:7F
+    caseLabel: 大小写
+    separatorLabel: 分隔符
+    uppercaseLabel: 大写
+    lowercaseLabel: 小写
+    noneLabel: 无
+    refreshButton: 刷新
+    copyButton: 复制
+    macAddressesCopiedNotification: MAC地址已复制到剪贴板
 
   json-diff:
     title: JSON 差异比较
     description: 比较两个JSON对象并获得它们之间的差异。
+    firstJsonLabel: 您的第一个JSON
+    firstJsonPlaceholder: 在此处粘贴您的第一个JSON...
+    jsonToCompareLabel: 您要比较的JSON
+    jsonToComparePlaceholder: 在此处粘贴您要比较的JSON...
+    onlyShowDifferencesLabel: 仅显示差异
+    jsonsAreTheSameMessage: 提供的JSON相同
+    invalidJsonFormatMessage: 无效的JSON格式
+
+  safelink-decoder:
+    title: Outlook Safelink解码器
+    description: 解码Outlook Safelink URL以获取原始链接。
+    inputLabel: '您的输入Outlook Safelink Url:'
+    inputPlaceholder: '您的输入Outlook Safelink Url...'
+    outputLabel: '输出解码的URL:'
+    invalidSafeLinkUrlMessage: 提供的SafeLinks URL无效
+
   jwt-parser:
     title: JWT 解析器
     description: 解析和解码JSON Web Token（jwt）并显示其内容。
+    jwtInputLabel: JWT解码
+    jwtInputPlaceholder: 在此处放置您的令牌...
+    headerLabel: 头部
+    payloadLabel: 载荷
+    invalidJwtMessage: 无效的JWT
 
   date-converter:
     title: 日期时间转换器
     description: 将日期和时间转换为各种不同的格式
+    inputPlaceholder: 在这里输入您的日期字符串...
+    jsLocaleDateString: JS本地日期字符串
+    iso8601: ISO 8601
+    iso9075: ISO 9075
+    rfc3339: RFC 3339
+    rfc7231: RFC 7231
+    unixTimestamp: Unix时间戳
+    timestamp: 时间戳
+    utcFormat: UTC格式
+    mongoObjectId: Mongo对象ID
+    excelDateTime: Excel日期/时间
+    invalidDate: 无效日期...
+    invalidDateFormat: 此日期对于此格式无效
 
   phone-parser-and-formatter:
     title: 电话分析器和格式化程序
     description: 解析、验证和格式化电话号码。获取有关电话号码的信息，如国家/地区代码、类型等。
+    defaultCountryCodeLabel: '默认国家/地区代码:'
+    phonePlaceholder: 输入电话号码
+    phoneNumberLabel: '电话号码:'
+    invalidPhoneMessage: 无效的电话号码
+    countryLabel: 国家/地区
+    countryCallingCodeLabel: 国家/地区呼叫代码
+    isValidLabel: 是否有效?
+    isPossibleLabel: 是否可能?
+    typeLabel: 类型
+    internationalFormatLabel: 国际格式
+    nationalFormatLabel: 国内格式
+    e164FormatLabel: E.164 格式
+    rfc3966FormatLabel: RFC3966 格式
+    unknown: 未知
 
   ipv4-subnet-calculator:
     title: IPv4子网计算器
     description: 解析IPv4 CIDR块，并获取有关子网络的所有所需信息。
+    inputLabel: 带或不带掩码的IPv4地址
+    inputPlaceholder: IPv4地址...
+    parseErrorMessage: 无法解析此地址，请检查格式
+    netmaskLabel: 网络掩码
+    networkAddressLabel: 网络地址
+    networkMaskLabel: 网络掩码
+    networkMaskInBinaryLabel: 二进制网络掩码
+    cidrNotationLabel: CIDR表示法
+    wildcardMaskLabel: 通配符掩码
+    networkSizeLabel: 网络大小
+    firstAddressLabel: 首个地址
+    lastAddressLabel: 最后地址
+    broadcastAddressLabel: 广播地址
+    ipClassLabel: IP类别
+    noBroadcastAddressMessage: 此掩码没有广播地址
+    unknownClassTypeMessage: 未知类别类型
+    previousBlockButton: 上一块
+    nextBlockButton: 下一块
 
   og-meta-generator:
     title: 开放式图形元生成器
     description: 为您的网站生成开放式图形和社交html元标记。
+    yourMetaTagsLabel: 您的元标签
+    sectionNames:
+      generalInformation: 一般信息
+      image: 图片
+      twitter: Twitter
+    labels:
+      pageType: 页面类型
+      title: 标题
+      description: 描述
+      pageUrl: 页面URL
+      imageUrl: 图片网址
+      imageAlt: 图片替代文字
+      width: 宽度
+      height: 高度
+      cardType: 卡片类型
+      siteAccount: 站点账号
+      creatorAccount: 创建者账号
+      publishingDate: 发布日期
+      modificationDate: 修改日期
+      expirationDate: 过期日期
+      author: 作者
+      section: 分区
+      tag: 标签
+      firstName: 名
+      lastName: 姓
+      username: 用户名
+      gender: 性别
+      songDetails: 歌曲详情
+      duration: 时长
+      album: 专辑
+      disc: 光盘
+      track: 音轨
+      musician: 音乐家
+      movieDetails: 电影详情
+      actor: 演员
+      director: 导演
+      writer: 编剧
+      albumDetails: 专辑详情
+      song: 歌曲
+      isbn: 国际标准书号
+      releaseDate: 发布日期
+    placeholders:
+      bookAuthor: 谁写了这本书...
+      isbn: 国际标准书号...
+      releaseDate: 书籍发布的日期...
+      bookTag: 与这本书相关的标签词...
+
+      selectType: 选择您的网站类型...
+      enterTitle: 输入您网站的标题...
+      enterDescription: 输入您网站的描述...
+      enterUrl: 输入您网站的网址...
+      imageUrl: 您网站社交媒体图片的网址...
+      imageAlt: 您网站社交媒体图片的替代文字...
+      width: 您网站社交媒体图片的宽度(像素)...
+      height: 您网站社交媒体图片的高度(像素)...
+      cardType: Twitter卡片类型...
+      siteAccount: '网站的Twitter账号名称'
+      creatorAccount: '创建者的Twitter账号名称'
+      publishingDate: 文章首次发布的时间...
+      modificationDate: 文章上次修改的时间...
+      expirationDate: 文章过期的时间...
+      author: 文章的作者...
+      section: 高级分区名称。例如：科技。
+      tag: 与此文章相关的标签词...
+      firstName: 输入该人的名字...
+      lastName: 输入该人的姓氏...
+      username: 输入该人的用户名...
+      gender: 输入该人的性别...
+      songDuration: 歌曲的时长...
+      songAlbum: 歌曲所属的专辑...
+      songDisc: 歌曲所在的专辑光盘...
+      songTrack: 歌曲的音轨...
+      songMusician: 创作这首歌的音乐家...
+      actor: 演员/女演员的名字...
+      director: 导演的名字...
+      writer: 电影编剧...
+      movieDuration: 电影的长度（秒）...
+      movieReleaseDate: 电影发行的日期...
+      movieTag: 与此电影相关的标签词...
+      albumSong: 专辑中的歌曲...
+      albumDisc: 与音乐专辑光盘相同但相反...
+      albumTrack: 与音乐专辑音轨相同但相反...
+      albumMusician: 创作这首歌的音乐家...
+      albumReleaseDate: 专辑发行的日期...
+    typeOptions:
+      website: 网站
+      article: 文章
+      book: 书籍
+      profile: 个人资料
+      music: 音乐
+      song: 歌曲
+      musicAlbum: 音乐专辑
+      playlist: 播放列表
+      radioStation: 电台
+      video: 视频
+      movie: 电影
+      episode: 剧集
+      tvShow: 电视节目
+      otherVideo: 其他视频
+    twitterCardOptions:
+      summary: 摘要
+      summaryLargeImage: 带大图的摘要
+      application: 应用
+      player: 播放器
 
   ipv6-ula-generator:
     title: IPv6 ULA生成器
     description: 根据RFC4193在网络上生成您自己的本地不可路由IP地址。
+    infoTitle: 信息
+    infoDescription: 该工具使用IETF建议的第一种方法，结合当前时间戳和MAC地址、SHA1哈希以及较低的40位来生成您的随机ULA。
+    macAddressLabel: MAC地址
+    typeMacAddressPlaceholder: 输入MAC地址
+    ipv6UlaLabel: IPv6 ULA
+    firstRoutableBlockLabel: 首个可路由块
+    lastRoutableBlockLabel: 最后可路由块
 
   hash-text:
     title: Hash 文本
@@ -339,34 +1118,106 @@ tools:
   json-to-toml:
     title: JSON 转 TOML
     description: 解析JSON并将其转换为TOML。
+    inputLabel: 您的JSON
+    inputPlaceholder: 在此处粘贴您的JSON...
+    outputLabel: 来自您JSON的TOML
+    invalidJsonMessage: 提供的JSON无效。
 
   device-information:
     title: 设备信息
     description: 获取有关当前设备的信息（屏幕大小、像素比率、用户代理…）
+    screenSectionName: 屏幕
+    screenSizeLabel: 屏幕尺寸
+    orientationLabel: 方向
+    orientationAngleLabel: 方向角度
+    colorDepthLabel: 颜色深度
+    pixelRatioLabel: 像素比率
+    windowSizeLabel: 窗口尺寸
+    deviceSectionName: 设备
+    browserVendorLabel: 浏览器厂商
+    languagesLabel: 语言
+    platformLabel: 平台
+    userAgentLabel: 用户代理
+    unknownValue: 未知
 
   pdf-signature-checker:
     title: PDF签名检查器
     description: '验证PDF文件的签名。签名的PDF文件包含一个或多个签名，可用于确定文件的内容在签名后是否已被更改。'
+    dragAndDropLabel: 将PDF文件拖放到此处，或点击选择文件
+    noSignaturesMessage: 在提供的文件中未找到签名。
+    signatureCertificatesLabel: '签名 {0} 证书:'
+    validityPeriodLabel: 有效期
+    issuedByLabel: 签发者
+    issuedToLabel: 签发给
+    pemCertificateLabel: PEM证书
+    notBeforeLabel: 不早于
+    notAfterLabel: 不晚于
+    commonNameLabel: 通用名称
+    organizationNameLabel: 组织名称
+    countryNameLabel: 国家名称
+    localityNameLabel: 地区名称
+    organizationalUnitNameLabel: 组织单位名称
+    stateOrProvinceNameLabel: 州/省名称
+    viewPemCertLabel: 查看PEM证书
+
+  fileUpload:
+    browseFilesButton: 浏览文件
+    dragAndDropLabel: 拖放文件到这里，或点击选择文件
+
 
   json-minify:
     title: JSON 压缩
     description: 通过删除不必要的空白来缩小和压缩JSON。
+    rawJsonLabel: 您的原始JSON
+    rawJsonPlaceholder: 在此处粘贴您的原始JSON...
+    minifiedVersionLabel: 您的JSON压缩版本
+    invalidJsonMessage: 提供的JSON无效。
 
   ulid-generator:
     title: ULID 生成器
     description: 生成随机的通用唯一词典可排序标识符（ULID）。
+    quantityLabel: '数量:'
+    formatLabel: '格式:'
+    refreshButton: 刷新
+    copyButton: 复制
+    copyNotification: ULIDs已复制到剪贴板
 
   string-obfuscator:
     title: 字符串混淆器
     description: 混淆字符串（如秘密、IBAN 或令牌），使其可共享和可识别，而不泄露其内容。
+    label: '要混淆的字符串:'
+    placeholder: 输入要混淆的字符串
+    keepFirstLabel: 保留前几位
+    keepLastLabel: 保留后几位
+    keepSpacesLabel: 保留空格
 
   base-converter:
     title: 整数基转换器
     description: 在不同的基数（十进制、十六进制、二进制、八进制、base64…）之间转换数字
+    inputNumberLabel: 输入数字
+    inputNumberPlaceholder: '在这里输入您的数字（例如：42）'
+    inputBaseLabel: 输入基数
+    inputBasePlaceholder: '在这里输入您的输入基数（例如：10）'
+    binaryLabel: 二进制(2)
+    binaryPlaceholder: 二进制版本将显示在这里...
+    octalLabel: 八进制(8)
+    octalPlaceholder: 八进制版本将显示在这里...
+    decimalLabel: 十进制(10)
+    decimalPlaceholder: 十进制版本将显示在这里...
+    hexadecimalLabel: 十六进制(16)
+    hexadecimalPlaceholder: 十六进制版本将显示在这里...
+    base64Label: Base64(64)
+    base64Placeholder: Base64版本将显示在这里...
+    customBaseLabel: '自定义:'
+    customBasePlaceholder: '基数 {0} 将显示在这里...'
 
   yaml-to-json-converter:
     title: YAML到JSON转换器
     description: 使用此在线转换器将YAML转换为JSON。
+    inputLabel: 您的YAML
+    inputPlaceholder: 在此处粘贴您的YAML...
+    outputLabel: 来自您YAML的JSON
+    invalidYamlMessage: 提供的YAML无效。
 
   uuid-generator:
     title: UUIDs 生成器
@@ -391,26 +1242,77 @@ tools:
   ipv4-address-converter:
     title: Ipv4地址转换器
     description: 在ipv6中，将ip地址转换为十进制、二进制、十六进制或事件
+    inputLabel: IPv4地址
+    inputPlaceholder: IPv4地址...
+    invalidIpv4Message: 无效的IPv4地址
+    decimalLabel: 十进制
+    hexadecimalLabel: 十六进制
+    binaryLabel: 二进制
+    ipv6Label: IPv6
+    ipv6ShortLabel: IPv6（简短）
+    correctIpv4Placeholder: 设置一个正确的IPv4地址
 
   text-statistics:
     title: 文本统计
     description: 获取有关文本、字符数、字数、大小等的信息
+    textPlaceholder: 您的文本...
+    characterCountLabel: 字符数
+    wordCountLabel: 单词数
+    lineCountLabel: 行数
+    byteSizeLabel: 字节大小
 
   text-to-nato-alphabet:
     title: 文本转北约字母表
     description: 将文本转换为北约拼音字母以进行口头传播。
+    inputLabel: 您要转换为北约音标字母的文本
+    inputPlaceholder: 在此处放置您的文本...
+    outputLabel: 您的文本以北约音标字母表示
+    copyButtonLabel: 复制北约字符串
+    copyNotification: 北约字母字符串已复制
 
   basic-auth-generator:
     title: 基本身份验证生成器
     description: 从用户名和密码生成 base64 基本身份验证标头。
+    usernameLabel: 用户名
+    usernamePlaceholder: 您的用户名...
+    passwordLabel: 密码
+    passwordPlaceholder: 您的密码...
+    authorizationHeaderLabel: 'Authorization header:'
+    copyHeaderButton: 复制标头
+    copyNotification: 标头已复制到剪贴板
 
   text-to-unicode:
     title: 文本转 Unicode
     description: 解析文本并将其转换为 unicode，反之亦然
+    textToUnicodeCardTitle: 文本到Unicode
+    enterTextToConvertLabel: 输入要转换为Unicode的文本
+    enterTextPlaceholder: 例如：'Hello Avengers'
+    unicodeFromTextLabel: 您文本的Unicode表示
+    unicodePlaceholder: 您文本的Unicode表示将显示在这里
+    copyUnicodeButtonLabel: 复制Unicode到剪贴板
+    unicodeToTextCardTitle: Unicode到文本
+    enterUnicodeToConvertLabel: 输入要转换为文本的Unicode
+    enterUnicodePlaceholder: 输入Unicode
+    textFromUnicodeLabel: 您Unicode的文本表示
+    textPlaceholder: 您Unicode的文本表示将显示在这里
+    copyTextButtonLabel: 复制文本到剪贴板
 
   ipv4-range-expander:
     title: IPv4范围扩展器
     description: 给定起始和结束IPv4地址，此工具使用其CIDR表示法计算有效的IPv4网络。
+    invalidIpv4Message: 无效的IPv4地址
+    startAddressLabel: 起始地址
+    endAddressLabel: 结束地址
+    addressesInRangeLabel: 范围内的地址数
+    cidrLabel: CIDR
+    startAddressPlaceholder: 起始IPv4地址...
+    endAddressPlaceholder: 结束IPv4地址...
+    oldValueLabel: 旧值
+    newValueLabel: 新值
+    invalidCombinationTitle: 起始和结束IPv4地址组合无效
+    invalidCombinationMessage: 结束IPv4地址小于起始IPv4地址。这是无效的，无法计算结果。
+    solutionMessage: 在大多数情况下，解决此问题的方法是交换起始和结束地址。
+    switchAddressesButton: 交换起始和结束IPv4地址
 
   text-diff:
     title: 文本比较
@@ -419,14 +1321,81 @@ tools:
   otp-generator:
     title: OTP代码生成器
     description: 为多因素身份验证生成和验证基于时间的OTP（一次性密码）。
+    secretLabel: 密钥
+    secretPlaceholder: 粘贴您的TOTP密钥...
+    generateSecretTooltip: 生成一个新的随机密钥
+    nextInLabel: 剩余
+    secondsLabel: 秒
+    secretHexLabel: 密钥(十六进制)
+    secretHexPlaceholder: 十六进制密钥将显示在此处
+    epochLabel: 时间戳
+    epochPlaceholder: 以秒为单位的时间戳将显示在此处
+    iterationLabel: 迭代次数
+    countLabel: '计数:'
+    paddedHexLabel: '填充十六进制:'
+    iterationPlaceholder: 迭代计数将显示在此处
+    iterationHexPlaceholder: 十六进制迭代计数将显示在此处
+    openUriButton: 在新标签页中打开密钥URI
+    secretValidationMessage: 密钥应该是base32字符串
+    emptySecretMessage: 请设置一个密钥
+    previousLabel: 上一个
+    currentOtpLabel: 当前OTP
+    nextLabel: 下一个
+    copied: 已复制！
+    copyPreviousOtpTooltip: 复制上一个OTP
+    copyCurrentOtpTooltip: 复制当前OTP
+    copyNextOtpTooltip: 复制下一个OTP
 
   url-encoder:
     title: 编码/解码url格式的字符串
-    description: 编码为url编码格式（也称为“百分比编码”）或从中解码。
+    description: 编码为url编码格式（也称为"百分比编码"）或从中解码。
+    encodeCardTitle: 编码
+    decodeCardTitle: 解码
+    yourStringLabel: '您的字符串:'
+    yourEncodedStringLabel: '您的字符串已编码:'
+    yourDecodedStringLabel: '您的字符串已解码:'
+    stringToEncodePlaceholder: 要编码的字符串
+    stringToDecodePlaceholder: 要解码的字符串
+    encodedStringPlaceholder: 您的字符串已编码
+    decodedStringPlaceholder: 您的字符串已解码
+    copyButton: 复制
+    copyEncodeNotification: 编码字符串已复制到剪贴板
+    copyDecodeNotification: 解码字符串已复制到剪贴板
+    parseErrorMessage: 无法解析此字符串
 
   text-to-binary:
     title: 文本到 ASCII 二进制
     description: 将文本转换为其 ASCII 二进制表示形式，反之亦然。
+    textToBinaryCardTitle: 文本到ASCII二进制
+    enterTextToConvertLabel: 输入要转换为二进制的文本
+    enterTextPlaceholder: 例如：'Hello world'
+    binaryFromTextLabel: 您文本的二进制表示
+    binaryPlaceholder: 您文本的二进制表示将显示在这里
+    copyBinaryButtonLabel: 复制二进制到剪贴板
+    binaryToTextCardTitle: ASCII二进制到文本
+    enterBinaryToConvertLabel: 输入要转换为文本的二进制
+    enterBinaryPlaceholder: 例如：'01001000 01100101 01101100 01101100 01101111'
+    textFromBinaryLabel: 您二进制的文本表示
+    textPlaceholder: 您二进制的文本表示将显示在这里
+    copyTextButtonLabel: 复制文本到剪贴板
+    invalidBinaryMessage: 二进制应该是8位的倍数的有效ASCII二进制字符串
+
+  xml-to-json:
+    title: XML转JSON
+    description: 将XML转换为JSON
+    inputLabel: 您的XML内容
+    inputPlaceholder: 在此处粘贴您的XML内容...
+    outputLabel: 转换后的JSON
+    invalidXmlMessage: 提供的XML无效。
+
+  json-to-xml:
+    title: JSON转XML
+    description: 将JSON转换为XML
+    inputLabel: 您的JSON内容
+    inputPlaceholder: 在此处粘贴您的JSON内容...
+    outputLabel: 转换后的XML
+    invalidJsonMessage: 提供的JSON无效。
+
   image-url-to-base64:
     title: 图片URL转Base64
     description: 将图片URL转换为Base64编码
@@ -440,3 +1409,53 @@ tools:
     previewAlt: 图片预览
     copied: Base64编码已复制到剪贴板
     error: '转换图片URL为Base64时出错: {error}'
+
+  regex-tester:
+    title: 正则表达式测试器
+    description: 使用示例文本测试您的正则表达式。
+    regexCardTitle: 正则表达式
+    regexInputLabel: '要测试的正则表达式:'
+    regexInputPlaceholder: 放置要测试的正则表达式
+    seeCheatsheetLink: 查看正则表达式速查表
+    globalSearchLabel: 全局搜索. (g)
+    caseInsensitiveLabel: 不区分大小写搜索. (i)
+    multilineLabel: 多行(m)
+    singlelineLabel: 单行(s)
+    unicodeLabel: Unicode(u)
+    unicodeSetsLabel: Unicode集合(v)
+    textToMatchLabel: '要匹配的文本:'
+    textToMatchPlaceholder: 放置要匹配的文本
+    matchesCardTitle: 匹配项
+    indexColumnLabel: 文本中的索引
+    valueColumnLabel: 值
+    capturesColumnLabel: 捕获
+    groupsColumnLabel: 组
+    noMatchMessage: 无匹配
+    sampleCardTitle: 示例匹配文本
+    diagramCardTitle: 正则表达式图表
+    invalidRegexMessage: '无效的正则表达式: {0}'
+
+  regex-memo:
+    title: 正则表达式备忘录
+    description: JavaScript正则表达式速查表
+
+  markdown-to-html:
+    title: Markdown to HTML
+    description: 将Markdown转换为HTML
+    inputLabel: '您要转换的Markdown:'
+    inputPlaceholder: 您的Markdown内容...
+    outputLabel: '输出HTML:'
+    printButtonLabel: 打印为PDF
+
+  ascii-text-drawer:
+    title: ASCII艺术文字生成器
+    description: 使用多种字体和样式创建ASCII艺术文字。
+    yourTextLabel: '您的文字:'
+    textPlaceholder: 您要绘制的文字
+    fontLabel: '字体:'
+    fontPlaceholder: 选择要使用的字体
+    widthLabel: '宽度:'
+    widthPlaceholder: 文字的宽度
+    loadingFont: 正在加载字体...
+    errorText: 当前设置导致错误。
+    asciiArtLabel: 'ASCII艺术文字:'

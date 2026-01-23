@@ -2,6 +2,7 @@
 import { type FormatOptionsWithLanguage, format as formatSQL } from 'sql-formatter';
 import TextareaCopyable from '@/components/TextareaCopyable.vue';
 import { useStyleStore } from '@/stores/style.store';
+import { translate as t } from '@/plugins/i18n.plugin';
 
 const inputElement = ref<HTMLElement>();
 const styleStore = useStyleStore();
@@ -23,49 +24,49 @@ const prettySQL = computed(() => formatSQL(rawSQL.value, config));
       <c-select
         v-model:value="config.language"
         flex-1
-        label="Dialect"
+        :label="t('tools.sql-prettify.dialectLabel')"
         :options="[
-          { label: 'GCP BigQuery', value: 'bigquery' },
-          { label: 'IBM DB2', value: 'db2' },
-          { label: 'Apache Hive', value: 'hive' },
-          { label: 'MariaDB', value: 'mariadb' },
-          { label: 'MySQL', value: 'mysql' },
-          { label: 'Couchbase N1QL', value: 'n1ql' },
-          { label: 'Oracle PL/SQL', value: 'plsql' },
-          { label: 'PostgreSQL', value: 'postgresql' },
-          { label: 'Amazon Redshift', value: 'redshift' },
-          { label: 'Spark', value: 'spark' },
-          { label: 'Standard SQL', value: 'sql' },
-          { label: 'sqlite', value: 'sqlite' },
-          { label: 'SQL Server Transact-SQL', value: 'tsql' },
+          { label: t('tools.sql-prettify.dialectBigQuery'), value: 'bigquery' },
+          { label: t('tools.sql-prettify.dialectDB2'), value: 'db2' },
+          { label: t('tools.sql-prettify.dialectHive'), value: 'hive' },
+          { label: t('tools.sql-prettify.dialectMariaDB'), value: 'mariadb' },
+          { label: t('tools.sql-prettify.dialectMySQL'), value: 'mysql' },
+          { label: t('tools.sql-prettify.dialectN1QL'), value: 'n1ql' },
+          { label: t('tools.sql-prettify.dialectPLSQL'), value: 'plsql' },
+          { label: t('tools.sql-prettify.dialectPostgreSQL'), value: 'postgresql' },
+          { label: t('tools.sql-prettify.dialectRedshift'), value: 'redshift' },
+          { label: t('tools.sql-prettify.dialectSpark'), value: 'spark' },
+          { label: t('tools.sql-prettify.dialectStandardSQL'), value: 'sql' },
+          { label: t('tools.sql-prettify.dialectSQLite'), value: 'sqlite' },
+          { label: t('tools.sql-prettify.dialectTSQL'), value: 'tsql' },
         ]"
       />
       <c-select
-        v-model:value="config.keywordCase" label="Keyword case"
+        v-model:value="config.keywordCase" :label="t('tools.sql-prettify.keywordCaseLabel')"
         flex-1
         :options="[
-          { label: 'UPPERCASE', value: 'upper' },
-          { label: 'lowercase', value: 'lower' },
-          { label: 'Preserve', value: 'preserve' },
+          { label: t('tools.sql-prettify.keywordCaseUppercase'), value: 'upper' },
+          { label: t('tools.sql-prettify.keywordCaseLowercase'), value: 'lower' },
+          { label: t('tools.sql-prettify.keywordCasePreserve'), value: 'preserve' },
         ]"
       />
       <c-select
-        v-model:value="config.indentStyle" label="Indent style"
+        v-model:value="config.indentStyle" :label="t('tools.sql-prettify.indentStyleLabel')"
         flex-1
         :options="[
-          { label: 'Standard', value: 'standard' },
-          { label: 'Tabular left', value: 'tabularLeft' },
-          { label: 'Tabular right', value: 'tabularRight' },
+          { label: t('tools.sql-prettify.indentStyleStandard'), value: 'standard' },
+          { label: t('tools.sql-prettify.indentStyleTabularLeft'), value: 'tabularLeft' },
+          { label: t('tools.sql-prettify.indentStyleTabularRight'), value: 'tabularRight' },
         ]"
       />
     </div>
   </div>
 
-  <n-form-item label="Your SQL query">
+  <n-form-item :label="t('tools.sql-prettify.sqlQueryLabel')">
     <c-input-text
       ref="inputElement"
       v-model:value="rawSQL"
-      placeholder="Put your SQL query here..."
+      :placeholder="t('tools.sql-prettify.sqlQueryPlaceholder')"
       rows="20"
       multiline
       autocomplete="off"
@@ -75,7 +76,7 @@ const prettySQL = computed(() => formatSQL(rawSQL.value, config));
       monospace
     />
   </n-form-item>
-  <n-form-item label="Prettify version of your query">
+  <n-form-item :label="t('tools.sql-prettify.prettifyVersionLabel')">
     <TextareaCopyable :value="prettySQL" language="sql" :follow-height-of="inputElement" />
   </n-form-item>
 </template>

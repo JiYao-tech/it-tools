@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useCopy } from '@/composable/copy';
+import { translate as t } from '@/plugins/i18n.plugin';
 
 const props = defineProps<{ tokens: { previous: string; current: string; next: string } }>();
 const { copy: copyPrevious, isJustCopied: previousCopied } = useCopy({ createToast: false });
@@ -13,29 +14,29 @@ const { tokens } = toRefs(props);
   <div>
     <div mb-5px w-full flex items-center>
       <div flex-1 text-left>
-        Previous
+        {{ t('tools.otp-generator.previousLabel') }}
       </div>
       <div flex-1 text-center>
-        Current OTP
+        {{ t('tools.otp-generator.currentOtpLabel') }}
       </div>
       <div flex-1 text-right>
-        Next
+        {{ t('tools.otp-generator.nextLabel') }}
       </div>
     </div>
     <div flex items-center>
-      <c-tooltip :tooltip="previousCopied ? 'Copied !' : 'Copy previous OTP'" position="bottom" flex-1>
+      <c-tooltip :tooltip="previousCopied ? t('tools.otp-generator.copied') : t('tools.otp-generator.copyPreviousOtpTooltip')" position="bottom" flex-1>
         <c-button data-test-id="previous-otp" w-full important:h-12 important:rounded-r-none important:font-mono @click.prevent="copyPrevious(tokens.previous)">
           {{ tokens.previous }}
         </c-button>
       </c-tooltip>
-      <c-tooltip :tooltip="currentCopied ? 'Copied !' : 'Copy current OTP'" position="bottom" flex-1 flex-basis-5xl>
+      <c-tooltip :tooltip="currentCopied ? t('tools.otp-generator.copied') : t('tools.otp-generator.copyCurrentOtpTooltip')" position="bottom" flex-1 flex-basis-5xl>
         <c-button
           data-test-id="current-otp" w-full important:border-x="1px solid gray op-40" important:h-12 important:rounded-0 important:text-22px @click.prevent="copyCurrent(tokens.current)"
         >
           {{ tokens.current }}
         </c-button>
       </c-tooltip>
-      <c-tooltip :tooltip="nextCopied ? 'Copied !' : 'Copy next OTP'" position="bottom" flex-1>
+      <c-tooltip :tooltip="nextCopied ? t('tools.otp-generator.copied') : t('tools.otp-generator.copyNextOtpTooltip')" position="bottom" flex-1>
         <c-button data-test-id="next-otp" w-full important:h-12 important:rounded-l-none @click.prevent="copyNext(tokens.next)">
           {{ tokens.next }}
         </c-button>

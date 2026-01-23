@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import _ from 'lodash';
+import { translate as t } from '@/plugins/i18n.plugin';
 
 const props = withDefaults(defineProps<{
   multiple?: boolean
@@ -8,7 +9,7 @@ const props = withDefaults(defineProps<{
 }>(), {
   multiple: false,
   accept: undefined,
-  title: 'Drag and drop files here, or click to select files',
+  title: t('tools.fileUpload.dragAndDropLabel'),
 });
 
 const emit = defineEmits<{
@@ -88,7 +89,7 @@ function handleUpload(files: FileList | null | undefined) {
       </div>
 
       <c-button>
-        Browse files
+        {{ t('tools.fileUpload.browseFilesButton') }}
       </c-button>
     </slot>
   </div>

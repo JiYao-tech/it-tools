@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import markdownit from 'markdown-it';
 import TextareaCopyable from '@/components/TextareaCopyable.vue';
+import { translate as t } from '@/plugins/i18n.plugin';
 
 const inputMarkdown = ref('');
 const outputHtml = computed(() => {
@@ -23,21 +24,21 @@ function printHtml() {
     <c-input-text
       v-model:value="inputMarkdown"
       multiline raw-text
-      placeholder="Your Markdown content..."
+      :placeholder="t('tools.markdown-to-html.inputPlaceholder')"
       rows="8"
       autofocus
-      label="Your Markdown to convert:"
+      :label="t('tools.markdown-to-html.inputLabel')"
     />
 
     <n-divider />
 
-    <n-form-item label="Output HTML:">
+    <n-form-item :label="t('tools.markdown-to-html.outputLabel')">
       <TextareaCopyable :value="outputHtml" :word-wrap="true" language="html" />
     </n-form-item>
 
     <div flex justify-center>
       <n-button @click="printHtml">
-        Print as PDF
+        {{ t('tools.markdown-to-html.printButtonLabel') }}
       </n-button>
     </div>
   </div>

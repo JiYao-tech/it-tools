@@ -60,24 +60,57 @@ search:
 tools:
   categories:
     favorite-tools: 'Your favorite tools'
-    crypto: Crypto
-    converter: Converter
-    web: Web
+    crypto: 'Crypto'
+    converter: 'Converter'
+    web: 'Web'
     images and videos: 'Images & Videos'
-    development: Development
-    network: Network
-    math: Math
-    measurement: Measurement
-    text: Text
-    data: Data
+    development: 'Development'
+    network: 'Network'
+    math: 'Math'
+    measurement: 'Measurement'
+    text: 'Text'
+    data: 'Data'
 
   password-strength-analyser:
     title: Password strength analyser
     description: Discover the strength of your password with this client-side-only password strength analyser and crack time estimation tool.
+    passwordPlaceholder: Enter a password...
+    crackDurationLabel: Duration to crack this password with brute force
+    passwordLengthLabel: 'Password length:'
+    entropyLabel: 'Entropy:'
+    charsetSizeLabel: 'Character set size:'
+    scoreLabel: 'Score:'
+    noteLabel: 'Note:'
+    noteDescription: The computed strength is based on the time it would take to crack the password using a brute force approach, it does not take into account the possibility of a dictionary attack.
+    instantly: Instantly
+    lessThanASecond: Less than a second
+    millenium: millenium
+    millennia: millennia
+    century: century
+    centuries: centuries
+    decade: decade
+    decades: decades
+    year: year
+    years: years
+    month: month
+    months: months
+    week: week
+    weeks: weeks
+    day: day
+    days: days
+    hour: hour
+    hours: hours
+    minute: minute
+    minutes: minutes
+    second: second
+    seconds: seconds
 
   chronometer:
     title: Chronometer
     description: Monitor the duration of a thing. Basically a chronometer with simple chronometer features.
+    startButton: Start
+    stopButton: Stop
+    resetButton: Reset
 
   token-generator:
     title: Token generator
@@ -93,33 +126,117 @@ tools:
     button:
       copy: Copy
       refresh: Refresh
+  cDiffEditor:
+    originalText: original text
+    modifiedText: modified text
+
   percentage-calculator:
     title: Percentage calculator
     description: Easily calculate percentages from a value to another value, or from a percentage to a value.
+    whatIsLabel: What is
+    percentOfLabel: '% of'
+    xIsWhatPercentOfYLabel: X is what percent of Y
+    isWhatPercentOfLabel: is what percent of
+    percentageIncreaseDecreaseLabel: What is the percentage increase/decrease
+    xPlaceholder: X
+    yPlaceholder: Y
+    fromPlaceholder: From
+    toPlaceholder: To
+    resultPlaceholder: Result
 
   svg-placeholder-generator:
     title: SVG placeholder generator
     description: Generate svg images to use as a placeholder in your applications.
+    widthLabel: Width (in px)
+    widthPlaceholder: SVG width...
+    heightLabel: Height (in px)
+    heightPlaceholder: SVG height...
+    backgroundLabel: Background
+    textColorLabel: Text color
+    fontSizeLabel: Font size
+    fontSizePlaceholder: Font size...
+    customTextLabel: Custom text
+    customTextPlaceholder: Default is {0}x{1}
+    useExactSizeLabel: Use exact size
+    svgElementLabel: SVG HTML element
+    svgBase64Label: SVG in Base64
+    copySvgButton: Copy svg
+    copyBase64Button: Copy base64
+    downloadSvgButton: Download svg
 
   json-to-csv:
     title: JSON to CSV
     description: Convert JSON to CSV with automatic header detection.
+    inputLabel: Your raw JSON
+    inputPlaceholder: Paste your raw JSON here...
+    outputLabel: CSV version of your JSON
+    invalidJsonMessage: Provided JSON is not valid.
 
   camera-recorder:
     title: Camera recorder
     description: Take a picture or record a video from your webcam or camera.
-
+    unsupportedBrowserMessage: Your browser does not support recording video from camera
+    permissionRequiredMessage: You need to grant permission to use your camera and microphone
+    browserBlockedPermissionMessage: Your browser has blocked permission request or does not support it. You need to grant permission manually in your browser settings (usually the lock icon in the address bar).
+    grantPermissionButton: Grant permission
+    videoInputLabel: 'Video:'
+    audioLabel: 'Audio:'
+    selectCameraPlaceholder: Select camera
+    selectMicrophonePlaceholder: Select microphone
+    startWebcamButton: Start webcam
+    takeScreenshotButton: Take screenshot
+    startRecordingButton: Start recording
+    pauseButton: Pause
+    resumeButton: Resume
+    stopButton: Stop
+    videoRecordingNotSupportedMessage: Video recording is not supported in your browser
+    screenshotLabel: Screenshot
+    videoDisplayLabel: Video
+    
   keycode-info:
     title: Keycode info
     description: Find the javascript keycode, code, location and modifiers of any pressed key.
+    keyLabel: 'Key:'
+    keycodeLabel: 'Keycode:'
+    codeLabel: 'Code:'
+    locationLabel: 'Location:'
+    modifiersLabel: 'Modifiers:'
+    keyPlaceholder: Key name...
+    keycodePlaceholder: Keycode...
+    codePlaceholder: Code...
+    locationPlaceholder: Code...
+    modifiersPlaceholder: None
+    pressKeyMessage: Press the key on your keyboard you want to get info about this key
 
   emoji-picker:
     title: Emoji picker
     description: Copy and paste emojis easily and get the unicode and code points value of each emoji.
+    searchPlaceholder: Search emojis (e.g. 'smile')...
+    noResults: No results
+    searchResult: Search result
+    emojiCopiedNotification: Emoji {emoji} copied to the clipboard
+    codePointsCopiedNotification: Code points '{codePoints}' copied to the clipboard
+    unicodeCopiedNotification: Unicode '{unicode}' copied to the clipboard
 
   color-converter:
     title: Color converter
     description: Convert color between the different formats (hex, rgb, hsl and css name)
+    colorPickerLabel: color picker
+    hexLabel: hex
+    hexPlaceholder: e.g. #ff0000
+    rgbLabel: rgb
+    rgbPlaceholder: e.g. rgb(255, 0, 0)
+    hslLabel: hsl
+    hslPlaceholder: e.g. hsl(0, 100%, 50%)
+    hwbLabel: hwb
+    hwbPlaceholder: e.g. hwb(0, 0%, 0%)
+    lchLabel: lch
+    lchPlaceholder: e.g. lch(53.24, 104.55, 40.85)
+    cmykLabel: cmyk
+    cmykPlaceholder: e.g. cmyk(0, 100%, 100%, 0)
+    nameLabel: name
+    namePlaceholder: e.g. red
+    unknownColor: Unknown
 
   bcrypt:
     title: Bcrypt
@@ -143,18 +260,158 @@ tools:
   crontab-generator:
     title: Crontab generator
     description: Validate and generate crontab and get the human-readable description of the cron schedule.
+    placeholder: '* * * * *'
+    invalidCronMessage: This cron is invalid
+    verboseLabel: Verbose
+    use24HourTimeFormatLabel: Use 24 hour time format
+    daysStartAt0Label: Days start at 0
+    secondsLabel: '[optional] seconds (0 - 59)'
+    minuteLabel: minute (0 - 59)
+    hourLabel: hour (0 - 23)
+    dayOfMonthLabel: day of month (1 - 31)
+    monthLabel: month (1 - 12) OR jan,feb,mar,apr ...
+    dayOfWeekLabel: day of week (0 - 6, sunday=0) OR sun,mon ...
+    commandLabel: command
+    symbolLabel: Symbol
+    meaningLabel: Meaning
+    exampleLabel: Example
+    equivalentLabel: Equivalent
+    anyValueSymbol: Any value
+    rangeOfValuesSymbol: Range of values
+    listOfValuesSymbol: List of values
+    stepValuesSymbol: Step values
+    onceEveryYearSymbol: Once every year at midnight of 1 January
+    sameAsYearlySymbol: Same as yearly
+    onceAMonthSymbol: Once a month at midnight on the first day
+    onceAWeekSymbol: Once a week at midnight on Sunday morning
+    onceADaySymbol: Once a day at midnight
+    sameAsDailySymbol: Same as daily
+    onceAnHourSymbol: Once an hour at the beginning of the hour
+    runAtStartupSymbol: Run at startup
+    atTranslation: At
+    minutes: minute(s)
+    pastTheHour: past the hour
+    everyHour: every hour
+    everyDay: every day
+    every: every
+    hour: hour
+    day: day
+    month: month
+    year: year
+    sunday: Sunday
+    monday: Monday
+    tuesday: Tuesday
+    wednesday: Wednesday
+    thursday: Thursday
+    friday: Friday
+    saturday: Saturday
+    everySecond: Every second
+    everyMinute: every minute
+    phraseAt40MinutesPastTheHour: At 40 minutes past the hour
+    phraseAt40MinutesPastTheHourEveryHour: At 40 minutes past the hour, every hour
+    phraseAt40MinutesPastTheHourEveryHourEveryDay: At 40 minutes past the hour, every hour, every day
+    phraseAt40MinutesPastTheHourEveryHourEveryDayEveryMonth: At 40 minutes past the hour, every hour, every day, every month
+    phraseAt40MinutesPastTheHourEveryDay: At 40 minutes past the hour, every day
+    phraseAt40MinutesPastTheHourEveryDayEveryMonth: At 40 minutes past the hour, every day, every month
+    phraseAt40MinutesPastTheHourEveryMonth: At 40 minutes past the hour, every month
+    at40MinutesPastTheHour: At 40 minutes past the hour
+    atMinute40: At minute 40
+    atMinute0: At minute 0
+    at0MinutesPastTheHour: At 0 minutes past the hour
+    everyMonth: every month
+    everyYear: every year
+    everyWeekday: every weekday
+    onWeekdays: on weekdays
+    onWeekends: on weekends
+    at0040: at 00:40
+    at0000: at 00:00
+    onTheLastDayOfTheMonth: on the last day of the month
+    onTheLastWeekdayOfTheMonth: on the last weekday of the month
+    onTheThirdMondayOfTheMonth: on the third Monday of the month
+    at0405: at 04:05
+    at0405AM: at 04:05 AM
+    at0405PM: at 04:05 PM
+    at0405OnSunday: at 04:05 on Sunday
+    at0405OnMonday: at 04:05 on Monday
+    at0405OnTuesday: at 04:05 on Tuesday
+    at0405OnWednesday: at 04:05 on Wednesday
+    at0405OnThursday: at 04:05 on Thursday
+    at0405OnFriday: at 04:05 on Friday
+    at0405OnSaturday: at 04:05 on Saturday
+    at0405OnSundays: at 04:05 on Sundays
+    at0405OnMondays: at 04:05 on Mondays
+    at0405OnTuesdays: at 04:05 on Tuesdays
+    at0405OnWednesdays: at 04:05 on Wednesdays
+    at0405OnThursdays: at 04:05 on Thursdays
+    at0405OnFridays: at 04:05 on Fridays
+    at0405OnSaturdays: at 04:05 on Saturdays
+    onThe1stOfEveryMonth: on the 1st of every month
+    onThe1stOfEveryMonthAt: on the 1st of every month at
+    onThe1stOfEveryMonthAt0040: on the 1st of every month at 00:40
+    onThe1stOfEveryMonthAt0000: on the 1st of every month at 00:00
 
   http-status-codes:
     title: HTTP status codes
     description: The list of all HTTP status codes, their name, and their meaning.
+    searchPlaceholder: Search http status...
+    searchResultsLabel: Search results
+    informationalResponseLabel: '1xx informational response'
+    successLabel: '2xx success'
+    redirectionLabel: '3xx redirection'
+    clientErrorLabel: '4xx client error'
+    serverErrorLabel: '5xx server error'
+    forTypeLabel: 'For {0}'
 
   sql-prettify:
     title: SQL prettify and format
     description: Format and prettify your SQL queries online (it supports various SQL dialects).
+    dialectLabel: Dialect
+    dialectBigQuery: GCP BigQuery
+    dialectDB2: IBM DB2
+    dialectHive: Apache Hive
+    dialectMariaDB: MariaDB
+    dialectMySQL: MySQL
+    dialectN1QL: Couchbase N1QL
+    dialectPLSQL: Oracle PL/SQL
+    dialectPostgreSQL: PostgreSQL
+    dialectRedshift: Amazon Redshift
+    dialectSpark: Spark
+    dialectStandardSQL: Standard SQL
+    dialectSQLite: SQLite
+    dialectTSQL: SQL Server Transact-SQL
+    keywordCaseLabel: Keyword case
+    keywordCaseUppercase: UPPERCASE
+    keywordCaseLowercase: lowercase
+    keywordCasePreserve: Preserve
+    indentStyleLabel: Indent style
+    indentStyleStandard: Standard
+    indentStyleTabularLeft: Tabular left
+    indentStyleTabularRight: Tabular right
+    sqlQueryLabel: Your SQL query
+    sqlQueryPlaceholder: Put your SQL query here...
+    prettifyVersionLabel: Prettify version of your query
 
   benchmark-builder:
     title: Benchmark builder
     description: Easily compare execution time of tasks with this very simple online benchmark builder.
+    suiteNameLabel: Suite name
+    suiteNamePlaceholder: Suite name...
+    suiteValuesLabel: Suite values
+    deleteSuiteLabel: Delete suite
+    addSuiteLabel: Add suite
+    resetSuitesLabel: Reset suites
+    copyAsMarkdownLabel: Copy as markdown table
+    copyAsBulletListLabel: Copy as bullet list
+    unitPlaceholder: 'Unit (eg: ms)'
+    unitLabel: Unit
+    positionHeader: Position
+    suiteHeader: Suite
+    samplesHeader: Samples
+    meanHeader: Mean
+    varianceHeader: Variance
+    defaultSuite1Title: Suite 1
+    defaultSuite2Title: Suite 2
+    defaultSuitePrefix: Suite
 
   git-memo:
     title: Git cheatsheet
@@ -163,170 +420,690 @@ tools:
   slugify-string:
     title: Slugify string
     description: Make a string url, filename and id safe.
+    inputLabel: Your string to slugify
+    inputPlaceholder: 'Put your string here (ex: My file path)'
+    outputLabel: Your slug
+    outputPlaceholder: 'You slug will be generated here (ex: my-file-path)'
+    copyButton: Copy slug
+    copyNotification: Slug copied to clipboard
 
   encryption:
     title: Encrypt / decrypt text
     description: Encrypt clear text and decrypt ciphertext using crypto algorithms like AES, TripleDES, Rabbit or RC4.
+    encryptCardTitle: Encrypt
+    decryptCardTitle: Decrypt
+    yourTextLabel: 'Your text:'
+    yourTextPlaceholder: The string to cypher
+    yourSecretKeyLabel: 'Your secret key:'
+    encryptionAlgorithmLabel: 'Encryption algorithm:'
+    encryptedTextLabel: 'Your text encrypted:'
+    encryptedTextPlaceholder: Your string hash
+    encryptedTextInputLabel: 'Your encrypted text:'
+    encryptedTextInputPlaceholder: The string to cypher
+    decryptionErrorTitle: Error while decrypting
+    decryptedTextLabel: 'Your decrypted text:'
+    decryptedTextPlaceholder: Your string hash
 
   random-port-generator:
     title: Random port generator
     description: Generate random port numbers outside of the range of "known" ports (0-1023).
+    copyButton: Copy
+    refreshButton: Refresh
+    portCopiedNotification: Port copied to the clipboard
 
   yaml-prettify:
     title: YAML prettify and format
     description: Prettify your YAML string into a friendly, human-readable format.
+    sortKeysLabel: 'Sort keys:'
+    indentSizeLabel: 'Indent size:'
+    rawYamlLabel: Your raw YAML
+    rawYamlPlaceholder: Paste your raw YAML here...
+    prettifiedVersionLabel: Prettified version of your YAML
+    invalidYamlMessage: Provided YAML is not valid.
+
+  email-normalizer:
+    title: Email normalizer
+    description: Normalize email addresses to a standard format for easier comparison. Useful for deduplication and data cleaning.
+    rawEmailsLabel: 'Raw emails to normalize:'
+    rawEmailsPlaceholder: Put your emails here (one per line)...
+    normalizedEmailsLabel: 'Normalized emails:'
+    normalizedEmailsPlaceholder: Normalized emails will appear here...
+    clearEmailsButton: Clear emails
+    copyNormalizedEmailsButton: Copy normalized emails
+    normalizedEmailsCopiedNotification: Normalized emails copied to the clipboard
 
   eta-calculator:
     title: ETA calculator
     description: An ETA (Estimated Time of Arrival) calculator to determine the approximate end time of a task, for example, the end time and duration of a file download.
+    exampleDescription: With a concrete example, if you wash 5 plates in 3 minutes and you have 500 plates to wash, it will take you 5 hours to wash them all.
+    amountOfElementLabel: Amount of element to consume
+    consumptionStartedAtLabel: The consumption started at
+    unitConsumedByTimeSpanLabel: Amount of unit consumed by time span
+    inLabel: in
+    totalDurationLabel: Total duration
+    itWillEndLabel: It will end
+    timeUnits:
+      milliseconds: milliseconds
+      seconds: seconds
+      minutes: minutes
+      hours: hours
+      days: days
 
   roman-numeral-converter:
     title: Roman numeral converter
     description: Convert Roman numerals to numbers and convert numbers to Roman numerals.
+    arabicToRomanCardTitle: Arabic to roman
+    romanToArabicCardTitle: Roman to arabic
+    copyButtonLabel: Copy
+    conversionRangeMessage: 'We can only convert numbers between {0} and {1}'
+    invalidRomanMessage: The input you entered is not a valid roman number
+    romanCopiedMessage: Roman number copied to the clipboard
+    arabicCopiedMessage: Arabic number copied to the clipboard
 
   hmac-generator:
     title: Hmac generator
     description: Computes a hash-based message authentication code (HMAC) using a secret key and your favorite hashing function.
+    plainTextLabel: Plain text to compute the hash
+    plainTextPlaceholder: Plain text to compute the hash...
+    secretKeyLabel: Secret key
+    secretKeyPlaceholder: Enter the secret key...
+    hashingFunctionLabel: Hashing function
+    hashingFunctionPlaceholder: Select an hashing function...
+    outputEncodingLabel: Output encoding
+    outputEncodingPlaceholder: Select the result encoding...
+    binaryEncodingLabel: Binary (base 2)
+    hexadecimalEncodingLabel: Hexadecimal (base 16)
+    base64EncodingLabel: Base64 (base 64)
+    base64UrlEncodingLabel: Base64-url (base 64 with url safe chars)
+    hmacLabel: HMAC of your text
+    hmacPlaceholder: The result of the HMAC...
+    copyHmacButton: Copy HMAC
 
   bip39-generator:
     title: BIP39 passphrase generator
     description: Generate a BIP39 passphrase from an existing or random mnemonic, or get the mnemonic from the passphrase.
+    languageLabel: 'Language:'
+    entropyLabel: 'Entropy (seed):'
+    passphraseLabel: 'Passphrase (mnemonic):'
+    entropyPlaceholder: Your string...
+    mnemonicPlaceholder: Your mnemonic...
+    entropyValidationMessage: Entropy length should be >= 16, <= 32 and be a multiple of 4
+    hexValidationMessage: Entropy should be an hexadecimal string
+    mnemonicValidationMessage: Invalid mnemonic
+    entropyCopiedNotification: Entropy copied to the clipboard
+    passphraseCopiedNotification: Passphrase copied to the clipboard
 
   base64-file-converter:
     title: Base64 file converter
     description: Convert a string, file, or image into its base64 representation.
+    base64ToFileCardTitle: Base64 to file
+    fileNameLabel: File Name
+    fileNamePlaceholder: Download filename
+    extensionLabel: Extension
+    extensionPlaceholder: Extension
+    base64StringPlaceholder: Put your base64 file string here...
+    previewImageButton: Preview image
+    downloadFileButton: Download file
+    fileToBase64CardTitle: File to base64
+    dragAndDropLabel: Drag and drop a file here, or click to select a file
+    fileBase64Placeholder: File in base64 will be here
+    copyButtonLabel: Copy
+    invalidBase64Message: Invalid base64 string
 
   list-converter:
     title: List converter
     description: This tool can process column-based data and apply various changes (transpose, add prefix and suffix, reverse list, sort list, lowercase values, truncate values) to each row.
+    trimListItemsLabel: Trim list items
+    removeDuplicatesLabel: Remove duplicates
+    convertToLowercaseLabel: Convert to lowercase
+    keepLineBreaksLabel: Keep line breaks
+    sortListLabel: Sort list
+    sortAscendingLabel: Sort ascending
+    sortDescendingLabel: Sort descending
+    sortAlphabeticallyPlaceholder: Sort alphabetically
+    separatorLabel: Separator
+    separatorPlaceholder: ','
+    wrapItemLabel: Wrap item
+    itemPrefixPlaceholder: Item prefix
+    itemSuffixPlaceholder: Item suffix
+    wrapListLabel: Wrap list
+    listPrefixPlaceholder: List prefix
+    listSuffixPlaceholder: List suffix
+    inputLabel: Your input data
+    inputPlaceholder: Paste your input data here...
+    outputLabel: Your transformed data
 
   base64-string-converter:
     title: Base64 string encoder/decoder
     description: Simply encode and decode strings into their base64 representation.
+    stringToBase64CardTitle: String to base64
+    encodeUrlSafeLabel: Encode URL safe
+    stringToEncodeLabel: String to encode
+    stringToEncodePlaceholder: Put your string here...
+    base64OfStringLabel: Base64 of string
+    base64OfStringPlaceholder: The base64 encoding of your string will be here
+    copyBase64Button: Copy base64
+    base64ToStringCardTitle: Base64 to string
+    decodeUrlSafeLabel: Decode URL safe
+    base64ToDecodeLabel: Base64 string to decode
+    base64ToDecodePlaceholder: Your base64 string...
+    decodedStringLabel: Decoded string
+    decodedStringPlaceholder: The decoded string will be here
+    copyDecodedStringButton: Copy decoded string
+    invalidBase64Message: Invalid base64 string
+    base64CopiedNotification: Base64 string copied to the clipboard
+    stringCopiedNotification: String copied to the clipboard
 
   toml-to-yaml:
     title: TOML to YAML
     description: Parse and convert TOML to YAML.
+    inputLabel: Your TOML
+    inputPlaceholder: Paste your TOML here...
+    outputLabel: YAML from your TOML
+    invalidTomlMessage: Provided TOML is not valid.
 
   math-evaluator:
     title: Math evaluator
     description: A calculator for evaluating mathematical expressions. You can use functions like sqrt, cos, sin, abs, etc.
+    expressionPlaceholder: 'Your math expression (ex: 2*sqrt(6) )...'
+    resultTitle: Result
 
   json-to-yaml-converter:
     title: JSON to YAML converter
     description: Simply convert JSON to YAML with this online live converter.
+    inputLabel: Your JSON
+    inputPlaceholder: Paste your JSON here...
+    outputLabel: YAML from your JSON
+    invalidJsonMessage: Provided JSON is not valid.
 
   url-parser:
     title: URL parser
     description: Parse a URL into its separate constituent parts (protocol, origin, params, port, username-password, ...)
+    inputLabel: 'Your url to parse:'
+    inputPlaceholder: Your url to parse...
+    invalidUrlMessage: Invalid url
+    protocolLabel: Protocol
+    usernameLabel: Username
+    passwordLabel: Password
+    hostnameLabel: Hostname
+    portLabel: Port
+    pathLabel: Path
+    paramsLabel: Params
 
   iban-validator-and-parser:
     title: IBAN validator and parser
     description: Validate and parse IBAN numbers. Check if an IBAN is valid and get the country, BBAN, if it is a QR-IBAN and the IBAN friendly format.
+    placeholder: Enter an IBAN to check for validity...
+    examplesTitle: Valid IBAN examples
+    isValidLabel: Is IBAN valid ?
+    errorsLabel: IBAN errors
+    isQRIBANLabel: Is IBAN a QR-IBAN ?
+    countryCodeLabel: Country code
+    bbanLabel: BBAN
+    friendlyFormatLabel: IBAN friendly format
 
   user-agent-parser:
     title: User-agent parser
     description: Detect and parse Browser, Engine, OS, CPU, and Device type/model from an user-agent string.
+    inputLabel: User agent string
+    inputPlaceholder: Put your user-agent here...
+    browserHeading: Browser
+    browserNameLabel: Name
+    browserNameUndefined: No browser name available
+    browserVersionLabel: Version
+    browserVersionUndefined: No browser version available
+    engineHeading: Engine
+    engineNameLabel: Name
+    engineNameUndefined: No engine name available
+    engineVersionLabel: Version
+    engineVersionUndefined: No engine version available
+    osHeading: OS
+    osNameLabel: Name
+    osNameUndefined: No OS name available
+    osVersionLabel: Version
+    osVersionUndefined: No OS version available
+    deviceHeading: Device
+    deviceModelLabel: Model
+    deviceModelUndefined: No device model available
+    deviceTypeLabel: Type
+    deviceTypeUndefined: No device type available
+    deviceVendorLabel: Vendor
+    deviceVendorUndefined: No device vendor available
+    cpuHeading: CPU
+    cpuArchitectureLabel: Architecture
+    cpuArchitectureUndefined: No CPU architecture available
 
   numeronym-generator:
     title: Numeronym generator
     description: A numeronym is a word where a number is used to form an abbreviation. For example, "i18n" is a numeronym of "internationalization" where 18 stands for the number of letters between the first i and the last n in the word.
+    wordPlaceholder: Enter a word, e.g. 'internationalization'
+    numeronymPlaceholder: Your numeronym will be here, e.g. 'i18n'
 
   case-converter:
     title: Case converter
     description: Transform the case of a string and choose between different formats
+    yourStringLabel: 'Your string:'
+    yourStringPlaceholder: Your string...
+    lowercaseLabel: 'Lowercase:'
+    uppercaseLabel: 'Uppercase:'
+    camelcaseLabel: 'Camelcase:'
+    capitalcaseLabel: 'Capitalcase:'
+    constantcaseLabel: 'Constantcase:'
+    dotcaseLabel: 'Dotcase:'
+    headercaseLabel: 'Headercase:'
+    nocaseLabel: 'Nocase:'
+    paramcaseLabel: 'Paramcase:'
+    pascalcaseLabel: 'Pascalcase:'
+    pathcaseLabel: 'Pathcase:'
+    sentencecaseLabel: 'Sentencecase:'
+    snakecaseLabel: 'Snakecase:'
+    mockingcaseLabel: 'Mockingcase:'
 
   html-entities:
     title: Escape HTML entities
-    description: Escape or unescape HTML entities (replace characters like <,>, &, " and \' with their HTML version)
+    description: 'Escape or unescape HTML entities (replace characters like <,>, &, " and '' with their HTML version)'
+    escapeCardTitle: Escape html entities
+    yourStringLabel: 'Your string:'
+    stringToEscapePlaceholder: The string to escape
+    escapedStringLabel: 'Your string escaped:'
+    escapedStringPlaceholder: Your string escaped
+    copyButtonLabel: Copy
+    unescapeCardTitle: Unescape html entities
+    escapedStringInputLabel: 'Your escaped string:'
+    stringToUnescapePlaceholder: The string to unescape
+    unescapedStringLabel: 'Your string unescaped:'
+    unescapedStringPlaceholder: Your string unescaped
 
   json-prettify:
     title: JSON prettify and format
     description: Prettify your JSON string into a friendly, human-readable format.
+    sortKeysLabel: 'Sort keys:'
+    indentSizeLabel: 'Indent size:'
+    rawJsonLabel: Your raw JSON
+    rawJsonPlaceholder: Paste your raw JSON here...
+    prettifiedVersionLabel: Prettified version of your JSON
+    invalidJsonMessage: Provided JSON is not valid.
 
   docker-run-to-docker-compose-converter:
     title: Docker run to Docker compose converter
     description: Transforms "docker run" commands into docker-compose files!
+    dockerRunCommandLabel: 'Your docker run command:'
+    dockerRunPlaceholder: Your docker run command to convert...
+    downloadComposeButton: Download docker-compose.yml
+    notTranslatableTitle: This options are not translatable to docker-compose
+    notImplementedTitle: This options are not yet implemented and therefore haven't been translated to docker-compose
+    errorsTitle: The following errors occurred
 
   mac-address-lookup:
     title: MAC address lookup
     description: Find the vendor and manufacturer of a device by its MAC address.
+    macAddressLabel: MAC address
+    typeMacAddressPlaceholder: Type a MAC address
+    vendorInfoLabel: Vendor info
+    unknownVendorMessage: Unknown vendor for this address
+    copyVendorInfoButton: Copy vendor info
+    vendorInfoCopiedNotification: Vendor info copied to the clipboard
 
   mime-types:
     title: MIME types
     description: Convert MIME types to file extensions and vice-versa.
+    mimeTypeToExtensionTitle: Mime type to extension
+    mimeTypeToExtensionDescription: Know which file extensions are associated to a mime-type
+    mimeTypePlaceholder: 'Select your mimetype here... (ex: application/pdf)'
+    extensionsForMimeLabel: 'Extensions of files with the {0} mime-type:'
+    fileExtensionToMimeTypeTitle: File extension to mime type
+    fileExtensionToMimeTypeDescription: Know which mime type is associated to a file extension
+    extensionPlaceholder: 'Select your extension here... (ex: pdf)'
+    mimeTypeForExtensionLabel: 'Mime type associated to the {0} extension:'
+    tableMimeTypeHeader: Mime types
+    tableExtensionsHeader: Extensions
 
   toml-to-json:
     title: TOML to JSON
     description: Parse and convert TOML to JSON.
+    inputLabel: Your TOML
+    inputPlaceholder: Paste your TOML here...
+    outputLabel: JSON from your TOML
+    invalidTomlMessage: Provided TOML is not valid.
 
   lorem-ipsum-generator:
     title: Lorem ipsum generator
     description: Lorem ipsum is a placeholder text commonly used to demonstrate the visual form of a document or a typeface without relying on meaningful content
+    paragraphsLabel: Paragraphs
+    sentencesPerParagraphLabel: Sentences per paragraph
+    wordsPerSentenceLabel: Words per sentence
+    startWithLoremIpsumLabel: Start with lorem ipsum ?
+    asHtmlLabel: As html ?
+    loremIpsumPlaceholder: Your lorem ipsum...
+    copyButtonLabel: Copy
+    refreshButtonLabel: Refresh
+    loremIpsumCopiedNotification: Lorem ipsum copied to the clipboard
 
   qrcode-generator:
     title: QR Code generator
     description: Generate and download a QR code for a URL (or just plain text), and customize the background and foreground colors.
+    textLabel: 'Text:'
+    textPlaceholder: Your link or text...
+    foregroundColorLabel: 'Foreground color:'
+    backgroundColorLabel: 'Background color:'
+    errorResistanceLabel: 'Error resistance:'
+    downloadButton: Download qr-code
+    low: Low
+    medium: Medium
+    quartile: Quartile
+    high: High
 
   wifi-qrcode-generator:
     title: WiFi QR Code generator
     description: Generate and download QR codes for quick connections to WiFi networks.
+    encryptionMethodLabel: Encryption method
+    noPasswordLabel: No password
+    wpaWpa2Label: WPA/WPA2
+    wepLabel: WEP
+    wpa2EapLabel: WPA2-EAP
+    ssidLabel: 'SSID:'
+    ssidPlaceholder: Your WiFi SSID...
+    hiddenSsidLabel: Hidden SSID
+    passwordLabel: 'Password:'
+    passwordPlaceholder: Your WiFi Password...
+    eapMethodLabel: EAP method
+    identityLabel: 'Identity:'
+    identityPlaceholder: Your EAP Identity...
+    anonymousLabel: Anonymous?
+    eapPhase2MethodLabel: EAP Phase 2 method
+    foregroundColorLabel: 'Foreground color:'
+    backgroundColorLabel: 'Background color:'
+    downloadButton: Download qr-code
 
   xml-formatter:
     title: XML formatter
     description: Prettify your XML string into a friendly, human-readable format.
+    collapseContentLabel: 'Collapse content:'
+    indentSizeLabel: 'Indent size:'
+    yourXmlLabel: Your XML
+    yourXmlPlaceholder: Paste your XML here...
+    formattedXmlLabel: Formatted XML from your XML
+    invalidXmlMessage: Provided XML is not valid.
 
   temperature-converter:
     title: Temperature converter
     description: Degrees temperature conversions for Kelvin, Celsius, Fahrenheit, Rankine, Delisle, Newton, Réaumur, and Rømer.
+    units:
+      kelvin: Kelvin
+      celsius: Celsius
+      fahrenheit: Fahrenheit
+      rankine: Rankine
+      delisle: Delisle
+      newton: Newton
+      reaumur: Réaumur
+      romer: Rømer
 
   chmod-calculator:
     title: Chmod calculator
     description: Compute your chmod permissions and commands with this online chmod calculator.
+    readPermission: Read (4)
+    writePermission: Write (2)
+    executePermission: Execute (1)
+    ownerLabel: Owner (u)
+    groupLabel: Group (g)
+    publicLabel: Public (o)
+    chmodCommand: chmod {0} path
 
   rsa-key-pair-generator:
     title: RSA key pair generator
     description: Generate a new random RSA private and public pem certificate key pair.
+    bitsLabel: 'Bits:'
+    refreshKeyPairButton: Refresh key-pair
+    publicKeyLabel: Public key
+    privateKeyLabel: Private key
+    bitsValidationMessage: Bits should be 256 <= bits <= 16384 and be a multiple of 8
 
   html-wysiwyg-editor:
     title: HTML WYSIWYG editor
     description: Online, feature-rich WYSIWYG HTML editor which generates the source code of the content immediately.
+    initialContent: '<h1>Hey!</h1><p>Welcome to this html wysiwyg editor</p>'
+    boldLabel: Bold
+    italicLabel: Italic
+    strikeLabel: Strike
+    inlineCodeLabel: Inline code
+    heading1Label: Heading 1
+    heading2Label: Heading 2
+    heading3Label: Heading 3
+    heading4Label: Heading 4
+    bulletListLabel: Bullet list
+    orderedListLabel: Ordered list
+    codeBlockLabel: Code block
+    blockquoteLabel: Blockquote
+    hardBreakLabel: Hard break
+    clearFormatLabel: Clear format
+    undoLabel: Undo
+    redoLabel: Redo
 
   yaml-to-toml:
     title: YAML to TOML
     description: Parse and convert YAML to TOML.
+    inputLabel: Your YAML
+    inputPlaceholder: Paste your YAML here...
+    outputLabel: TOML from your YAML
+    invalidYamlMessage: Provided YAML is not valid.
 
   mac-address-generator:
     title: MAC address generator
     description: Enter the quantity and prefix. MAC addresses will be generated in your chosen case (uppercase or lowercase)
+    quantityLabel: Quantity
+    prefixLabel: MAC address prefix
+    prefixPlaceholder: Set a prefix, e.g. 64:16:7F
+    caseLabel: Case
+    separatorLabel: Separator
+    uppercaseLabel: Uppercase
+    lowercaseLabel: Lowercase
+    noneLabel: None
+    refreshButton: Refresh
+    copyButton: Copy
+    macAddressesCopiedNotification: MAC addresses copied to the clipboard
 
   json-diff:
     title: JSON diff
     description: Compare two JSON objects and get the differences between them.
+    firstJsonLabel: Your first JSON
+    firstJsonPlaceholder: Paste your first JSON here...
+    jsonToCompareLabel: Your JSON to compare
+    jsonToComparePlaceholder: Paste your JSON to compare here...
+    onlyShowDifferencesLabel: Only show differences
+    jsonsAreTheSameMessage: The provided JSONs are the same
+    invalidJsonFormatMessage: Invalid JSON format
+
+  safelink-decoder:
+    title: Outlook Safelink decoder
+    description: Decode Outlook Safelink URLs to retrieve the original link.
+    inputLabel: 'Your input Outlook Safelink Url:'
+    inputPlaceholder: Your input Outlook Safelink Url...
+    outputLabel: 'Output decoded URL:'
+    invalidSafeLinkUrlMessage: Invalid SafeLinks URL provided
 
   jwt-parser:
     title: JWT parser
     description: Parse and decode your JSON Web Token (jwt) and display its content.
+    jwtInputLabel: JWT to decode
+    jwtInputPlaceholder: Put your token here...
+    headerLabel: Header
+    payloadLabel: Payload
+    invalidJwtMessage: Invalid JWT
 
   date-converter:
     title: Date-time converter
     description: Convert date and time into the various different formats
+    inputPlaceholder: Put your date string here...
+    jsLocaleDateString: JS locale date string
+    iso8601: ISO 8601
+    iso9075: ISO 9075
+    rfc3339: RFC 3339
+    rfc7231: RFC 7231
+    unixTimestamp: Unix timestamp
+    timestamp: Timestamp
+    utcFormat: UTC format
+    mongoObjectId: Mongo ObjectID
+    excelDateTime: Excel date/time
+    invalidDate: Invalid date...
+    invalidDateFormat: This date is invalid for this format
 
   phone-parser-and-formatter:
     title: Phone parser and formatter
     description: Parse, validate and format phone numbers. Get information about the phone number, like the country code, type, etc.
+    defaultCountryCodeLabel: 'Default country code:'
+    phonePlaceholder: Enter a phone number
+    phoneNumberLabel: 'Phone number:'
+    invalidPhoneMessage: Invalid phone number
+    countryLabel: Country
+    countryCallingCodeLabel: Country calling code
+    isValidLabel: Is valid?
+    isPossibleLabel: Is possible?
+    typeLabel: Type
+    internationalFormatLabel: International format
+    nationalFormatLabel: National format
+    e164FormatLabel: E.164 format
+    rfc3966FormatLabel: RFC3966 format
+    unknown: Unknown
 
   ipv4-subnet-calculator:
     title: IPv4 subnet calculator
     description: Parse your IPv4 CIDR blocks and get all the info you need about your subnet.
+    inputLabel: An IPv4 address with or without mask
+    inputPlaceholder: The ipv4 address...
+    parseErrorMessage: We cannot parse this address, check the format
+    netmaskLabel: Netmask
+    networkAddressLabel: Network address
+    networkMaskLabel: Network mask
+    networkMaskInBinaryLabel: Network mask in binary
+    cidrNotationLabel: CIDR notation
+    wildcardMaskLabel: Wildcard mask
+    networkSizeLabel: Network size
+    firstAddressLabel: First address
+    lastAddressLabel: Last address
+    broadcastAddressLabel: Broadcast address
+    ipClassLabel: IP class
+    noBroadcastAddressMessage: No broadcast address with this mask
+    unknownClassTypeMessage: Unknown class type
+    previousBlockButton: Previous block
+    nextBlockButton: Next block
 
   og-meta-generator:
     title: Open graph meta generator
     description: Generate open-graph and socials HTML meta tags for your website.
+    yourMetaTagsLabel: Your meta tags
+    sectionNames:
+      generalInformation: General information
+      image: Image
+      twitter: Twitter
+    labels:
+      pageType: Page type
+      title: Title
+      description: Description
+      pageUrl: Page URL
+      imageUrl: Image url
+      imageAlt: Image alt
+      width: Width
+      height: Height
+      cardType: Card type
+      siteAccount: Site account
+      creatorAccount: Creator acc.
+      publishingDate: Publishing date
+      modificationDate: Modification date
+      expirationDate: Expiration date
+      author: Author
+      section: Section
+      tag: Tag
+      firstName: First name
+      lastName: Last name
+      username: Username
+      gender: Gender
+      songDetails: Song details
+      duration: Duration
+      album: Album
+      disc: Disc
+      track: Track
+      musician: Musician
+      movieDetails: Movie details
+      actor: Actor
+      director: Director
+      writer: Writer
+      albumDetails: Album details
+      song: Song
+      isbn: ISBN
+      releaseDate: Release date
+    placeholders:
+      selectType: Select the type of your website...
+      enterTitle: Enter the title of your website...
+      enterDescription: Enter the description of your website...
+      enterUrl: Enter the url of your website...
+      imageUrl: The url of your website social image...
+      imageAlt: The alternative text of your website social image...
+      width: Width in px of your website social image...
+      height: Height in px of your website social image...
+      cardType: The Twitter card type...
+      siteAccount: 'The name of the Twitter account of the signatures'
+      creatorAccount: 'The name of the Twitter account of the creator'
+      publishingDate: When the article was first published...
+      modificationDate: When the article was last changed...
+      expirationDate: When the article is out of date after...
+      author: Writers of the article...
+      section: A high-level section name. E.g. Technology..
+      tag: Tag words associated with this article...
+      bookAuthor: Who wrote this book...
+      isbn: The International Standard Book Number...
+      releaseDate: The date the book was released...
+      bookTag: Tag words associated with this book...
+      firstName: Enter the first name of the person...
+      lastName: Enter the last name of the person...
+      username: Enter the username of the person...
+      gender: Enter the gender of the person...
+      songDuration: The duration of the song...
+      songAlbum: The album this song is from...
+      songDisc: Which disc of the album this song is on...
+      songTrack: Which track this song is...
+      songMusician: The musician that made this song...
+      actor: Name of the actress/actor...
+      director: Name of the director...
+      writer: Writers of the movie...
+      movieDuration: The movie's length in seconds...
+      movieReleaseDate: The date the movie was released...
+      movieTag: Tag words associated with this movie...
+      albumSong: The song on this album...
+      albumDisc: The same as music:album:disc but in reverse...
+      albumTrack: The same as music:album:track but in reverse...
+      albumMusician: The musician that made this song...
+      albumReleaseDate: The date the album was released...
+    typeOptions:
+      website: Website
+      article: Article
+      book: Book
+      profile: Profile
+      music: Music
+      song: Song
+      musicAlbum: Music album
+      playlist: Playlist
+      radioStation: Radio station
+      video: Video
+      movie: Movie
+      episode: Episode
+      tvShow: TV show
+      otherVideo: Other video
+    twitterCardOptions:
+      summary: Summary
+      summaryLargeImage: Summary with large image
+      application: Application
+      player: Player
 
   ipv6-ula-generator:
     title: IPv6 ULA generator
     description: Generate your own local, non-routable IP addresses for your network according to RFC4193.
+    infoTitle: Info
+    infoDescription: This tool uses the first method suggested by IETF using the current timestamp plus the mac address, sha1 hashed, and the lower 40 bits to generate your random ULA.
+    macAddressLabel: MAC address
+    typeMacAddressPlaceholder: Type a MAC address
+    ipv6UlaLabel: IPv6 ULA
+    firstRoutableBlockLabel: First routable block
+    lastRoutableBlockLabel: Last routable block
 
   hash-text:
     title: Hash text
@@ -343,34 +1120,106 @@ tools:
   json-to-toml:
     title: JSON to TOML
     description: Parse and convert JSON to TOML.
+    inputLabel: Your JSON
+    inputPlaceholder: Paste your JSON here...
+    outputLabel: TOML from your JSON
+    invalidJsonMessage: Provided JSON is not valid.
 
   device-information:
     title: Device information
     description: Get information about your current device (screen size, pixel-ratio, user agent, ...)
+    screenSectionName: Screen
+    screenSizeLabel: Screen size
+    orientationLabel: Orientation
+    orientationAngleLabel: Orientation angle
+    colorDepthLabel: Color depth
+    pixelRatioLabel: Pixel ratio
+    windowSizeLabel: Window size
+    deviceSectionName: Device
+    browserVendorLabel: Browser vendor
+    languagesLabel: Languages
+    platformLabel: Platform
+    userAgentLabel: User agent
+    unknownValue: unknown
 
   pdf-signature-checker:
     title: PDF signature checker
     description: Verify the signatures of a PDF file. A signed PDF file contains one or more signatures that may be used to determine whether the contents of the file have been altered since the file was signed.
+    dragAndDropLabel: Drag and drop a PDF file here, or click to select a file
+    noSignaturesMessage: No signatures found in the provided file.
+    signatureCertificatesLabel: 'Signature {0} certificates:'
+    validityPeriodLabel: Validity period
+    issuedByLabel: Issued by
+    issuedToLabel: Issued to
+    pemCertificateLabel: PEM certificate
+    notBeforeLabel: Not before
+    notAfterLabel: Not after
+    commonNameLabel: Common name
+    organizationNameLabel: Organization name
+    countryNameLabel: Country name
+    localityNameLabel: Locality name
+    organizationalUnitNameLabel: Organizational unit name
+    stateOrProvinceNameLabel: State or province name
+    viewPemCertLabel: View PEM cert
+
+  fileUpload:
+    browseFilesButton: Browse files
+    dragAndDropLabel: Drag and drop files here, or click to select files
+
 
   json-minify:
     title: JSON minify
     description: Minify and compress your JSON by removing unnecessary whitespace.
+    rawJsonLabel: Your raw JSON
+    rawJsonPlaceholder: Paste your raw JSON here...
+    minifiedVersionLabel: Minified version of your JSON
+    invalidJsonMessage: Provided JSON is not valid.
 
   ulid-generator:
     title: ULID generator
     description: Generate random Universally Unique Lexicographically Sortable Identifier (ULID).
+    quantityLabel: 'Quantity:'
+    formatLabel: 'Format:'
+    refreshButton: Refresh
+    copyButton: Copy
+    copyNotification: ULIDs copied to the clipboard
 
   string-obfuscator:
     title: String obfuscator
     description: Obfuscate a string (like a secret, an IBAN, or a token) to make it shareable and identifiable without revealing its content.
+    label: 'String to obfuscate:'
+    placeholder: Enter string to obfuscate
+    keepFirstLabel: Keep first
+    keepLastLabel: Keep last
+    keepSpacesLabel: Keep spaces
 
   base-converter:
     title: Integer base converter
     description: Convert a number between different bases (decimal, hexadecimal, binary, octal, base64, ...)
+    inputNumberLabel: Input number
+    inputNumberPlaceholder: 'Put your number here (ex: 42)'
+    inputBaseLabel: Input base
+    inputBasePlaceholder: 'Put your input base here (ex: 10)'
+    binaryLabel: Binary (2)
+    binaryPlaceholder: Binary version will be here...
+    octalLabel: Octal (8)
+    octalPlaceholder: Octal version will be here...
+    decimalLabel: Decimal (10)
+    decimalPlaceholder: Decimal version will be here...
+    hexadecimalLabel: Hexadecimal (16)
+    hexadecimalPlaceholder: Hexadecimal version will be here...
+    base64Label: Base64 (64)
+    base64Placeholder: Base64 version will be here...
+    customBaseLabel: 'Custom:'
+    customBasePlaceholder: 'Base {0} will be here...'
 
   yaml-to-json-converter:
     title: YAML to JSON converter
     description: Simply convert YAML to JSON with this online live converter.
+    inputLabel: Your YAML
+    inputPlaceholder: Paste your yaml here...
+    outputLabel: JSON from your YAML
+    invalidYamlMessage: Provided YAML is not valid.
 
   uuid-generator:
     title: UUIDs generator
@@ -395,26 +1244,77 @@ tools:
   ipv4-address-converter:
     title: IPv4 address converter
     description: Convert an IP address into decimal, binary, hexadecimal, or even an IPv6 representation of it.
+    inputLabel: The ipv4 address
+    inputPlaceholder: The ipv4 address...
+    invalidIpv4Message: Invalid ipv4 address
+    decimalLabel: Decimal
+    hexadecimalLabel: Hexadecimal
+    binaryLabel: Binary
+    ipv6Label: Ipv6
+    ipv6ShortLabel: Ipv6 (short)
+    correctIpv4Placeholder: Set a correct ipv4 address
 
   text-statistics:
     title: Text statistics
     description: Get information about a text, the number of characters, the number of words, its size in bytes, ...
+    textPlaceholder: Your text...
+    characterCountLabel: Character count
+    wordCountLabel: Word count
+    lineCountLabel: Line count
+    byteSizeLabel: Byte size
 
   text-to-nato-alphabet:
     title: Text to NATO alphabet
     description: Transform text into the NATO phonetic alphabet for oral transmission.
+    inputLabel: Your text to convert to NATO phonetic alphabet
+    inputPlaceholder: Put your text here...
+    outputLabel: Your text in NATO phonetic alphabet
+    copyButtonLabel: Copy NATO string
+    copyNotification: NATO alphabet string copied.
 
   basic-auth-generator:
     title: Basic auth generator
     description: Generate a base64 basic auth header from a username and password.
+    usernameLabel: Username
+    usernamePlaceholder: Your username...
+    passwordLabel: Password
+    passwordPlaceholder: Your password...
+    authorizationHeaderLabel: 'Authorization header:'
+    copyHeaderButton: Copy header
+    copyNotification: Header copied to the clipboard
 
   text-to-unicode:
     title: Text to Unicode
     description: Parse and convert text to unicode and vice-versa
+    textToUnicodeCardTitle: Text to Unicode
+    enterTextToConvertLabel: Enter text to convert to unicode
+    enterTextPlaceholder: e.g. 'Hello Avengers'
+    unicodeFromTextLabel: Unicode from your text
+    unicodePlaceholder: The unicode representation of your text will be here
+    copyUnicodeButtonLabel: Copy unicode to clipboard
+    unicodeToTextCardTitle: Unicode to Text
+    enterUnicodeToConvertLabel: Enter unicode to convert to text
+    enterUnicodePlaceholder: Input Unicode
+    textFromUnicodeLabel: Text from your Unicode
+    textPlaceholder: The text representation of your unicode will be here
+    copyTextButtonLabel: Copy text to clipboard
 
   ipv4-range-expander:
     title: IPv4 range expander
     description: Given a start and an end IPv4 address, this tool calculates a valid IPv4 subnet along with its CIDR notation.
+    invalidIpv4Message: Invalid ipv4 address
+    startAddressLabel: Start address
+    endAddressLabel: End address
+    addressesInRangeLabel: Addresses in range
+    cidrLabel: CIDR
+    startAddressPlaceholder: Start IPv4 address...
+    endAddressPlaceholder: End IPv4 address...
+    oldValueLabel: old value
+    newValueLabel: new value
+    invalidCombinationTitle: Invalid combination of start and end IPv4 address
+    invalidCombinationMessage: The end IPv4 address is lower than the start IPv4 address. This is not valid and no result could be calculated.
+    solutionMessage: In the most cases the solution to solve this problem is to change start and end address.
+    switchAddressesButton: Switch start and end IPv4 address
 
   text-diff:
     title: Text diff
@@ -423,14 +1323,81 @@ tools:
   otp-generator:
     title: OTP code generator
     description: Generate and validate time-based OTP (one time password) for multi-factor authentication.
+    secretLabel: Secret
+    secretPlaceholder: Paste your TOTP secret...
+    generateSecretTooltip: Generate a new random secret
+    nextInLabel: Next in
+    secondsLabel: s
+    secretHexLabel: Secret in hexadecimal
+    secretHexPlaceholder: Secret in hex will be displayed here
+    epochLabel: Epoch
+    epochPlaceholder: Epoch in sec will be displayed here
+    iterationLabel: Iteration
+    countLabel: 'Count:'
+    paddedHexLabel: 'Padded hex:'
+    iterationPlaceholder: Iteration count will be displayed here
+    iterationHexPlaceholder: Iteration count in hex will be displayed here
+    openUriButton: Open Key URI in new tab
+    secretValidationMessage: Secret should be a base32 string
+    emptySecretMessage: Please set a secret
+    previousLabel: Previous
+    currentOtpLabel: Current OTP
+    nextLabel: Next
+    copied: Copied!
+    copyPreviousOtpTooltip: Copy previous OTP
+    copyCurrentOtpTooltip: Copy current OTP
+    copyNextOtpTooltip: Copy next OTP
 
   url-encoder:
     title: Encode/decode URL-formatted strings
     description: Encode text to URL-encoded format (also known as "percent-encoded"), or decode from it.
+    encodeCardTitle: Encode
+    decodeCardTitle: Decode
+    yourStringLabel: 'Your string:'
+    yourEncodedStringLabel: 'Your string encoded:'
+    yourDecodedStringLabel: 'Your string decoded:'
+    stringToEncodePlaceholder: The string to encode
+    stringToDecodePlaceholder: The string to decode
+    encodedStringPlaceholder: Your string encoded
+    decodedStringPlaceholder: Your string decoded
+    copyButton: Copy
+    copyEncodeNotification: Encoded string copied to the clipboard
+    copyDecodeNotification: Decoded string copied to the clipboard
+    parseErrorMessage: Impossible to parse this string
 
   text-to-binary:
     title: Text to ASCII binary
     description: Convert text to its ASCII binary representation and vice-versa.
+    textToBinaryCardTitle: Text to ASCII binary
+    enterTextToConvertLabel: Enter text to convert to binary
+    enterTextPlaceholder: e.g. 'Hello world'
+    binaryFromTextLabel: Binary from your text
+    binaryPlaceholder: The binary representation of your text will be here
+    copyBinaryButtonLabel: Copy binary to clipboard
+    binaryToTextCardTitle: ASCII binary to text
+    enterBinaryToConvertLabel: Enter binary to convert to text
+    enterBinaryPlaceholder: e.g. '01001000 01100101 01101100 01101100 01101111'
+    textFromBinaryLabel: Text from your binary
+    textPlaceholder: The text representation of your binary will be here
+    copyTextButtonLabel: Copy text to clipboard
+    invalidBinaryMessage: Binary should be a valid ASCII binary string with multiples of 8 bits
+
+  xml-to-json:
+    title: XML to JSON
+    description: Convert XML to JSON
+    inputLabel: Your XML content
+    inputPlaceholder: Paste your XML content here...
+    outputLabel: Converted JSON
+    invalidXmlMessage: Provided XML is not valid.
+
+  json-to-xml:
+    title: JSON to XML
+    description: Convert JSON to XML
+    inputLabel: Your JSON content
+    inputPlaceholder: Paste your JSON content here...
+    outputLabel: Converted XML
+    invalidJsonMessage: Provided JSON is not valid.
+
   image-url-to-base64:
     title: Image URL to Base64
     description: Convert image URL to Base64 encoding
@@ -444,3 +1411,53 @@ tools:
     previewAlt: Image preview
     copied: Base64 encoding copied to clipboard
     error: 'Error converting image URL to Base64: {error}'
+
+  regex-tester:
+    title: Regex Tester
+    description: Test your regular expressions with sample text.
+    regexCardTitle: Regex
+    regexInputLabel: 'Regex to test:'
+    regexInputPlaceholder: Put the regex to test
+    seeCheatsheetLink: See Regular Expression Cheatsheet
+    globalSearchLabel: Global search. (g)
+    caseInsensitiveLabel: Case-insensitive search. (i)
+    multilineLabel: Multiline(m)
+    singlelineLabel: Singleline(s)
+    unicodeLabel: Unicode(u)
+    unicodeSetsLabel: Unicode Sets (v)
+    textToMatchLabel: 'Text to match:'
+    textToMatchPlaceholder: Put the text to match
+    matchesCardTitle: Matches
+    indexColumnLabel: Index in text
+    valueColumnLabel: Value
+    capturesColumnLabel: Captures
+    groupsColumnLabel: Groups
+    noMatchMessage: No match
+    sampleCardTitle: Sample matching text
+    diagramCardTitle: Regex Diagram
+    invalidRegexMessage: 'Invalid regex: {0}'
+
+  regex-memo:
+    title: Regex Cheatsheet
+    description: Javascript Regex/Regular Expression cheatsheet
+
+  markdown-to-html:
+    title: Markdown to HTML
+    description: Convert Markdown to HTML
+    inputLabel: 'Your Markdown to convert:'
+    inputPlaceholder: Your Markdown content...
+    outputLabel: 'Output HTML:'
+    printButtonLabel: Print as PDF
+
+  ascii-text-drawer:
+    title: ASCII Art Text Generator
+    description: Create ASCII art text with many fonts and styles.
+    yourTextLabel: 'Your text:'
+    textPlaceholder: Your text to draw
+    fontLabel: 'Font:'
+    fontPlaceholder: Select font to use
+    widthLabel: 'Width:'
+    widthPlaceholder: Width of the text
+    loadingFont: Loading font...
+    errorText: Current settings resulted in error.
+    asciiArtLabel: 'Ascii Art text:'

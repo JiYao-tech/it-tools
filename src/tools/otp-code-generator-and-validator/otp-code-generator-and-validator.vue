@@ -7,6 +7,7 @@ import TokenDisplay from './token-display.vue';
 import { useStyleStore } from '@/stores/style.store';
 import InputCopyable from '@/components/InputCopyable.vue';
 import { computedRefreshable } from '@/composable/computedRefreshable';
+import { translate as t } from '@/plugins/i18n.plugin';
 
 const now = useTimestamp();
 const interval = computed(() => (now.value / 1000) % 30);
@@ -41,11 +42,11 @@ const { qrcode } = useQRCode({
 
 const secretValidationRules = [
   {
-    message: 'Secret should be a base32 string',
+    message: t('tools.otp-generator.secretValidationMessage'),
     validator: (value: string) => value.toUpperCase().match(/^[A-Z234567]+$/),
   },
   {
-    message: 'Please set a secret',
+    message: t('tools.otp-generator.emptySecretMessage'),
     validator: (value: string) => value !== '',
   },
 ];
@@ -55,13 +56,13 @@ const secretValidationRules = [
   <div style="max-width: 350px">
     <c-input-text
       v-model:value="secret"
-      label="Secret"
-      placeholder="Paste your TOTP secret..."
+      :label="t('tools.otp-generator.secretLabel')"
+      :placeholder="t('tools.otp-generator.secretPlaceholder')"
       mb-5
       :validation-rules="secretValidationRules"
     >
       <template #suffix>
-        <c-tooltip tooltip="Generate a new random secret">
+        <c-tooltip :tooltip="t('tools.otp-generator.generateSecretTooltip')">
           <c-button circle variant="text" size="small" @click="refreshSecret">
             <icon-mdi-refresh />
           </c-button>
@@ -74,53 +75,53 @@ const secretValidationRules = [
 
       <n-progress :percentage="(100 * interval) / 30" :color="theme.primaryColor" :show-indicator="false" />
       <div style="text-align: center">
-        Next in {{ String(Math.floor(30 - interval)).padStart(2, '0') }}s
+        {{ t('tools.otp-generator.nextInLabel') }} {{ String(Math.floor(30 - interval)).padStart(2, '0') }}{{ t('tools.otp-generator.secondsLabel') }}
       </div>
     </div>
     <div mt-4 flex flex-col items-center justify-center gap-3>
       <n-image :src="qrcode" />
       <c-button :href="keyUri" target="_blank">
-        Open Key URI in new tab
+        {{ t('tools.otp-generator.openUriButton') }}
       </c-button>
     </div>
   </div>
   <div style="max-width: 350px">
     <InputCopyable
-      label="Secret in hexadecimal"
+      :label="t('tools.otp-generator.secretHexLabel')"
       :value="base32toHex(secret)"
       readonly
-      placeholder="Secret in hex will be displayed here"
+      :placeholder="t('tools.otp-generator.secretHexPlaceholder')"
       mb-5
     />
 
     <InputCopyable
-      label="Epoch"
+      :label="t('tools.otp-generator.epochLabel')"
       :value="Math.floor(now / 1000).toString()"
       readonly
       mb-5
-      placeholder="Epoch in sec will be displayed here"
+      :placeholder="t('tools.otp-generator.epochPlaceholder')"
     />
 
-    <p>Iteration</p>
+    <p>{{ t('tools.otp-generator.iterationLabel') }}</p>
 
     <InputCopyable
       :value="String(getCounterFromTime({ now, timeStep: 30 }))"
       readonly
-      label="Count:"
+      :label="t('tools.otp-generator.countLabel')"
       label-position="left"
       label-width="90px"
       label-align="right"
-      placeholder="Iteration count will be displayed here"
+      :placeholder="t('tools.otp-generator.iterationPlaceholder')"
     />
 
     <InputCopyable
       :value="getCounterFromTime({ now, timeStep: 30 }).toString(16).padStart(16, '0')"
       readonly
-      placeholder="Iteration count in hex will be displayed here"
+      :placeholder="t('tools.otp-generator.iterationHexPlaceholder')"
       label-position="left"
       label-width="90px"
       label-align="right"
-      label="Padded hex:"
+      :label="t('tools.otp-generator.paddedHexLabel')"
     />
   </div>
 </template>

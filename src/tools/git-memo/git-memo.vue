@@ -1,8 +1,16 @@
 <script setup lang="ts">
 import { useThemeVars } from 'naive-ui';
-import Memo from './git-memo.content.md';
+import MemoEn from './git-memo.content.md';
+import MemoZh from './git-memo.content-zh.md';
+import { useI18n } from 'vue-i18n';
+import { computed } from 'vue';
 
 const themeVars = useThemeVars();
+const { locale } = useI18n();
+
+const Memo = computed(() => {
+  return locale.value === 'zh' ? MemoZh : MemoEn;
+});
 </script>
 
 <template>

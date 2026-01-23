@@ -4,8 +4,8 @@ export type { OGSchemaType, OGSchemaTypeElementInput, OGSchemaTypeElementSelect,
 
 interface OGSchemaTypeElementBase {
   key: string
-  label: string
-  placeholder: string
+  label: string | (() => string)
+  placeholder: string | (() => string)
 }
 
 interface OGSchemaTypeElementInput extends OGSchemaTypeElementBase {
@@ -22,6 +22,6 @@ interface OGSchemaTypeElementSelect extends OGSchemaTypeElementBase {
 }
 
 interface OGSchemaType {
-  name: string
+  name: string | (() => string)
   elements: (OGSchemaTypeElementSelect | OGSchemaTypeElementInput | OGSchemaTypeElementInputMultiple)[]
 }

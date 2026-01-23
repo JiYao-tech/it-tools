@@ -5,6 +5,7 @@ import type { ShadowRootExpose } from 'vue-shadow-dom';
 import { matchRegex } from './regex-tester.service';
 import { useValidation } from '@/composable/validation';
 import { useQueryParamOrStorage } from '@/composable/queryParams';
+import { translate as t } from '@/plugins/i18n.plugin';
 
 const regex = useQueryParamOrStorage({ name: 'regex', storageName: 'regex-tester:regex', defaultValue: '' });
 const text = ref('');
@@ -20,7 +21,7 @@ const regexValidation = useValidation({
   source: regex,
   rules: [
     {
-      message: 'Invalid regex: {0}',
+      message: t('tools.regex-tester.invalidRegexMessage'),
       validator: value => new RegExp(value),
       getErrorMessage: (value) => {
         const _ = new RegExp(value);
@@ -60,7 +61,7 @@ const results = computed(() => {
 
 const sample = computed(() => {
   try {
-    const randexp = new RandExp(new RegExp(regex.value.replace(/\(\?\<[^\>]*\>/g, '(?:')));
+    const randexp = new RandExp(new RegExp(regex.value.replace(/\(\?<[^>]+\>/g, '(?:')));
     return randexp.gen();
   }
   catch (_) {
@@ -92,36 +93,36 @@ watchEffect(
 
 <template>
   <div max-w-600px>
-    <c-card title="Regex" mb-1>
+    <c-card :title="t('tools.regex-tester.regexCardTitle')" mb-1>
       <c-input-text
         v-model:value="regex"
-        label="Regex to test:"
-        placeholder="Put the regex to test"
+        :label="t('tools.regex-tester.regexInputLabel')"
+        :placeholder="t('tools.regex-tester.regexInputPlaceholder')"
         multiline
         rows="3"
         :validation="regexValidation"
       />
       <router-link target="_blank" to="/regex-memo" mb-1 mt-1>
-        See Regular Expression Cheatsheet
+        {{ t('tools.regex-tester.seeCheatsheetLink') }}
       </router-link>
       <n-space>
         <n-checkbox v-model:checked="global">
-          <span title="Global search">Global search. (<code>g</code>)</span>
+          <span :title="t('tools.regex-tester.globalSearchLabel')">{{ t('tools.regex-tester.globalSearchLabel') }}</span>
         </n-checkbox>
         <n-checkbox v-model:checked="ignoreCase">
-          <span title="Case-insensitive search">Case-insensitive search. (<code>i</code>)</span>
+          <span :title="t('tools.regex-tester.caseInsensitiveLabel')">{{ t('tools.regex-tester.caseInsensitiveLabel') }}</span>
         </n-checkbox>
         <n-checkbox v-model:checked="multiline">
-          <span title="Allows ^ and $ to match next to newline characters.">Multiline(<code>m</code>)</span>
+          <span :title="t('tools.regex-tester.multilineLabel')">{{ t('tools.regex-tester.multilineLabel') }}</span>
         </n-checkbox>
         <n-checkbox v-model:checked="dotAll">
-          <span title="Allows . to match newline characters.">Singleline(<code>s</code>)</span>
+          <span :title="t('tools.regex-tester.singlelineLabel')">{{ t('tools.regex-tester.singlelineLabel') }}</span>
         </n-checkbox>
         <n-checkbox v-model:checked="unicode">
-          <span title="Unicode; treat a pattern as a sequence of Unicode code points.">Unicode(<code>u</code>)</span>
+          <span :title="t('tools.regex-tester.unicodeLabel')">{{ t('tools.regex-tester.unicodeLabel') }}</span>
         </n-checkbox>
         <n-checkbox v-model:checked="unicodeSets">
-          <span title="An upgrade to the u mode with more Unicode features.">Unicode Sets (<code>v</code>)</span>
+          <span :title="t('tools.regex-tester.unicodeSetsLabel')">{{ t('tools.regex-tester.unicodeSetsLabel') }}</span>
         </n-checkbox>
       </n-space>
 
@@ -129,28 +130,28 @@ watchEffect(
 
       <c-input-text
         v-model:value="text"
-        label="Text to match:"
-        placeholder="Put the text to match"
+        :label="t('tools.regex-tester.textToMatchLabel')"
+        :placeholder="t('tools.regex-tester.textToMatchPlaceholder')"
         multiline
         rows="5"
       />
     </c-card>
 
-    <c-card title="Matches" mb-1 mt-3>
+    <c-card :title="t('tools.regex-tester.matchesCardTitle')" mb-1 mt-3>
       <n-table v-if="results?.length > 0">
         <thead>
           <tr>
             <th scope="col">
-              Index in text
+              {{ t('tools.regex-tester.indexColumnLabel') }}
             </th>
             <th scope="col">
-              Value
+              {{ t('tools.regex-tester.valueColumnLabel') }}
             </th>
             <th scope="col">
-              Captures
+              {{ t('tools.regex-tester.capturesColumnLabel') }}
             </th>
             <th scope="col">
-              Groups
+              {{ t('tools.regex-tester.groupsColumnLabel') }}
             </th>
           </tr>
         </thead>
@@ -176,15 +177,15 @@ watchEffect(
         </tbody>
       </n-table>
       <c-alert v-else>
-        No match
+        {{ t('tools.regex-tester.noMatchMessage') }}
       </c-alert>
     </c-card>
 
-    <c-card title="Sample matching text" mt-3>
+    <c-card :title="t('tools.regex-tester.sampleCardTitle')" mt-3>
       <pre style="white-space: pre-wrap; word-break: break-all;">{{ sample }}</pre>
     </c-card>
 
-    <c-card title="Regex Diagram" style="overflow-x: scroll;" mt-3>
+    <c-card :title="t('tools.regex-tester.diagramCardTitle')" style="overflow-x: scroll;" mt-3>
       <shadow-root ref="visualizerSVG">
 &#xa0;
       </shadow-root>

@@ -3,15 +3,16 @@ import { useThemeVars } from 'naive-ui';
 
 import InputCopyable from '../../components/InputCopyable.vue';
 import { computeChmodOctalRepresentation, computeChmodSymbolicRepresentation } from './chmod-calculator.service';
+import { translate as t } from '@/plugins/i18n.plugin';
 
 import type { Group, Scope } from './chmod-calculator.types';
 
 const themeVars = useThemeVars();
 
 const scopes: { scope: Scope; title: string }[] = [
-  { scope: 'read', title: 'Read (4)' },
-  { scope: 'write', title: 'Write (2)' },
-  { scope: 'execute', title: 'Execute (1)' },
+  { scope: 'read', title: t('tools.chmod-calculator.readPermission') },
+  { scope: 'write', title: t('tools.chmod-calculator.writePermission') },
+  { scope: 'execute', title: t('tools.chmod-calculator.executePermission') },
 ];
 const groups: Group[] = ['owner', 'group', 'public'];
 
@@ -32,13 +33,13 @@ const symbolic = computed(() => computeChmodSymbolicRepresentation({ permissions
         <tr>
           <th class="text-center" scope="col" />
           <th class="text-center" scope="col">
-            Owner (u)
+            {{ t('tools.chmod-calculator.ownerLabel') }}
           </th>
           <th class="text-center" scope="col">
-            Group (g)
+            {{ t('tools.chmod-calculator.groupLabel') }}
           </th>
           <th class="text-center" scope="col">
-            Public (o)
+            {{ t('tools.chmod-calculator.publicLabel') }}
           </th>
         </tr>
       </thead>
@@ -62,7 +63,7 @@ const symbolic = computed(() => computeChmodSymbolicRepresentation({ permissions
       {{ symbolic }}
     </div>
 
-    <InputCopyable :value="`chmod ${octal} path`" readonly />
+    <InputCopyable :value="t('tools.chmod-calculator.chmodCommand', [octal])" readonly />
   </div>
 </template>
 

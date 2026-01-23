@@ -2,10 +2,11 @@
 import { generatePort } from './random-port-generator.model';
 import { computedRefreshable } from '@/composable/computedRefreshable';
 import { useCopy } from '@/composable/copy';
+import { translate as t } from '@/plugins/i18n.plugin';
 
 const [port, refreshPort] = computedRefreshable(() => String(generatePort()));
 
-const { copy } = useCopy({ source: port, text: 'Port copied to the clipboard' });
+const { copy } = useCopy({ source: port, text: t('tools.random-port-generator.portCopiedNotification') });
 </script>
 
 <template>
@@ -15,10 +16,10 @@ const { copy } = useCopy({ source: port, text: 'Port copied to the clipboard' })
     </div>
     <div flex justify-center gap-3>
       <c-button @click="copy()">
-        Copy
+        {{ t('tools.random-port-generator.copyButton') }}
       </c-button>
       <c-button @click="refreshPort">
-        Refresh
+        {{ t('tools.random-port-generator.refreshButton') }}
       </c-button>
     </div>
   </c-card>

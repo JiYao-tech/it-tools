@@ -16,6 +16,9 @@ import {
   convertReaumurToKelvin,
   convertRomerToKelvin,
 } from './temperature-converter.models';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 
 type TemperatureScale = 'kelvin' | 'celsius' | 'fahrenheit' | 'rankine' | 'delisle' | 'newton' | 'reaumur' | 'romer';
 
@@ -26,56 +29,56 @@ const units = reactive<
   >
       >({
         kelvin: {
-          title: 'Kelvin',
+          title: t('tools.temperature-converter.units.kelvin'),
           unit: 'K',
           ref: 0,
           toKelvin: _.identity,
           fromKelvin: _.identity,
         },
         celsius: {
-          title: 'Celsius',
+          title: t('tools.temperature-converter.units.celsius'),
           unit: '°C',
           ref: 0,
           toKelvin: convertCelsiusToKelvin,
           fromKelvin: convertKelvinToCelsius,
         },
         fahrenheit: {
-          title: 'Fahrenheit',
+          title: t('tools.temperature-converter.units.fahrenheit'),
           unit: '°F',
           ref: 0,
           toKelvin: convertFahrenheitToKelvin,
           fromKelvin: convertKelvinToFahrenheit,
         },
         rankine: {
-          title: 'Rankine',
+          title: t('tools.temperature-converter.units.rankine'),
           unit: '°R',
           ref: 0,
           toKelvin: convertRankineToKelvin,
           fromKelvin: convertKelvinToRankine,
         },
         delisle: {
-          title: 'Delisle',
+          title: t('tools.temperature-converter.units.delisle'),
           unit: '°De',
           ref: 0,
           toKelvin: convertDelisleToKelvin,
           fromKelvin: convertKelvinToDelisle,
         },
         newton: {
-          title: 'Newton',
+          title: t('tools.temperature-converter.units.newton'),
           unit: '°N',
           ref: 0,
           toKelvin: convertNewtonToKelvin,
           fromKelvin: convertKelvinToNewton,
         },
         reaumur: {
-          title: 'Réaumur',
+          title: t('tools.temperature-converter.units.reaumur'),
           unit: '°Ré',
           ref: 0,
           toKelvin: convertReaumurToKelvin,
           fromKelvin: convertKelvinToReaumur,
         },
         romer: {
-          title: 'Rømer',
+          title: t('tools.temperature-converter.units.romer'),
           unit: '°Rø',
           ref: 0,
           toKelvin: convertRomerToKelvin,

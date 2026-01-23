@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import * as monaco from 'monaco-editor';
 import { useStyleStore } from '@/stores/style.store';
+
+const { t } = useI18n();
 
 const props = withDefaults(defineProps<{ options?: monaco.editor.IDiffEditorOptions }>(), { options: () => ({}) });
 const { options } = toRefs(props);
@@ -57,8 +60,8 @@ onMounted(() => {
   });
 
   editor.setModel({
-    original: monaco.editor.createModel('original text', 'txt'),
-    modified: monaco.editor.createModel('modified text', 'txt'),
+    original: monaco.editor.createModel(t('ui.cDiffEditor.originalText'), 'txt'),
+    modified: monaco.editor.createModel(t('ui.cDiffEditor.modifiedText'), 'txt'),
   });
 });
 </script>

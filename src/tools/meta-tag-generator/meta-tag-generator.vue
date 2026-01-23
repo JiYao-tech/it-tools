@@ -1,11 +1,32 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import { generateMeta } from '@it-tools/oggen';
 import _ from 'lodash';
 import { image, ogSchemas, twitter, website } from './og-schemas';
 import type { OGSchemaType, OGSchemaTypeElementSelect } from './OGSchemaType.type';
 import TextareaCopyable from '@/components/TextareaCopyable.vue';
 
+const { t } = useI18n();
+
 // Since type guards do not work in template
+
+// Apply internationalization to schema objects
+const applyI18n = (obj: any): any => {
+  if (typeof obj === 'string' && obj.startsWith('tools.og-meta-generator.')) {
+    return t(obj);
+  }
+  if (Array.isArray(obj)) {
+    return obj.map(item => applyI18n(item));
+  }
+  if (typeof obj === 'object' && obj !== null) {
+    const result: any = {};
+    for (const [key, value] of Object.entries(obj)) {
+      result[key] = applyI18n(value);
+    }
+    return result;
+  }
+  return obj;
+};
 
 const metadata = ref<{ type: string; [k: string]: any }>({
   'type': 'website',
@@ -28,11 +49,11 @@ watch(
 );
 
 const sections = computed(() => {
-  const secs: OGSchemaType[] = [website, image, twitter];
+  const secs: OGSchemaType[] = [website, image, twitter].map(schema => applyI18n(schema));
   const additionalSchema = ogSchemas[metadata.value.type];
 
   if (additionalSchema) {
-    secs.push(additionalSchema);
+    secs.push(applyI18n(additionalSchema));
   }
 
   return secs;
@@ -83,7 +104,7 @@ const metaTags = computed(() => {
     </div>
   </div>
   <div>
-    <n-form-item label="Your meta tags">
+    <n-form-item :label="t('tools.og-meta-generator.yourMetaTagsLabel')">
       <TextareaCopyable :value="metaTags" language="html" />
     </n-form-item>
   </div>
