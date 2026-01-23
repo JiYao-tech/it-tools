@@ -39,7 +39,6 @@ function getLocalizedHumanFriendlyDuration(seconds: number) {
   const result = _.chain(timeUnits)
     .map(({ unit, secondsInUnit, plural, format = (val: any) => val }) => {
       const quantity = Math.floor(seconds / secondsInUnit);
-      const remainingSeconds = seconds % secondsInUnit;
 
       if (quantity <= 0) {
         return undefined;

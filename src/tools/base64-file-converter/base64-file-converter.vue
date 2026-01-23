@@ -2,7 +2,6 @@
 import { useBase64 } from '@vueuse/core';
 import type { Ref } from 'vue';
 import { nextTick, ref, watch } from 'vue';
-import { useI18n } from 'vue-i18n';
 import { useMessage } from 'naive-ui';
 import { useCopy } from '@/composable/copy';
 import { getExtensionFromMimeType, getMimeTypeFromBase64, previewImageFromBase64, useDownloadFileFromBase64Refs } from '@/composable/downloadBase64';
@@ -10,7 +9,6 @@ import { useValidation } from '@/composable/validation';
 import { isValidBase64 } from '@/utils/base64';
 import { translate as t } from '@/plugins/i18n.plugin';
 
-const { t: vueT } = useI18n();
 const message = useMessage();
 
 const fileName = ref('file');

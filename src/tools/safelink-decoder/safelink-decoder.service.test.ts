@@ -19,4 +19,3 @@ describe('safelink-decoder', () => {
     });
   });
 });
-
