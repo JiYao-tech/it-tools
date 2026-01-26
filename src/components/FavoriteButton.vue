@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useToolStore } from '@/tools/tools.store';
 import type { Tool } from '@/tools/tools.types';
+import { useI18n } from 'vue-i18n';
 
 const props = defineProps<{ tool: Tool }>();
 
@@ -21,10 +22,12 @@ function toggleFavorite(event: MouseEvent) {
 
   toolStore.addToolToFavorites({ tool });
 }
+
+const { t } = useI18n();
 </script>
 
 <template>
-  <c-tooltip :tooltip="isFavorite ? $t('favoriteButton.remove') : $t('favoriteButton.add') ">
+  <c-tooltip :tooltip="isFavorite ? t('favoriteButton.remove') : t('favoriteButton.add') ">
     <c-button
       variant="text"
       circle

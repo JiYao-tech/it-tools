@@ -22,7 +22,7 @@ const codesByCategoryFiltered = computed(() => {
 });
 
 // Map category labels to their translated equivalents
-const translatedCategories = {
+const translatedCategories: Record<string, string> = {
   '1xx informational response': t('tools.http-status-codes.informationalResponseLabel'),
   '2xx success': t('tools.http-status-codes.successLabel'),
   '3xx redirection': t('tools.http-status-codes.redirectionLabel'),
@@ -49,7 +49,7 @@ const translatedCategories = {
           {{ code }} {{ name }}
         </div>
         <div op-70>
-          {{ description }} {{ type !== 'HTTP' ? t('tools.http-status-codes.forTypeLabel', [type]) : '' }}
+          {{ description }} {{ type !== 'HTTP' ? t('tools.http-status-codes.forTypeLabel').replace('{type}', type) : '' }}
         </div>
       </c-card>
     </div>

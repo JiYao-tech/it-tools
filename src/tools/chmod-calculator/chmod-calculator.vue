@@ -62,7 +62,7 @@ const symbolic = computed(() => computeChmodSymbolicRepresentation({ permissions
       {{ symbolic }}
     </div>
 
-    <InputCopyable :value="t('tools.chmod-calculator.chmodCommand', [octal])" readonly />
+    <InputCopyable :value="t('tools.chmod-calculator.chmodCommand').replace('{octal}', octal)" readonly />
   </div>
 </template>
 

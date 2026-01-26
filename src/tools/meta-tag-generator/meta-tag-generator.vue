@@ -25,7 +25,21 @@ function applyI18n(obj: any): any {
     }
     return result;
   }
+  // Handle function types by converting to string
+  if (typeof obj === 'function') {
+    return obj();
+  }
   return obj;
+}
+
+// Helper function to ensure name is a string for the key
+function getStringKey(obj: any): string {
+  if (typeof obj.name === 'string') {
+    return obj.name;
+  } else if (typeof obj.name === 'function') {
+    return obj.name();
+  }
+  return String(obj.name || 'unknown');
 }
 
 const metadata = ref<{ type: string; [k: string]: any }>({
@@ -73,12 +87,12 @@ const metaTags = computed(() => {
 
 <template>
   <div>
-    <div v-for="{ name, elements } of sections" :key="name" style="margin-bottom: 15px">
+    <div v-for="section of sections" :key="getStringKey(section)" style="margin-bottom: 15px">
       <div mb-5px>
-        {{ name }}
+        {{ section.name }}
       </div>
 
-      <n-input-group v-for="{ key, type, label, placeholder, ...element } of elements" :key="key">
+      <n-input-group v-for="{ key, type, label, placeholder, ...element } of section.elements" :key="key">
         <n-input-group-label style="flex: 0 0 110px">
           {{ label }}
         </n-input-group-label>

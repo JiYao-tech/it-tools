@@ -51,7 +51,7 @@ async function onVerifyClicked(uploadedFile: File) {
   <div v-if="status === 'parsed' && signatures.length" style="flex: 0 0 100%" mt-5 flex flex-col gap-4>
     <div v-for="(signature, index) of signatures" :key="index">
       <div mb-2 font-bold>
-        {{ t('tools.pdf-signature-checker.signatureCertificatesLabel', [index + 1]) }}
+        {{ t('tools.pdf-signature-checker.signatureCertificatesLabel').replace('{index}', (index + 1).toString()) }}
       </div>
 
       <pdf-signature-details :signature="signature" />

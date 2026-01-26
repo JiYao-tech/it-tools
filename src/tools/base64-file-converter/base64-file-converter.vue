@@ -142,7 +142,7 @@ async function convertImage() {
   catch (error) {
     console.error('Full error details:', error);
     console.error('Error converting image URL to base64:', error);
-    message.error(t('tools.image-url-to-base64.error', { error: (error as Error).message }));
+    message.error(t('tools.image-url-to-base64.error'));
   }
 }
 
@@ -164,8 +164,8 @@ function previewImageFromUrl() {
   <c-card class="image-url-to-base64" mb-5>
     <c-input-text
       v-model:value="imageUrl"
-      :label="$t('tools.image-url-to-base64.label')"
-      :placeholder="$t('tools.image-url-to-base64.placeholder')"
+      :label="t('tools.image-url-to-base64.label')"
+      :placeholder="t('tools.image-url-to-base64.placeholder')"
       label-position="left"
       label-width="120px"
       mb-5
@@ -173,28 +173,28 @@ function previewImageFromUrl() {
 
     <div mb-5 flex justify-center gap-3>
       <c-button @click="convertImage">
-        {{ $t('tools.image-url-to-base64.convert') }}
+        {{ t('tools.image-url-to-base64.convert') }}
       </c-button>
       <c-button :disabled="!base64Result" @click="copyBase64">
-        {{ $t('tools.image-url-to-base64.copy') }}
+        {{ t('tools.image-url-to-base64.copy') }}
       </c-button>
       <c-button :disabled="!base64Result" @click="previewImageFromUrl">
-        {{ $t('tools.image-url-to-base64.preview') }}
+        {{ t('tools.image-url-to-base64.preview') }}
       </c-button>
     </div>
 
     <c-input-text
       v-if="base64Result"
       :value="base64Result"
-      :label="$t('tools.image-url-to-base64.resultLabel')"
+      :label="t('tools.image-url-to-base64.resultLabel')"
       multiline
       readonly
       rows="5"
       mb-5
     />
 
-    <c-modal v-model:open="showPreviewModal" :title="$t('tools.image-url-to-base64.previewTitle')" :closable="true">
-      <img :src="base64Result" :alt="$t('tools.image-url-to-base64.previewAlt')" class="preview-image">
+    <c-modal v-model:open="showPreviewModal" :title="t('tools.image-url-to-base64.previewTitle')" :closable="true">
+      <img :src="base64Result" :alt="t('tools.image-url-to-base64.previewAlt')" class="preview-image">
     </c-modal>
   </c-card>
 

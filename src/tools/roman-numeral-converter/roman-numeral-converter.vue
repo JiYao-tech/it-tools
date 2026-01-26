@@ -18,7 +18,7 @@ const { attrs: validationNumeral } = useValidation({
   rules: [
     {
       validator: value => value >= MIN_ARABIC_TO_ROMAN && value <= MAX_ARABIC_TO_ROMAN,
-      message: t('tools.roman-numeral-converter.conversionRangeMessage', [MIN_ARABIC_TO_ROMAN.toLocaleString(), MAX_ARABIC_TO_ROMAN.toLocaleString()]),
+      message: t('tools.roman-numeral-converter.conversionRangeMessage').replace('{min}', MIN_ARABIC_TO_ROMAN.toLocaleString()).replace('{max}', MAX_ARABIC_TO_ROMAN.toLocaleString()),
     },
   ],
 });

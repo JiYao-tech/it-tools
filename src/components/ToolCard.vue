@@ -2,10 +2,13 @@
 import { useThemeVars } from 'naive-ui';
 import FavoriteButton from './FavoriteButton.vue';
 import type { Tool } from '@/tools/tools.types';
+import { useI18n } from 'vue-i18n';
 
 const props = defineProps<{ tool: Tool & { category: string } }>();
 const { tool } = toRefs(props);
 const theme = useThemeVars();
+
+const { t } = useI18n();
 </script>
 
 <template>
@@ -22,7 +25,7 @@ const theme = useThemeVars();
               'background-color': theme.primaryColor,
             }"
           >
-            {{ $t('toolCard.new') }}
+            {{ t('toolCard.new') }}
           </div>
 
           <FavoriteButton :tool="tool" />

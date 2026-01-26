@@ -3,6 +3,9 @@ import { storeToRefs } from 'pinia';
 import _ from 'lodash';
 import { useCommandPaletteStore } from './command-palette.store';
 import type { PaletteOption } from './command-palette.types';
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
 
 const isModalOpen = ref(false);
 const inputRef = ref();
@@ -116,7 +119,7 @@ function activateOption(option: PaletteOption) {
       <span flex items-center gap-3 op-40>
 
         <icon-mdi-search />
-        {{ $t('search.label') }}
+        {{ t('search.label') }}
 
         <span hidden flex-1 border border-current border-op-40 rounded border-solid px-5px py-3px sm:inline>
           {{ isMac ? 'Cmd' : 'Ctrl' }}&nbsp;+&nbsp;K

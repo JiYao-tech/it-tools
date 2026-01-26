@@ -110,7 +110,7 @@ const error = computed(() =>
           flex-1
           v-bind="inputProps"
           :value="errorlessConvert({ value: input, fromBase: inputBase, toBase: outputBase })"
-          :placeholder="t('tools.base-converter.customBasePlaceholder', [outputBase])"
+          :placeholder="t('tools.base-converter.customBasePlaceholder').replace('{base}', outputBase.toString())"
         />
       </div>
     </c-card>

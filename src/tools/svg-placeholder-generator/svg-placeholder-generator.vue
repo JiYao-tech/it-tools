@@ -59,7 +59,7 @@ const { download } = useDownloadFileFromBase64({ source: base64 });
         <c-input-text
           v-model:value="customText"
           :label="t('tools.svg-placeholder-generator.customTextLabel')"
-          :placeholder="t('tools.svg-placeholder-generator.customTextPlaceholder', [width, height])"
+          :placeholder="t('tools.svg-placeholder-generator.customTextPlaceholder').replace('{width}', width.toString()).replace('{height}', height.toString())"
           label-position="left"
           label-width="100px"
           label-align="right"

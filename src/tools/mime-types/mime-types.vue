@@ -36,7 +36,7 @@ const mimeTypeFound = computed(() => (selectedExtension.value ? extensionToMimeT
     />
 
     <div v-if="extensionsFound.length > 0">
-      {{ t('tools.mime-types.extensionsForMimeLabel', [selectedMimeType]) }}
+      {{ t('tools.mime-types.extensionsForMimeLabel').replace('{mimeType}', selectedMimeType || '') }}
       <div style="margin-top: 10px">
         <n-tag
           v-for="extension of extensionsFound"
@@ -68,7 +68,7 @@ const mimeTypeFound = computed(() => (selectedExtension.value ? extensionToMimeT
     />
 
     <div v-if="selectedExtension">
-      {{ t('tools.mime-types.mimeTypeForExtensionLabel', [selectedExtension]) }}
+      {{ t('tools.mime-types.mimeTypeForExtensionLabel').replace('{extension}', selectedExtension || '') }}
       <div style="margin-top: 10px">
         <n-tag round :bordered="false" type="primary" style="margin-right: 10px">
           {{ mimeTypeFound }}

@@ -18,7 +18,7 @@ const certs = computed(() => signature.value.meta.certs.map((certificate, index)
     notBefore: new Date(certificate.validityPeriod.notBefore).toLocaleString(),
     notAfter: new Date(certificate.validityPeriod.notAfter).toLocaleString(),
   },
-  certificateName: t('tools.pdf-signature-checker.signatureCertificatesLabel', [index + 1]),
+  certificateName: t('tools.pdf-signature-checker.signatureCertificatesLabel').replace('{index}', (index + 1).toString()),
 })),
 );
 </script>
