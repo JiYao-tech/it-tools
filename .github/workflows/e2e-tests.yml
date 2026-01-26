@@ -106,4 +106,4 @@ jobs:
           pnpm exec playwright install chromium firefox webkit
 
       - name: Run Playwright tests
-        run: pnpm run test:e2e --shard=${{ matrix.shard }}
+        run: NO_WEB_SERVER=true pnpm run test:e2e --shard=${{ matrix.shard }}
