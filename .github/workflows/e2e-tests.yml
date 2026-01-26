@@ -42,8 +42,8 @@ jobs:
 
       - name: Install Playwright browsers with dependencies
         run: |
-          # Install Playwright browsers
-          pnpm exec playwright install chromium firefox webkit
+          # Set environment variable to skip Playwright automatic dependency installation
+          export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
           # Install system dependencies manually
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
@@ -102,8 +102,8 @@ jobs:
             libwayland-server0 \
             libxkbcommon0 \
             libxshmfence1
-          # Install additional Playwright dependencies
-          pnpm exec playwright install-deps
+          # Install Playwright browsers without automatic dependency installation
+          pnpm exec playwright install chromium firefox webkit
 
       - name: Run Playwright tests
         run: pnpm run test:e2e --shard=${{ matrix.shard }}
