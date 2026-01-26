@@ -35,13 +35,23 @@ jobs:
         run: |
           # Install a simple static server
           npm install -g serve
-          # Serve the built app in the background on port 3000
-          timeout 60 serve -s dist -l 3000 &
+          # Serve the built app in the background on port 3000 with single-page app support
+          timeout 120 serve -s dist -l 3000 -n &
           # Wait a bit for the server to start
           sleep 5
-          # Verify the server is running
-          curl -s http://localhost:3000 | head -c 100
-          echo "Server status: $?"
+          # Verify the server is running and responding to root
+          curl -sf http://localhost:3000
+          if [ $? -ne 0 ]; then
+            echo "Server is not responding!"
+            exit 1
+          fi
+          # Also verify it responds to a specific route
+          curl -sf http://localhost:3000/yaml-to-toml
+          if [ $? -ne 0 ]; then
+            echo "Server is not responding to routes!"
+            exit 1
+          fi
+          echo "Server is responding correctly."
           # List dist directory to make sure files exist
           ls -la dist/
           # Wait a bit more to ensure server is ready
