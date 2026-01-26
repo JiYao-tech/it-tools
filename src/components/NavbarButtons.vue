@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import { IconBrandGithub, IconBrandX, IconInfoCircle, IconMoon, IconSun } from '@tabler/icons-vue';
 import { useStyleStore } from '@/stores/style.store';
-import { useI18n } from 'vue-i18n';
 
 const styleStore = useStyleStore();
 const { isDarkTheme } = toRefs(styleStore);

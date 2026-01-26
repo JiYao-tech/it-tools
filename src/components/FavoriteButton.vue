@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n';
 import { useToolStore } from '@/tools/tools.store';
 import type { Tool } from '@/tools/tools.types';
-import { useI18n } from 'vue-i18n';
 
 const props = defineProps<{ tool: Tool }>();
 

@@ -36,7 +36,8 @@ function applyI18n(obj: any): any {
 function getStringKey(obj: any): string {
   if (typeof obj.name === 'string') {
     return obj.name;
-  } else if (typeof obj.name === 'function') {
+  }
+  else if (typeof obj.name === 'function') {
     return obj.name();
   }
   return String(obj.name || 'unknown');
