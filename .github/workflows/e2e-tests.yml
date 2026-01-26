@@ -43,17 +43,17 @@ jobs:
       - name: Install system dependencies for Playwright
         run: |
           sudo apt-get update
-          # Install common packages that might have different names in Ubuntu noble
+          # Install common packages for Playwright on Ubuntu noble
           sudo apt-get install -y --no-install-recommends \
             ca-certificates \
             fonts-liberation \
-            libasound2t64 \
+            libasound2 \
             libatk-bridge2.0-0 \
             libatk1.0-0 \
             libc6 \
             libcairo-gobject2 \
             libcairo2 \
-            libcups2t64 \
+            libcups2 \
             libdbus-1-3 \
             libdrm2 \
             libexpat1 \
@@ -91,7 +91,6 @@ jobs:
             libwebpdemux2 \
             libwebpmux3 \
             libwoff1 \
-            libopentype1 \
             libenchant-2-2 \
             libhyphen0 \
             libsecret-1-0 \
