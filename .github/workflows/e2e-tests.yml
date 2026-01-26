@@ -35,12 +35,12 @@ jobs:
         run: |
           # Install a simple static server
           npm install -g serve
-          # Serve the built app in the background on port 5050
-          serve -s dist -l 5050 &
+          # Serve the built app in the background on port 3000
+          serve -s dist -l 3000 &
           # Wait a bit for the server to start
           sleep 5
           # Verify the server is running
-          curl -s http://localhost:5050 | head -c 100
+          curl -s http://localhost:3000 | head -c 100
 
       - name: Restore Playwright browsers from cache
         uses: actions/cache@v3
@@ -118,4 +118,4 @@ jobs:
           pnpm exec playwright install chromium firefox webkit
 
       - name: Run Playwright tests
-        run: pnpm run test:e2e --shard=${{ matrix.shard }}
+        run: BASE_URL=http://localhost:3000 pnpm run test:e2e --shard=${{ matrix.shard }}
