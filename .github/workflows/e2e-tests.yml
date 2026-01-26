@@ -43,7 +43,64 @@ jobs:
       - name: Install system dependencies for Playwright
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwoff1 libopus0 libwebp6 libwebpdemux2 libenchant1c2a libgudev-1.0-0 libsecret-1-0 libhyphen0 libgdk-pixbuf-2.0-0 libxslt1.1 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libgbm1 libxss1 libasound2 libnss3 libatk-bridge2.0-0 libdrm2 libxkbcommon-x11-0 libxshmfence1 libgtk-3-0 libgcrypt20 libx11-xcb1 libxcb-dri3-0 libxcb1 libxrender1 libxext6 libx11-6 libatspi2.0-0 libcups2 libdbus-1-3 libfontconfig1 libfreetype6 libgcc1 libglib2.0-0 libnspr4 libpango-1.0-0 libstdc++6 libxau6 libxcursor1 libxdmcp6 libxfixes3 libxi6 libxinerama1 libxrandr2 libxss1 libxtst6 libgstreamer-plugins-base1.0-0 libgstreamer1.0-0 libgtk-3-0 libgconf-2-4 libgdk-pixbuf-2.0-0 libjpeg-turbo8 libpng16-16 libtiff5 libwebp6 libwebpmux3 libwebpdemux2 libwoff1 libharfbuzz0b libhyphen0 libgtk-3-common libgstreamer-plugins-bad1.0-0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav
+          # Install common packages that might have different names in Ubuntu noble
+          sudo apt-get install -y --no-install-recommends \
+            ca-certificates \
+            fonts-liberation \
+            libasound2t64 \
+            libatk-bridge2.0-0 \
+            libatk1.0-0 \
+            libc6 \
+            libcairo-gobject2 \
+            libcairo2 \
+            libcups2t64 \
+            libdbus-1-3 \
+            libdrm2 \
+            libexpat1 \
+            libfontconfig1 \
+            libgbm1 \
+            libgcc1 \
+            libgdk-pixbuf-2.0-0 \
+            libglib2.0-0 \
+            libgtk-3-0 \
+            libnspr4 \
+            libnss3 \
+            libpango-1.0-0 \
+            libpangocairo-1.0-0 \
+            libstdc++6 \
+            libx11-6 \
+            libx11-xcb1 \
+            libxcb1 \
+            libxcomposite1 \
+            libxcursor1 \
+            libxdamage1 \
+            libxext6 \
+            libxfixes3 \
+            libxi6 \
+            libxrandr2 \
+            libxrender1 \
+            libxss1 \
+            libxtst6 \
+            libgstreamer-plugins-base1.0-0 \
+            libgstreamer1.0-0 \
+            libharfbuzz0b \
+            libicu74 \
+            libjpeg-turbo8 \
+            libpng16-16 \
+            libwebp7 \
+            libwebpdemux2 \
+            libwebpmux3 \
+            libwoff1 \
+            libopentype1 \
+            libenchant-2-2 \
+            libhyphen0 \
+            libsecret-1-0 \
+            libvulkan1 \
+            libwayland-client0 \
+            libwayland-egl1 \
+            libwayland-server0 \
+            libxkbcommon0 \
+            libxshmfence1
 
       - name: Install Playwright Browsers
         run: pnpm exec playwright install --with-deps
