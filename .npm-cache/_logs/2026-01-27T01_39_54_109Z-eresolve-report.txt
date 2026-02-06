@@ -1,0 +1,23 @@
+'Log files:
+E:\project\it-tools\.npm-cache\_logs\2026-01-27T01_39_54_109Z-debug-0.log
+
+# npm resolution error report
+
+While resolving: it-tools@2024.10.22-7ca5933
+Found: @tiptap/pm@2.1.6
+node_modules/@tiptap/pm
+  @tiptap/pm@"2.1.6" from the root project
+  peer @tiptap/pm@"^2.0.0" from @tiptap/vue-3@2.0.3
+  node_modules/@tiptap/vue-3
+    @tiptap/vue-3@"2.0.3" from the root project
+
+Could not resolve dependency:
+peer @tiptap/pm@"^2.7.0" from @tiptap/core@2.27.2
+node_modules/@tiptap/core
+  peer @tiptap/core@"^2.0.0" from @tiptap/vue-3@2.0.3
+  node_modules/@tiptap/vue-3
+    @tiptap/vue-3@"2.0.3" from the root project
+
+Fix the upstream dependency conflict, or retry
+this command with --force or --legacy-peer-deps
+to accept an incorrect (and potentially broken) dependency resolution.
