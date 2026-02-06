@@ -1,6 +1,7 @@
 import { tool as base64FileConverter } from './base64-file-converter';
 import { tool as base64StringConverter } from './base64-string-converter';
 import { tool as basicAuthGenerator } from './basic-auth-generator';
+
 import { tool as emailNormalizer } from './email-normalizer';
 
 import { tool as asciiTextDrawer } from './ascii-text-drawer';
@@ -87,6 +88,9 @@ import { tool as uuidGenerator } from './uuid-generator';
 import { tool as macAddressLookup } from './mac-address-lookup';
 import { tool as xmlFormatter } from './xml-formatter';
 import { tool as yamlViewer } from './yaml-viewer';
+import { tool as geolocationMarker } from './geolocation-marker';
+import { tool as excelGeolocationMarker } from './excel-geolocation-marker';
+import { tool as coordinateConverter } from './coordinate-converter';
 
 export const toolsByCategory: ToolCategory[] = [
   {
@@ -165,6 +169,10 @@ export const toolsByCategory: ToolCategory[] = [
   {
     name: 'Network',
     components: [ipv4SubnetCalculator, ipv4AddressConverter, ipv4RangeExpander, macAddressLookup, macAddressGenerator, ipv6UlaGenerator],
+  },
+  {
+    name: '地图',
+    components: [geolocationMarker, excelGeolocationMarker, coordinateConverter],
   },
   {
     name: 'Math',

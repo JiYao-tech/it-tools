@@ -66,6 +66,7 @@ tools:
     images and videos: 'Images & Videos'
     development: 'Development'
     network: 'Network'
+    geo: 'Map'
     math: 'Math'
     measurement: 'Measurement'
     text: 'Text'
@@ -111,6 +112,88 @@ tools:
     startButton: Start
     stopButton: Stop
     resetButton: Reset
+  excelGeolocationMarker:
+    title: Excel Geolocation Marker
+    description: Read location data from Excel file and display markers on map
+    uploadSectionTitle: File Upload
+    dropOrClickToUpload: Drop Excel file here or click to select
+    selectFile: Select File
+    configurationTitle: Configuration Options
+    locationColumnLabel: Location Name Column Number
+    longitudeColumnLabel: Longitude Column Number
+    latitudeColumnLabel: Latitude Column Number
+    startRowLabel: Data Start Row Number
+    coordinateSystemLabel: Coordinate System
+    columnPlaceholder: Enter column number, e.g. 1, 2, 3
+    rowPlaceholder: Enter row number, e.g. 2, 3
+    applyConfiguration: Apply Configuration
+    dataPreviewTitle: Data Preview
+    selectAll: Select All
+    unselectAll: Unselect All
+    locationHeader: Location Name
+    longitudeHeader: Longitude
+    latitudeHeader: Latitude
+    noDataMessage: No data available, please upload an Excel file
+    prevPage: Previous
+    nextPage: Next
+    pageInfo: '{current}/{total}'
+    invalidFileType: Invalid file type, please upload .xlsx or .xls file
+    fileTooLarge: File too large, please upload a file smaller than 10MB
+    processingError: Error processing Excel file
+    readFileError: Failed to read file
+    duplicateColumns: Cannot select the same column for different fields
+    invalidConfiguration: Invalid configuration, please check inputs
+    fileProcessedSuccessfully: File processed successfully
+    loading: Loading...
+    coordinatesRequired: Please enter coordinates
+    invalidCoordinates: Invalid coordinate format
+    coordinatesOutOfRange: Coordinates out of valid range
+    copyButton: Copy
+    copySuccessNotificationWGS84: WGS84 coordinates copied
+    copySuccessNotificationGCJ02: GCJ02 coordinates copied
+    copySuccessNotificationBD09: BD09 coordinates copied
+    clickResultTitle: Click Coordinate Result
+    wgs84Label: WGS84
+    gcj02Label: GCJ02
+    bd09Label: BD09
+    locateButton: Locate
+  geolocation-marker:
+    title: Geolocation Marker
+    description: Locate coordinates on map with support for multiple coordinate systems (WGS84, GCJ02, BD09)
+    inputCardTitle: Location Input
+    coordinatesPlaceholder: Enter coordinates (longitude,latitude)...
+    coordinateSystemLabel: Coordinate System
+    coordinateSystemPlaceholder: Select coordinate system...
+    locateButton: Locate on Map
+    wgs84Label: WGS84
+    gcj02Label: GCJ02
+    bd09Label: BD09
+    clickResultTitle: Click Result
+    copyButton: Copy
+    copySuccessNotification: 'Coordinates copied to clipboard!'
+    copySuccessNotificationWGS84: 'WGS84 coordinates copied to clipboard!'
+    copySuccessNotificationGCJ02: 'GCJ02 coordinates copied to clipboard!'
+    copySuccessNotificationBD09: 'BD09 coordinates copied to clipboard!'
+    coordinatesRequired: Coordinates are required
+    invalidCoordinates: Invalid coordinates
+    coordinatesOutOfRange: Coordinates are out of range (-90 to 90 for latitude, -180 to 180 for longitude)
+
+  coordinateConverter:
+    title: Coordinate Converter
+    description: Convert coordinates between WGS84, GCJ02, and BD09 coordinate systems
+    inputPlaceholder: Enter coordinates (longitude,latitude)...
+    inputCoordinateSystem: Input Coordinate System
+    convertButton: Convert
+    resultsTitle: Conversion Results
+    copyButton: Copy
+    copySuccessWGS84: WGS84 coordinates copied to clipboard!
+    copySuccessGCJ02: GCJ02 coordinates copied to clipboard!
+    copySuccessBD09: BD09 coordinates copied to clipboard!
+    coordinatesRequired: Please enter coordinates
+    invalidFormat: Invalid coordinate format
+    invalidCoordinates: Invalid coordinates
+    coordinatesOutOfRange: Coordinates out of range (-90 to 90 for latitude, -180 to 180 for longitude)
+    conversionError: Error occurred during coordinate conversion
 
   token-generator:
     title: Token generator
@@ -1461,3 +1544,11 @@ tools:
     loadingFont: Loading font...
     errorText: Current settings resulted in error.
     asciiArtLabel: 'Ascii Art text:'
+
+  excel-geolocation-marker:
+    title: Excel Geolocation Marker
+    description: Read location data from Excel file and display markers on map
+
+  coordinate-converter:
+    title: Coordinate Converter
+    description: Convert coordinates between WGS84, GCJ02, and BD09 coordinate systems

@@ -66,6 +66,7 @@ tools:
     images and videos: 'Imagens & Vídeos'
     development: 'Desenvolvimento'
     network: 'Rede'
+    geo: 'Mapa'
     math: 'Matemática'
     measurement: 'Medidas'
     text: 'Texto'

@@ -66,6 +66,7 @@ tools:
     images and videos: 'Images & Videos'
     development: Development
     network: Network
+    geo: 'Mapa'
     math: Math
     measurement: Measurement
     text: Text

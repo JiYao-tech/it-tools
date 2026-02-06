@@ -60,6 +60,7 @@ tools:
     images and videos: 'Images & Vidéos'
     development: Développement
     network: Réseau
+    geo: 'Carte'
     math: Math
     measurement: Mesure
     text: Texte
