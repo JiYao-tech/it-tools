@@ -491,16 +491,19 @@ onUnmounted(() => {
 <style scoped>
 .geolocation-marker-container {
   width: 100%;
-  height: 100%;
+  height: calc(100vh - 200px);
   position: relative;
-  flex: 1 1 auto !important; /* 覆盖父级的flex: 0 1 600px限制 */
-  min-height: 500px;
+  flex: 1 1 auto !important;
+  min-height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
 }
 
 .map-container {
   width: 100%;
   height: 100%;
-  min-height: 500px;
+  min-height: auto;
   position: relative;
 }
 
