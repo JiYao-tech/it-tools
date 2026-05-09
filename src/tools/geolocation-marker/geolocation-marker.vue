@@ -282,32 +282,29 @@ const initMap = () => {
     resizeEnable: true
   });
 
-  // 使用高德地图的异步插件加载方式
-  window.AMap.plugin('AMap.Geolocation', () => {
-    // 然后尝试获取用户当前位置
-    const geolocation = new window.AMap.Geolocation({
-      enableHighAccuracy: true,
-      timeout: 10000,
-      maximumAge: 0,
-      convert: true
-    });
-  
-    geolocation.getCurrentPosition((status: string, result: any) => {
-      if (status === 'complete' && result.info === 'SUCCESS') {
+  // 使用浏览器原生 Geolocation API 获取用户位置
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
         // 成功获取用户位置，以用户位置为中心显示2公里范围
-        mapInstance.setZoomAndCenter(15, [result.position.lng, result.position.lat]);
-      } else {
+        const { latitude, longitude } = position.coords;
+        mapInstance.setZoomAndCenter(15, [longitude, latitude]);
+      },
+      (error) => {
         // 获取用户位置失败，使用默认位置（北京故宫）
-        console.warn('无法获取用户当前位置，使用默认位置:', result.info);
-        mapInstance.setZoomAndCenter(15, [116.3972, 39.9181]); // 北京故宫博物院坐标
+        console.warn('无法获取用户当前位置，使用默认位置:', error.message);
+        mapInstance.setZoomAndCenter(15, [116.3972, 39.9181]);
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 0
       }
-    });
-  });
-
-  // 如果浏览器不支持Geolocation API，则使用默认位置
-  if (!navigator.geolocation) {
+    );
+  } else {
+    // 如果浏览器不支持Geolocation API，则使用默认位置
     console.warn('浏览器不支持Geolocation API，使用默认位置');
-    mapInstance.setZoomAndCenter(15, [116.3972, 39.9181]); // 北京故宫博物院坐标
+    mapInstance.setZoomAndCenter(15, [116.3972, 39.9181]);
   }
 
   // 添加比例尺插件
@@ -498,6 +495,7 @@ onUnmounted(() => {
   margin: 0;
   padding: 0;
   overflow: hidden;
+  z-index: 0;
 }
 
 .map-container {
@@ -505,18 +503,24 @@ onUnmounted(() => {
   height: 100%;
   min-height: auto;
   position: relative;
+  z-index: 0;
+}
+
+.map-container :deep(.amap-container),
+.map-container :deep(.amap-maps),
+.map-container :deep(.amap-layers) {
+  z-index: 0 !important;
 }
 
 .map-controls-overlay {
   position: absolute;
   top: 20px;
   left: 20px;
-  z-index: 1000;
-  background: rgba(255, 255, 255, 0.9);
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.95);
   padding: 15px;
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  backdrop-filter: blur(10px);
   min-width: 300px;
 }
 

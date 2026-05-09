@@ -719,29 +719,29 @@ const initMap = () => {
     resizeEnable: true
   });
 
-  // 然后尝试获取用户当前位置
-  const geolocation = new window.AMap.Geolocation({
-    enableHighAccuracy: true,
-    timeout: 10000,
-    maximumAge: 0,
-    convert: true
-  });
-
-  geolocation.getCurrentPosition((status: string, result: any) => {
-    if (status === 'complete' && result.info === 'SUCCESS') {
-      // 成功获取用户位置，以用户位置为中心显示2公里范围
-      mapInstance.setZoomAndCenter(15, [result.position.lng, result.position.lat]);
-    } else {
-      // 获取用户位置失败，使用默认位置（北京故宫）
-      console.warn('无法获取用户当前位置，使用默认位置:', result.info);
-      mapInstance.setZoomAndCenter(15, [116.3972, 39.9181]); // 北京故宫博物院坐标
-    }
-  });
-
-  // 如果浏览器不支持Geolocation API，则使用默认位置
-  if (!navigator.geolocation) {
+  // 使用浏览器原生 Geolocation API 获取用户位置
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        // 成功获取用户位置，以用户位置为中心显示2公里范围
+        const { latitude, longitude } = position.coords;
+        mapInstance.setZoomAndCenter(15, [longitude, latitude]);
+      },
+      (error) => {
+        // 获取用户位置失败，使用默认位置（北京故宫）
+        console.warn('无法获取用户当前位置，使用默认位置:', error.message);
+        mapInstance.setZoomAndCenter(15, [116.3972, 39.9181]);
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 0
+      }
+    );
+  } else {
+    // 如果浏览器不支持Geolocation API，则使用默认位置
     console.warn('浏览器不支持Geolocation API，使用默认位置');
-    mapInstance.setZoomAndCenter(15, [116.3972, 39.9181]); // 北京故宫博物院坐标
+    mapInstance.setZoomAndCenter(15, [116.3972, 39.9181]);
   }
 
   // 添加地图事件监听器的函数
