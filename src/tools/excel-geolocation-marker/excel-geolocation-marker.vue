@@ -133,12 +133,12 @@
               <tr 
                 v-for="(row, index) in paginatedData" 
                 :key="index"
-                :class="{ selected: selectedRows.has(index + currentPage * pageSize), 'has-error': hasError(row) }"
+                :class="{ selected: selectedRows[index + currentPage * pageSize], 'has-error': hasError(row) }"
                 @click="selectRow(index + currentPage * pageSize)"
               >
                 <td class="select-column">
                   <n-checkbox 
-                    :checked="selectedRows.has(index + currentPage * pageSize)" 
+                    :checked="selectedRows[index + currentPage * pageSize]" 
                     @update:checked="(checked) => toggleRowSelection(index + currentPage * pageSize, checked)"
                   />
                 </td>
@@ -208,7 +208,7 @@ const fileInputRef = ref<HTMLInputElement>()
 const mapContainerRef = ref<HTMLDivElement>()
 const parsedData = ref<any[][]>([])
 const rawData = ref<any[][]>([]) // 存储原始数据
-const selectedRows = ref<Set<number>>(new Set())
+const selectedRows = ref<boolean[]>([])
 const allSelected = ref(false)
 const selectedFile = ref<File | null>(null)
 
@@ -273,6 +273,7 @@ const clearFileSelection = () => {
   // 清空相关数据
   rawData.value = [];
   parsedData.value = [];
+  selectedRows.value = [];
   successMessage.value = '';
   
   // 清空地图标记
@@ -337,7 +338,7 @@ const processFile = (file: File) => {
       
       // 重置分页
       currentPage.value = 0;
-      selectedRows.value.clear();
+      selectedRows.value = [];
       allSelected.value = false;
       
       // 根据配置解析数据
@@ -505,8 +506,8 @@ const addMarkersToMap = () => {
     const markerDataList = [];
     
     // 遍历选中的行，收集标记数据
-    selectedRows.value.forEach(rowIndex => {
-      if (rowIndex < parsedData.value.length) {
+    selectedRows.value.forEach((selected, rowIndex) => {
+      if (selected && rowIndex < parsedData.value.length) {
         const row = parsedData.value[rowIndex];
         
         // 获取经纬度
@@ -619,6 +620,12 @@ const parseDataWithConfig = () => {
     const startIndexNum = Math.max(0, parseInt(startRow.value) - 1)
     if (startIndexNum < rawData.value.length) {
       parsedData.value = rawData.value.slice(startIndexNum)
+      // 确保selectedRows数组长度与parsedData一致
+      const newSelectedRows: boolean[] = []
+      for (let i = 0; i < parsedData.value.length; i++) {
+        newSelectedRows[i] = selectedRows.value[i] || false
+      }
+      selectedRows.value = newSelectedRows
     }
   }
   
@@ -633,12 +640,10 @@ const toggleSelectAll = () => {
   allSelected.value = !allSelected.value
   if (allSelected.value) {
     // 选择所有行
-    for (let i = 0; i < parsedData.value.length; i++) {
-      selectedRows.value.add(i)
-    }
+    selectedRows.value = parsedData.value.map(() => true)
   } else {
     // 清除所有选择
-    selectedRows.value.clear()
+    selectedRows.value = parsedData.value.map(() => false)
   }
   
   // 更新地图标记
@@ -646,13 +651,9 @@ const toggleSelectAll = () => {
 }
 
 const toggleRowSelection = (index: number, checked: boolean) => {
-  if (checked) {
-    selectedRows.value.add(index)
-  } else {
-    selectedRows.value.delete(index)
-  }
+  selectedRows.value[index] = checked
   // 更新全选状态
-  allSelected.value = selectedRows.value.size === parsedData.value.length && parsedData.value.length > 0
+  allSelected.value = selectedRows.value.every(Boolean) && selectedRows.value.length > 0
   
   // 更新地图标记
   addMarkersToMap();
@@ -660,13 +661,9 @@ const toggleRowSelection = (index: number, checked: boolean) => {
 
 const selectRow = (index: number) => {
   // 切换行选择状态
-  if (selectedRows.value.has(index)) {
-    selectedRows.value.delete(index)
-  } else {
-    selectedRows.value.add(index)
-  }
+  selectedRows.value[index] = !selectedRows.value[index]
   // 更新全选状态
-  allSelected.value = selectedRows.value.size === parsedData.value.length && parsedData.value.length > 0
+  allSelected.value = selectedRows.value.every(Boolean) && selectedRows.value.length > 0
   
   // 更新地图标记
   addMarkersToMap();
