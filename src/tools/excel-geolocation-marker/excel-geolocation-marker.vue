@@ -122,7 +122,11 @@
             <thead>
               <tr>
                 <th class="select-column">
-                  <n-checkbox v-model:checked="allSelected" @update:checked="toggleSelectAll" />
+                  <n-checkbox 
+                    :checked="allSelected" 
+                    :indeterminate="selectedRows.some(Boolean) && !allSelected"
+                    @update:checked="toggleSelectAll" 
+                  />
                 </th>
                 <th>{{ t('tools.excelGeolocationMarker.locationHeader') }}</th>
                 <th>{{ t('tools.excelGeolocationMarker.longitudeHeader') }}</th>
@@ -138,8 +142,9 @@
               >
                 <td class="select-column">
                   <n-checkbox 
-                    :checked="selectedRows[index + currentPage * pageSize]" 
+                    :checked="!!selectedRows[index + currentPage * pageSize]" 
                     @update:checked="(checked) => toggleRowSelection(index + currentPage * pageSize, checked)"
+                    @click.stop
                   />
                 </td>
                 <td>{{ row[locationColumnIndex] }}</td>
@@ -560,14 +565,10 @@ const addMarkersToMap = () => {
         coordData.names[0] : 
         coordData.names.join('<br>');
       
-      // 创建标记
+      // 创建标记配置对象 - 使用简单配置确保兼容性
       const marker = new window.AMap.Marker({
         position: coordData.coords,
-        title: coordData.names.join(', '), // 鼠标悬停时显示所有名称（逗号分隔）
-        label: {
-          content: aggregatedNames, // 标签内容显示所有名称（换行分隔）
-          offset: new window.AMap.Pixel(0, 0)
-        }
+        title: aggregatedNames // 鼠标悬停时显示名称
       });
       
       // 添加点击事件
@@ -621,12 +622,10 @@ const parseDataWithConfig = () => {
     if (startIndexNum < rawData.value.length) {
       parsedData.value = rawData.value.slice(startIndexNum)
       // 确保selectedRows数组长度与parsedData一致
-      const newSelectedRows: boolean[] = []
-      for (let i = 0; i < parsedData.value.length; i++) {
-        newSelectedRows[i] = selectedRows.value[i] || false
-      }
-      selectedRows.value = newSelectedRows
     }
+  } else {
+    parsedData.value = []
+    selectedRows.value = []
   }
   
   // 重新添加地图标记
