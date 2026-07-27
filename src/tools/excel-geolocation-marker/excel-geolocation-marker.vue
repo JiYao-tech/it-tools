@@ -575,6 +575,18 @@ const addMarkersToMap = () => {
       marker.on('click', () => {
         // 设置地图中心点和缩放级别为500米范围
         mapInstance.setZoomAndCenter(18, coordData.coords); // zoom 18 大约是500米范围
+        
+        // 创建信息窗口显示位置名称
+        const infoWindow = new window.AMap.InfoWindow({
+          content: `<div style="padding: 8px 12px; font-size: 14px; white-space: nowrap;">${aggregatedNames}</div>`,
+          position: coordData.coords,
+          autoMove: true,
+          closeWhenClickMap: true,
+          offset: new window.AMap.Pixel(0, -35) // 向上偏移35像素，确保在标记正上方
+        });
+        
+        // 打开信息窗口
+        infoWindow.open(mapInstance);
       });
       
       // 添加到地图

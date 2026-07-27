@@ -1030,6 +1030,41 @@ tools:
     invalidDate: Invalid date...
     invalidDateFormat: This date is invalid for this format
 
+  date-time-difference-calculator:
+    title: Date time difference calculator
+    description: Calculate the difference between the selected date-time and the current time, displayed in "X years Y months Z days" format
+    currentTime: Current time
+    selectDateTime: Select date and time
+    selectDateTimePlaceholder: Please select date and time...
+    now: Right now
+    future: Future
+    past: Past
+    result:
+      title: Time difference result
+    units:
+      years: years
+      months: months
+      days: days
+      hours: hours
+      minutes: minutes
+      seconds: seconds
+    summary:
+      totalDays: Total days
+      totalWeeks: Total weeks
+      totalHours: Total hours
+      totalMinutes: Total minutes
+    from: From
+    to: To
+    presets:
+      today: Today
+      tomorrow: Tomorrow
+      yesterday: Yesterday
+      nextWeek: In 1 week
+      lastWeek: 1 week ago
+      nextMonth: In 1 month
+      nextYear: In 1 year
+      reset: Reset
+
   phone-parser-and-formatter:
     title: Phone parser and formatter
     description: Parse, validate and format phone numbers. Get information about the phone number, like the country code, type, etc.
