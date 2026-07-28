@@ -982,6 +982,41 @@ tools:
     invalidDate: 无效日期...
     invalidDateFormat: 此日期对于此格式无效
 
+  date-time-difference-calculator:
+    title: 日期时间差计算器
+    description: 计算所选日期时间与当前时间之间的差值，以"X年Y月Z天"的格式精确呈现
+    currentTime: 当前时间
+    selectDateTime: 选择日期时间
+    selectDateTimePlaceholder: 请选择日期时间...
+    now: 就是现在
+    future: 未来
+    past: 过去
+    result:
+      title: 时间差计算结果
+    units:
+      years: 年
+      months: 月
+      days: 天
+      hours: 小时
+      minutes: 分钟
+      seconds: 秒
+    summary:
+      totalDays: 总天数
+      totalWeeks: 总周数
+      totalHours: 总小时数
+      totalMinutes: 总分钟数
+    from: 起始时间
+    to: 目标时间
+    presets:
+      today: 今天
+      tomorrow: 明天
+      yesterday: 昨天
+      nextWeek: 一周后
+      lastWeek: 一周前
+      nextMonth: 一个月后
+      nextYear: 一年后
+      reset: 重置
+
   phone-parser-and-formatter:
     title: 电话分析器和格式化程序
     description: 解析、验证和格式化电话号码。获取有关电话号码的信息，如国家/地区代码、类型等。
