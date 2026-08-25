@@ -14,8 +14,10 @@ WORKDIR /app
 
 COPY package.json pnpm-lock.yaml ./
 
-# ✅ 安装 pnpm 并配置国内源 + 网络容错
-RUN npm install -g pnpm \
+# ✅ 安装与 lockfile 匹配的 pnpm 9.11.0（package.json: packageManager=pnpm@9.11.0）
+# 使用 corepack 锁定版本，避免拉取最新 pnpm 10+ 导致 @pnpm/exe native binary 校验失败
+RUN corepack enable \
+    && corepack prepare pnpm@9.11.0 --activate \
     && pnpm config set registry https://registry.npmmirror.com \
     && pnpm config set network-concurrency 4 \
     && pnpm config set fetch-retries 5 \
