@@ -185,6 +185,41 @@
     <!-- 右侧地图区域 -->
     <div class="right-panel">
       <div id="excel-geolocation-map" ref="mapContainerRef" class="map-container"></div>
+
+      <!-- 设备定位状态提示 -->
+      <div v-if="isLocating || locatingMessage" class="locating-status" :class="{ 'is-loading': isLocating }">
+        <IconMdiLoading v-if="isLocating" class="locating-icon spinning" />
+        <IconMdiMapMarker v-else class="locating-icon" />
+        <span>{{ locatingMessage }}</span>
+      </div>
+
+      <!-- 点击位置坐标信息面板 -->
+      <div v-if="clickCoords" class="click-info-panel">
+        <div class="info-header">
+          <IconMdiMapMarker class="info-header-icon" />
+          <span>点击位置坐标</span>
+          <button class="info-close-btn" @click="clearClickMarker" title="清除标记">
+            <IconMdiClose />
+          </button>
+        </div>
+        <div class="info-content">
+          <span class="coord-value" :title="`${clickCoords.lat} ${clickCoords.lng}`">
+            {{ clickCoords.lat }} {{ clickCoords.lng }}
+          </span>
+          <c-button
+            size="small"
+            :type="copySuccess ? 'primary' : 'default'"
+            @click="copyCoordinates"
+          >
+            <template #icon>
+              <IconMdiCheck v-if="copySuccess" />
+              <IconMdiContentCopy v-else />
+            </template>
+            {{ copySuccess ? '已复制' : '复制' }}
+          </c-button>
+        </div>
+        <div v-if="copySuccess" class="copy-feedback">坐标已复制到剪贴板</div>
+      </div>
     </div>
   </div>
 </template>
@@ -205,6 +240,9 @@ import { NCheckbox } from 'naive-ui'
 import IconMdiCloudUpload from '~icons/mdi/cloud-upload'
 import IconMdiLoading from '~icons/mdi/loading'
 import IconMdiClose from '~icons/mdi/close'
+import IconMdiContentCopy from '~icons/mdi/content-copy'
+import IconMdiCheck from '~icons/mdi/check'
+import IconMdiMapMarker from '~icons/mdi/map-marker'
 
 const { t } = useI18n()
 
@@ -221,6 +259,13 @@ const selectedFile = ref<File | null>(null)
 const isLoading = ref(false)
 const errorMessage = ref('')
 const successMessage = ref('')
+
+// 地图定位与点击交互相关状态
+const isLocating = ref(false) // 设备定位加载状态
+const locatingMessage = ref('') // 定位状态提示文本
+const clickMarker = ref<any>(null) // 地图点击产生的标记
+const clickCoords = ref<{ lat: number; lng: number } | null>(null) // 点击位置坐标
+const copySuccess = ref(false) // 复制成功反馈
 
 // 配置选项
 const locationColumn = ref('1') // 默认第1列
@@ -713,6 +758,99 @@ const hasError = (row: any[]) => {
 // 地图相关变量
 let mapInstance: any = null
 
+// 红色 pin 标记的 SVG 图标内容
+const RED_PIN_SVG = `<div style="width:28px;height:40px;display:flex;align-items:flex-end;justify-content:center;">
+  <svg width="28" height="40" viewBox="0 0 28 40" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
+    <path d="M14 0C6.27 0 0 6.27 0 14c0 9.5 14 26 14 26s14-16.5 14-26C28 6.27 21.73 0 14 0z" fill="#FF3B30" stroke="#fff" stroke-width="2"/>
+    <circle cx="14" cy="14" r="5" fill="#fff"/>
+  </svg>
+</div>`;
+
+// 处理地图点击事件：在点击位置生成红色 pin 标记并显示坐标
+const handleMapClick = (e: any) => {
+  if (!mapInstance || !window.AMap) return;
+
+  // 获取点击位置的经纬度（高德地图使用 GCJ02 坐标系）
+  const lng = e.lnglat.getLng();
+  const lat = e.lnglat.getLat();
+
+  // 更新点击坐标信息
+  clickCoords.value = { lat, lng };
+
+  // 移除之前的点击标记（多次点击时更新标记位置）
+  if (clickMarker.value) {
+    mapInstance.remove(clickMarker.value);
+    clickMarker.value = null;
+  }
+
+  // 创建红色 pin 标记，针尖对准点击位置
+  const marker = new window.AMap.Marker({
+    position: [lng, lat],
+    content: RED_PIN_SVG,
+    offset: new window.AMap.Pixel(-14, -40), // 偏移使针尖对准点击位置
+    anchor: 'bottom-center'
+  });
+
+  // 添加标记到地图
+  mapInstance.add(marker);
+  clickMarker.value = marker;
+};
+
+// 复制经纬度坐标到剪贴板（纬度 经度，单个空格间隔）
+const copyCoordinates = async () => {
+  if (!clickCoords.value) return;
+
+  // 格式：纬度 经度（单个空格间隔）
+  const text = `${clickCoords.value.lat} ${clickCoords.value.lng}`;
+
+  try {
+    // 优先使用现代 Clipboard API
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      // 兼容旧浏览器或不安全上下文
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      textarea.style.pointerEvents = 'none';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+
+    // 显示复制成功反馈
+    copySuccess.value = true;
+    // 2 秒后恢复按钮状态
+    setTimeout(() => {
+      copySuccess.value = false;
+    }, 2000);
+  } catch (error) {
+    console.error('复制坐标失败:', error);
+    errorMessage.value = '复制坐标失败，请手动复制';
+    setTimeout(() => {
+      if (errorMessage.value === '复制坐标失败，请手动复制') {
+        errorMessage.value = '';
+      }
+    }, 3000);
+  }
+};
+
+// 清除点击标记
+const clearClickMarker = () => {
+  try {
+    if (mapInstance && clickMarker.value) {
+      mapInstance.remove(clickMarker.value);
+    }
+    clickMarker.value = null;
+    clickCoords.value = null;
+    copySuccess.value = false;
+  } catch (error) {
+    console.error('Error clearing click marker:', error);
+  }
+};
+
 // 初始化地图
 const initMap = () => {
   if (!window.AMap) {
@@ -725,36 +863,73 @@ const initMap = () => {
     zoom: 4,
     center: [108.946869, 34.260073], // 临时中心点
     mapStyle: 'amap://styles/normal',
-    resizeEnable: true
+    resizeEnable: true,
+    animateEnable: true // 启用平滑过渡动画
   });
 
-  // 使用浏览器原生 Geolocation API 获取用户位置
+  // 添加地图点击事件监听器，用于在点击位置生成红色 pin 标记
+  mapInstance.on('click', handleMapClick);
+
+  // 使用浏览器原生 HTML5 Geolocation API 获取设备精确经纬度坐标
   if (navigator.geolocation) {
+    isLocating.value = true;
+    locatingMessage.value = '正在获取设备位置...';
     navigator.geolocation.getCurrentPosition(
       (position) => {
-        // 成功获取用户位置，以用户位置为中心显示2公里范围
+        // 成功获取设备位置
         const { latitude, longitude } = position.coords;
-        mapInstance.setZoomAndCenter(15, [longitude, latitude]);
+        // HTML5 Geolocation 返回 WGS84 坐标，需转换为 GCJ02（高德地图使用的坐标系）
+        const [gcj02Lng, gcj02Lat] = wgs84togcj02(longitude, latitude);
+        // 平滑过渡到设备位置，确保该位置处于地图视口中央
+        mapInstance.setZoomAndCenter(15, [gcj02Lng, gcj02Lat]);
+        isLocating.value = false;
+        locatingMessage.value = '已定位到您的位置';
+        // 3 秒后隐藏提示
+        setTimeout(() => {
+          locatingMessage.value = '';
+        }, 3000);
       },
       (error) => {
-        // 获取用户位置失败，使用默认位置（北京故宫）
-        console.warn('无法获取用户当前位置，使用默认位置:', error.message);
+        // 获取设备位置失败，根据错误类型给出明确提示并回退到默认位置
+        isLocating.value = false;
+        let errorMsg = '';
+        switch (error.code) {
+          case error.PERMISSION_DENIED:
+            errorMsg = '定位权限被拒绝，使用默认位置';
+            break;
+          case error.POSITION_UNAVAILABLE:
+            errorMsg = '位置信息不可用，使用默认位置';
+            break;
+          case error.TIMEOUT:
+            errorMsg = '定位超时，使用默认位置';
+            break;
+          default:
+            errorMsg = '定位失败：' + error.message;
+        }
+        locatingMessage.value = errorMsg;
+        console.warn('无法获取用户当前位置:', errorMsg);
+        // 回退到默认位置（北京故宫）
         mapInstance.setZoomAndCenter(15, [116.3972, 39.9181]);
+        // 5 秒后隐藏提示
+        setTimeout(() => {
+          locatingMessage.value = '';
+        }, 5000);
       },
       {
-        enableHighAccuracy: true,
-        timeout: 10000,
-        maximumAge: 0
+        enableHighAccuracy: true, // 启用高精度定位
+        timeout: 10000, // 10 秒超时
+        maximumAge: 0 // 不使用缓存位置
       }
     );
   } else {
-    // 如果浏览器不支持Geolocation API，则使用默认位置
+    // 浏览器不支持 Geolocation API
+    locatingMessage.value = '浏览器不支持定位功能，使用默认位置';
     console.warn('浏览器不支持Geolocation API，使用默认位置');
     mapInstance.setZoomAndCenter(15, [116.3972, 39.9181]);
+    setTimeout(() => {
+      locatingMessage.value = '';
+    }, 5000);
   }
-
-  // 添加地图事件监听器的函数
-
 }
 
 // 加载高德地图API
@@ -806,6 +981,8 @@ onMounted(async () => {
 })
 
 onUnmounted(() => {
+  // 清理点击标记
+  clearClickMarker();
   if (mapInstance) {
     mapInstance.destroy()
   }
@@ -1147,8 +1324,131 @@ onUnmounted(() => {
   :deep(.tool-content) {
     flex-direction: row;
   }
-  
+
   :deep(.tool-content > *) {
     flex: 1;
   }
-}</style>
+}
+
+/* 右侧地图区域需要相对定位以承载浮层 */
+.right-panel {
+  position: relative;
+}
+
+/* 设备定位状态提示 */
+.locating-status {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  font-size: 13px;
+  color: #303133;
+  z-index: 1000;
+  pointer-events: none;
+  max-width: 90%;
+}
+
+.locating-status.is-loading {
+  color: #409eff;
+}
+
+.locating-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.locating-icon.spinning {
+  animation: locating-spin 1s linear infinite;
+}
+
+@keyframes locating-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 点击位置坐标信息面板 */
+.click-info-panel {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  padding: 12px 14px;
+  z-index: 1000;
+  min-width: 260px;
+  max-width: 360px;
+}
+
+.info-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #909399;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.info-header-icon {
+  font-size: 16px;
+  color: #FF3B30;
+}
+
+.info-header span {
+  flex: 1;
+}
+
+.info-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #909399;
+  font-size: 14px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.info-close-btn:hover {
+  background: #f5f5f5;
+  color: #f56c6c;
+}
+
+.info-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.coord-value {
+  flex: 1;
+  font-family: 'Courier New', Consolas, monospace;
+  font-size: 14px;
+  color: #303133;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.copy-feedback {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #67c23a;
+  text-align: center;
+}
+</style>
