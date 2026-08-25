@@ -783,11 +783,11 @@ const handleMapClick = (e: any) => {
     clickMarker.value = null;
   }
 
-  // 创建红色 pin 标记，针尖对准点击位置
+  // 创建红色 pin 标记，使用 anchor 使针尖底部中心精准对准点击位置
+  // 注意：anchor 与 offset 不能同时使用，否则会产生双重偏移
   const marker = new window.AMap.Marker({
     position: [lng, lat],
     content: RED_PIN_SVG,
-    offset: new window.AMap.Pixel(-14, -40), // 偏移使针尖对准点击位置
     anchor: 'bottom-center'
   });
 
