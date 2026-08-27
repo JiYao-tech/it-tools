@@ -31,8 +31,8 @@ RUN pnpm build
 # production stage
 FROM crpi-zjdcvd13vq3w70qs.cn-hangzhou.personal.cr.aliyuncs.com/zhang_feng/nginx:stable-alpine AS production-stage
 
-COPY cert.pem /etc/nginx/ssl/cert.pem
-COPY key.pem  /etc/nginx/ssl/key.pem
+COPY /root/mkcert-certs/cert.pem /etc/nginx/ssl/cert.pem
+COPY /root/mkcert-certs/key.pem  /etc/nginx/ssl/key.pem
 
 COPY --from=build-stage /app/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
