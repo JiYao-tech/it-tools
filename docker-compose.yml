@@ -1,15 +1,13 @@
 services:
-    it-tools:
-        image: 'it-tools:latest'
-        volumes:
-            - '/root/mkcert-certs:/etc/nginx/ssl:ro'
-        ports:
-            - '4031:80'
-            - '4030:443'
-        container_name: it-tools
-        restart: always
-        environment:
-            # 高德地图 API 密钥（构建时通过 Dockerfile ENV 内联进打包 JS）
-            - VITE_AMAP_API_KEY=3aec83bd2088ca3e8d8d4d6cd4a7f54f
-            # 高德地图安全密钥（构建时通过 Dockerfile ENV 内联进打包 JS）
-            - VITE_AMAP_SECURITY_CODE=38ae12fdaf692686412d7b636562acd3
+  it-tools:
+    image: it-tools:latest
+    volumes:
+      - /root/mkcert-certs:/etc/nginx/ssl:ro
+    ports:
+      - 4031:80
+      - 4030:443
+    container_name: it-tools
+    restart: always
+    environment:
+      - VITE_AMAP_API_KEY=3aec83bd2088ca3e8d8d4d6cd4a7f54f
+      - VITE_AMAP_SECURITY_CODE=38ae12fdaf692686412d7b636562acd3
