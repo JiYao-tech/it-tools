@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import cronstrue from 'cronstrue';
+import cronstrue from 'cronstrue/i18n';
 import { isValidCron } from 'cron-validator';
 import { useI18n } from 'vue-i18n';
 import { useStyleStore } from '@/stores/style.store';
@@ -93,6 +93,13 @@ const helpers = [
     equivalent: '',
   },
 ];
+
+const tableHeaders = computed(() => [
+  { key: 'symbol', label: t('tools.crontab-generator.symbolLabel') },
+  { key: 'meaning', label: t('tools.crontab-generator.meaningLabel') },
+  { key: 'example', label: t('tools.crontab-generator.exampleLabel') },
+  { key: 'equivalent', label: t('tools.crontab-generator.equivalentLabel') },
+]);
 
 const { locale } = useI18n();
 
@@ -189,7 +196,7 @@ const cronValidationRules = [
       </c-card>
     </div>
 
-    <c-table v-else :data="helpers" />
+    <c-table v-else :data="helpers" :headers="tableHeaders" />
   </c-card>
 </template>
 

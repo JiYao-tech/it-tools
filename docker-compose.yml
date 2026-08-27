@@ -1,43 +1,14 @@
-version: '3.8'
-
+version: '3'
 services:
-  device-app:
-    image: crpi-zjdcvd13vq3w70qs.cn-hangzhou.personal.cr.aliyuncs.com/zhang_feng/eclipse-temurin:8-jre-alpine
-    container_name: device-app
-    network_mode: "host"
+  it-tools:
+    image: it-tools:latest
     volumes:
-      # 映射打包好的JAR文件到容器中
-      - ./target/device-code-generator-1.0.0.jar:/app/app.jar
-      # 映射日志目录，便于日志持久化
-      - ./logs:/app/logs
-      # 映射临时文件目录，用于文件上传
-      - ./temp:/app/temp
+      - /root/mkcert-certs:/etc/nginx/ssl:ro
+    ports:
+      - 4031:80
+      - 4030:443
+    container_name: it-tools
+    restart: always
     environment:
-      # 设置Spring Profile
-      - SPRING_PROFILES_ACTIVE=dev
-      # 设置时区
-      - TZ=Asia/Shanghai
-      # 配置服务器上下文路径
-      - SERVER_SERVLET_CONTEXT_PATH=/device-api
-      # 允许跨域请求，解决前端API调用问题
-      - SERVER_CORS_ALLOWED_ORIGINS=http://localhost:4030,http://127.0.0.1:4030,http://localhost:*,http://127.0.0.1:*
-      - SERVER_CORS_ALLOW_CREDENTIALS=true
-    command: [
-      "sh",
-      "-c",
-      "java \\
-        -Djava.security.egd=file:/dev/./urandom \\
-        -Dserver.port=8080 \\
-        -Dserver.servlet.context-path=/device-api \\
-        -Dspring.web.cors.allowed-origins=http://localhost:4030,http://127.0.0.1:4030,http://localhost:* \\
-        -Dspring.web.cors.allow-credentials=true \\
-        -jar /app/app.jar"
-    ]
-    restart: unless-stopped
-
-    healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/device-api/actuator/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 40s
+      - VITE_AMAP_API_KEY=3aec83bd2088ca3e8d8d4d6cd4a7f54f
+      - VITE_AMAP_SECURITY_CODE=38ae12fdaf692686412d7b636562acd3
