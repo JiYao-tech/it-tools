@@ -10,6 +10,7 @@ ENV NPM_CONFIG_REGISTRY=https://registry.npmmirror.com
 
 # 高德地图 API 密钥（请替换为您的实际密钥）
 ENV VITE_AMAP_API_KEY=3aec83bd2088ca3e8d8d4d6cd4a7f54f
+ENV VITE_AMAP_SECURITY_CODE=38ae12fdaf692686412d7b636562acd3
 WORKDIR /app
 
 COPY package.json pnpm-lock.yaml ./
