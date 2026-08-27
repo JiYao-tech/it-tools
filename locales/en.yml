@@ -177,6 +177,13 @@ tools:
     coordinatesRequired: Coordinates are required
     invalidCoordinates: Invalid coordinates
     coordinatesOutOfRange: Coordinates are out of range (-90 to 90 for latitude, -180 to 180 for longitude)
+    placeSearchPlaceholder: Search places, bus stops, metro stations
+    searchButton: Search
+    searching: Searching...
+    noResults: No matching places found
+    searchError: Search failed, please try again later
+    placeNotFound: Location info not found for this place
+    placeSearchRequired: Please enter a place name
 
   coordinateConverter:
     title: Coordinate Converter

@@ -1,8 +1,53 @@
 <template>
   <div class="geolocation-marker-container">
     <div id="geolocation-map" ref="mapContainerRef" class="map-container">
-      <!-- 地图控件覆盖层 -->
+      <!-- 地图控件覆盖层（搜索框 + 坐标输入统一在同一面板内） -->
       <div class="map-controls-overlay">
+        <!-- 地点搜索框：与坐标输入框使用相同的 c-input-text + c-button 组件模式 -->
+        <div class="place-search-group" ref="placeSearchGroupRef">
+          <div class="search-input-row">
+            <c-input-text
+              v-model:value="placeSearchQuery"
+              :placeholder="t('tools.geolocation-marker.placeSearchPlaceholder')"
+              @keydown="handleSearchKeydown"
+              class="place-search-input"
+              autocomplete="off"
+              raw-text
+              clearable
+            />
+            <c-button @click="searchAndLocate" type="primary" size="small">
+              {{ t('tools.geolocation-marker.searchButton') }}
+            </c-button>
+          </div>
+
+          <!-- 地点提示下拉框 -->
+          <div v-if="showSuggestions" class="suggestions-dropdown">
+            <div v-if="isSearching" class="search-status-tip">
+              {{ t('tools.geolocation-marker.searching') }}
+            </div>
+            <template v-else-if="filteredSuggestions.length > 0">
+              <div
+                v-for="(suggestion, index) in filteredSuggestions"
+                :key="suggestion.uid || index"
+                class="suggestion-item"
+                :class="{ 'suggestion-active': index === activeSuggestionIndex }"
+                @click="selectSuggestion(suggestion)"
+                @mouseenter="activeSuggestionIndex = index"
+              >
+                <div class="suggestion-name" v-html="highlightKeyword(suggestion.name)"></div>
+                <div v-if="suggestion.district" class="suggestion-district">{{ suggestion.district }}</div>
+              </div>
+            </template>
+            <div v-else-if="showNoResults" class="search-status-tip">
+              {{ t('tools.geolocation-marker.noResults') }}
+            </div>
+          </div>
+
+          <div v-if="searchError" class="search-error-tip">
+            {{ searchError }}
+          </div>
+        </div>
+
         <div class="coordinates-input-group">
           <c-input-text
             v-model:value="coordinatesInput"
@@ -75,7 +120,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, computed } from 'vue'
+import { ref, onMounted, onUnmounted, computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useCopy } from '@/composable/copy'
 import AMapLoader from '@amap/amap-jsapi-loader'
@@ -95,7 +140,24 @@ const { t } = useI18n()
 const coordinatesInput = ref('')
 const coordinateSystem = ref('WGS84')
 const mapContainerRef = ref<HTMLDivElement>()
+const placeSearchGroupRef = ref<HTMLDivElement>()
 const clickedCoordinates = ref<{ WGS84: { lng: number, lat: number }, GCJ02: { lng: number, lat: number }, BD09: { lng: number, lat: number } } | null>(null)
+
+// 地点搜索相关状态
+const placeSearchQuery = ref('')
+const suggestions = ref<any[]>([])
+const showSuggestions = ref(false)
+const activeSuggestionIndex = ref(-1)
+const showNoResults = ref(false)
+const searchError = ref('')
+const isSearching = ref(false)
+let searchDebounceTimer: ReturnType<typeof setTimeout> | null = null
+
+// 提示栏最大显示数量
+const MAX_SUGGESTIONS = 10
+
+// 过滤后的提示列表（限制最大数量，优化渲染性能）
+const filteredSuggestions = computed(() => suggestions.value.slice(0, MAX_SUGGESTIONS))
 
 // 坐标值计算属性
 const wgs84CoordinateString = computed(() => {
@@ -324,6 +386,8 @@ const initMap = () => {
   
   // 添加地图点击事件监听器
   mapInstance.on('click', (event: any) => {
+    // 点击地图空白区域时关闭地点提示栏
+    closeSuggestions()
     // event.lnglat.lng 和 event.lnglat.lat 是点击位置的GCJ02坐标
     const gcj02Lng = event.lnglat.lng;
     const gcj02Lat = event.lnglat.lat;
@@ -430,6 +494,311 @@ const setCoordinateSystem = (system: string) => {
   coordinateSystem.value = system
 }
 
+// ============ 地点搜索与定位功能 ============
+
+// 关键词高亮（避免 XSS，仅对文本节点进行转义后高亮）
+const escapeHtml = (str: string) => {
+  if (!str) return ''
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+const highlightKeyword = (name: string) => {
+  const safeName = escapeHtml(name)
+  const keyword = placeSearchQuery.value.trim()
+  if (!keyword) return safeName
+  const safeKeyword = escapeHtml(keyword)
+  // 转义正则特殊字符
+  const escaped = safeKeyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const reg = new RegExp(`(${escaped})`, 'gi')
+  return safeName.replace(reg, '<em class="suggestion-highlight">$1</em>')
+}
+
+// 防抖搜索：监听输入变化，300ms 内仅触发一次请求
+const handleSearchInput = (newQuery: string) => {
+  if (searchDebounceTimer) {
+    clearTimeout(searchDebounceTimer)
+    searchDebounceTimer = null
+  }
+  // 重置键盘选中索引与错误提示
+  activeSuggestionIndex.value = -1
+  searchError.value = ''
+
+  const query = newQuery.trim()
+  if (!query) {
+    suggestions.value = []
+    showSuggestions.value = false
+    showNoResults.value = false
+    isSearching.value = false
+    return
+  }
+
+  // 显示下拉框，进入"搜索中"状态
+  showSuggestions.value = true
+  showNoResults.value = false
+  isSearching.value = true
+
+  searchDebounceTimer = setTimeout(() => {
+    performSearch(query)
+  }, 300)
+}
+
+// 获取地图当前中心点所在的城市（用于 AutoComplete 城市优先级排序，对齐高德首页行为）
+// 返回城市名（如"北京"）或空字符串。使用 Geocoder 反向地理编码。
+const getMapCenterCity = (): Promise<string> => {
+  return new Promise((resolve) => {
+    if (!window.AMap || !mapInstance || typeof mapInstance.getCenter !== 'function') {
+      resolve('')
+      return
+    }
+    const geocoder = new window.AMap.Geocoder()
+    const center = mapInstance.getCenter()
+    geocoder.getAddress(center, (status: string, result: any) => {
+      if (status === 'complete' && result && result.regeocode && result.regeocode.addressComponent) {
+        // 城市字段：直辖市是空字符串（用 province 替代），其他城市返回城市名
+        const comp = result.regeocode.addressComponent
+        const city = comp.city || comp.province || ''
+        resolve(city.replace(/[省市自治区特别行政区]$/, '') || '')
+      } else {
+        resolve('')
+      }
+    })
+  })
+}
+
+// 创建 AutoComplete 实例：用地图中心所在城市做优先级（不硬限制），对齐高德首页行为
+const createAutoComplete = (city: string) => {
+  if (!window.AMap) return null
+  return new window.AMap.AutoComplete({
+    city: city || '',     // 城市优先级：该城市内的结果排在前面；空则全国
+    datatype: 'all',      // POI、公交、行政区等混合
+    citylimit: false,     // 不硬限制，只做优先级排序
+  })
+}
+
+// 将 AutoComplete tips 统一映射为提示项结构
+const normalizeTips = (tips: any[]) =>
+  tips
+    .filter((tip: any) => tip && tip.location && (tip.location.lng || tip.location.getLng?.()))
+    .map((tip: any, idx: number) => ({
+      ...tip,
+      lng: tip.location.lng ?? tip.location.getLng?.(),
+      lat: tip.location.lat ?? tip.location.getLat?.(),
+      uid: tip.uid || `${tip.name}-${idx}`,
+      district: tip.district || tip.address || [tip.province, tip.city, tip.adcode].filter(Boolean).join(''),
+    }))
+
+// 执行搜索：以地图中心点所在城市为优先级搜索，无结果时全国兜底
+// 这是高德首页 ditu.amap.com 的真实行为：同城优先 + 全国匹配
+const performSearch = async (query: string) => {
+  if (!window.AMap) {
+    isSearching.value = false
+    searchError.value = t('tools.geolocation-marker.searchError')
+    return
+  }
+
+  const run = (city: string) => {
+    const instance = createAutoComplete(city)
+    if (!instance) {
+      isSearching.value = false
+      searchError.value = t('tools.geolocation-marker.searchError')
+      return
+    }
+    isSearching.value = true
+    instance.search(query, (status: string, result: any) => {
+      isSearching.value = false
+      console.log('[AutoComplete] city:', city || '(全国)', 'status:', status, 'result:', result)
+      if (status === 'complete' && result && result.tips) {
+        const validTips = normalizeTips(result.tips)
+        if (validTips.length > 0) {
+          suggestions.value = validTips
+          showSuggestions.value = true
+          showNoResults.value = false
+          activeSuggestionIndex.value = -1
+          return
+        }
+      }
+      // 城市级无结果 → 全国兜底（去掉 city 限制）
+      if (city) {
+        console.log('[AutoComplete] 城市级无结果，回退全国搜索')
+        run('')
+        return
+      }
+      suggestions.value = []
+      showSuggestions.value = true
+      showNoResults.value = true
+    })
+  }
+
+  // 先反地理编码拿到地图中心所在城市，再以该城市为优先级搜索
+  const city = await getMapCenterCity()
+  if (typeof window.AMap.AutoComplete === 'function') {
+    run(city)
+  } else {
+    window.AMap.plugin('AMap.AutoComplete', () => run(city))
+  }
+}
+
+// 键盘事件：上下键选择、回车确认、ESC 关闭
+const handleSearchKeydown = (event: KeyboardEvent) => {
+  // ESC 关闭提示栏
+  if (event.key === 'Escape') {
+    event.preventDefault()
+    showSuggestions.value = false
+    return
+  }
+
+  const hasItems = showSuggestions.value && filteredSuggestions.value.length > 0
+
+  if (event.key === 'ArrowDown') {
+    if (!hasItems) return
+    event.preventDefault()
+    activeSuggestionIndex.value =
+      (activeSuggestionIndex.value + 1) % filteredSuggestions.value.length
+    return
+  }
+
+  if (event.key === 'ArrowUp') {
+    if (!hasItems) return
+    event.preventDefault()
+    activeSuggestionIndex.value =
+      activeSuggestionIndex.value <= 0
+        ? filteredSuggestions.value.length - 1
+        : activeSuggestionIndex.value - 1
+    return
+  }
+
+  if (event.key === 'Enter') {
+    event.preventDefault()
+    // 优先选择当前键盘选中的提示项
+    if (activeSuggestionIndex.value >= 0 && hasItems) {
+      selectSuggestion(filteredSuggestions.value[activeSuggestionIndex.value])
+    } else {
+      searchAndLocate()
+    }
+  }
+}
+
+// 选中提示项：填充输入框并平滑跳转
+const selectSuggestion = (suggestion: any) => {
+  if (!suggestion) return
+  const lng = suggestion.lng ?? suggestion.location?.lng
+  const lat = suggestion.lat ?? suggestion.location?.lat
+  placeSearchQuery.value = suggestion.name || placeSearchQuery.value
+  showSuggestions.value = false
+  showNoResults.value = false
+  activeSuggestionIndex.value = -1
+  searchError.value = ''
+
+  if (lng && lat) {
+    locateOnMapSmoothly(Number(lng), Number(lat), suggestion.name)
+  } else {
+    searchError.value = t('tools.geolocation-marker.placeNotFound')
+  }
+}
+
+// 平滑跳转地图到指定 GCJ02 经纬度并添加标记
+const locateOnMapSmoothly = (lng: number, lat: number, label?: string) => {
+  if (!mapInstance || !window.AMap) return
+
+  // 移除之前创建的定位标记
+  if (markerInstance) {
+    mapInstance.remove(markerInstance)
+    markerInstance = null
+  }
+
+  // 平滑过渡：immediately=false 启用动画，duration 控制时长（毫秒）
+  mapInstance.setZoomAndCenter(16, [lng, lat], false, 500)
+
+  markerInstance = new window.AMap.Marker({
+    position: [lng, lat],
+    title: label || `${lng.toFixed(6)}, ${lat.toFixed(6)}`,
+    label: {
+      content: label || '定位点',
+      offset: new window.AMap.Pixel(0, 0),
+    },
+  })
+  mapInstance.add(markerInstance)
+}
+
+// 直接输入完整地点名称并确认搜索
+const searchAndLocate = async () => {
+  const query = placeSearchQuery.value.trim()
+  if (!query) {
+    searchError.value = t('tools.geolocation-marker.placeSearchRequired')
+    showSuggestions.value = false
+    return
+  }
+  searchError.value = ''
+
+  // 若提示栏已有结果，直接使用第一个有效提示项
+  if (suggestions.value.length > 0) {
+    selectSuggestion(suggestions.value[0])
+    return
+  }
+
+  // 否则按高德首页逻辑：城市优先 + 全国兜底，命中则跳转
+  if (!window.AMap) {
+    searchError.value = t('tools.geolocation-marker.searchError')
+    return
+  }
+
+  const run = (city: string) => {
+    const instance = createAutoComplete(city)
+    if (!instance) {
+      isSearching.value = false
+      searchError.value = t('tools.geolocation-marker.searchError')
+      return
+    }
+    isSearching.value = true
+    showSuggestions.value = true
+    showNoResults.value = false
+    instance.search(query, (status: string, result: any) => {
+      isSearching.value = false
+      if (status === 'complete' && result && result.tips) {
+        const validTips = normalizeTips(result.tips)
+        const validTip = validTips[0]
+        if (validTip) {
+          placeSearchQuery.value = validTip.name || query
+          showSuggestions.value = false
+          showNoResults.value = false
+          locateOnMapSmoothly(Number(validTip.lng), Number(validTip.lat), validTip.name)
+          return
+        }
+      }
+      // 城市级无结果 → 全国兜底
+      if (city) {
+        run('')
+        return
+      }
+      suggestions.value = []
+      showSuggestions.value = true
+      showNoResults.value = true
+    })
+  }
+
+  const city = await getMapCenterCity()
+  if (typeof window.AMap.AutoComplete === 'function') {
+    run(city)
+  } else {
+    window.AMap.plugin('AMap.AutoComplete', () => run(city))
+  }
+}
+
+// 关闭提示栏（供地图点击等外部事件调用）
+const closeSuggestions = () => {
+  showSuggestions.value = false
+}
+
+// 监听输入框内容变化，触发防抖搜索
+watch(placeSearchQuery, (newVal) => {
+  handleSearchInput(newVal)
+})
+
 // 加载高德地图API
 const loadAMapApi = () => {
   return new Promise<void>((resolve, reject) => {
@@ -446,12 +815,18 @@ const loadAMapApi = () => {
         reject(new Error('未配置高德地图API密钥'));
         return;
       }
+
+      // 配置 JS API 安全密钥（高德 2.0 要求：未配置时地图底图可用，但 AutoComplete/Geocoder 等服务类插件会失败）
+      const securityCode = import.meta.env.VITE_AMAP_SECURITY_CODE;
+      if (securityCode) {
+        (window as any)._AMapSecurityConfig = { securityJsCode: securityCode };
+      }
       
       // 使用高德地图官方的JS API Loader
       AMapLoader.load({
         key: apiKey, // 申请好的Web端开发者Key
         version: '2.0', // 指定要加载的JSAPI的版本
-        plugins: ['AMap.Scale', 'AMap.HawkEye', 'AMap.Geocoder'], // 插件列表
+        plugins: ['AMap.Scale', 'AMap.HawkEye', 'AMap.Geocoder', 'AMap.AutoComplete'], // 插件列表
       })
       .then((AMap) => {
         // 将AMap对象挂载到window对象上，以便其他地方可以访问
@@ -479,6 +854,11 @@ onMounted(async () => {
 })
 
 onUnmounted(() => {
+  // 清理防抖定时器，避免组件卸载后触发状态更新
+  if (searchDebounceTimer) {
+    clearTimeout(searchDebounceTimer)
+    searchDebounceTimer = null
+  }
   if (mapInstance) {
     mapInstance.destroy()
   }
@@ -522,6 +902,93 @@ onUnmounted(() => {
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   min-width: 300px;
+}
+
+/* ============ 地点搜索相关样式（与坐标输入框统一） ============ */
+.place-search-group {
+  position: relative;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.search-input-row {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+}
+
+.place-search-input {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* 地点提示下拉框：宽度跟随输入框 */
+.suggestions-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.suggestion-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #f5f5f5;
+  transition: background-color 0.15s ease;
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.suggestion-item:hover,
+.suggestion-item.suggestion-active {
+  background-color: #f0f7ff;
+}
+
+.suggestion-name {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+.suggestion-name :deep(.suggestion-highlight) {
+  color: #2e8b57;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.suggestion-district {
+  font-size: 12px;
+  color: #999;
+  margin-top: 2px;
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+.search-status-tip {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #999;
+  text-align: center;
+}
+
+.search-error-tip {
+  padding: 8px 12px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #e74c3c;
+  text-align: left;
 }
 
 .coordinates-input-group {
