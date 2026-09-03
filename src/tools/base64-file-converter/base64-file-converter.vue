@@ -1,15 +1,12 @@
 <script setup lang="ts">
 import { useBase64 } from '@vueuse/core';
 import type { Ref } from 'vue';
-import { nextTick, ref, watch } from 'vue';
-import { useMessage } from 'naive-ui';
+import { ref, watch } from 'vue';
 import { useCopy } from '@/composable/copy';
 import { getExtensionFromMimeType, getMimeTypeFromBase64, previewImageFromBase64, useDownloadFileFromBase64Refs } from '@/composable/downloadBase64';
 import { useValidation } from '@/composable/validation';
 import { isValidBase64 } from '@/utils/base64';
 import { translate as t } from '@/plugins/i18n.plugin';
-
-const message = useMessage();
 
 const fileName = ref('file');
 const fileExtension = ref('');
@@ -81,8 +78,6 @@ async function onUpload(file: File) {
     fileInput.value = file;
   }
 }
-
-
 </script>
 
 <template>

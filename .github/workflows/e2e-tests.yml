@@ -36,7 +36,8 @@ jobs:
           # Install a simple static server
           npm install -g serve
           # Serve the built app in the background on port 3000 with single-page app support
-          timeout 120 serve -s dist -l 3000 -n &
+          # No timeout: the server must stay alive for the whole test run (job exit cleans it up)
+          serve -s dist -l 3000 -n &
           # Wait a bit for the server to start
           sleep 5
           # Verify the server is running and responding to root

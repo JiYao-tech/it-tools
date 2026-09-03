@@ -1,131 +1,10 @@
-<template>
-  <div class="geolocation-marker-container">
-    <div id="geolocation-map" ref="mapContainerRef" class="map-container">
-      <!-- 地图控件覆盖层（搜索框 + 坐标输入统一在同一面板内） -->
-      <div class="map-controls-overlay">
-        <!-- 地点搜索框：与坐标输入框使用相同的 c-input-text + c-button 组件模式 -->
-        <div class="place-search-group" ref="placeSearchGroupRef">
-          <div class="search-input-row">
-            <c-input-text
-              v-model:value="placeSearchQuery"
-              :placeholder="t('tools.geolocation-marker.placeSearchPlaceholder')"
-              @keydown="handleSearchKeydown"
-              class="place-search-input"
-              autocomplete="off"
-              raw-text
-              clearable
-            />
-            <c-button @click="searchAndLocate" type="primary" size="small">
-              {{ t('tools.geolocation-marker.searchButton') }}
-            </c-button>
-          </div>
-
-          <!-- 地点提示下拉框 -->
-          <div v-if="showSuggestions" class="suggestions-dropdown">
-            <div v-if="isSearching" class="search-status-tip">
-              {{ t('tools.geolocation-marker.searching') }}
-            </div>
-            <template v-else-if="filteredSuggestions.length > 0">
-              <div
-                v-for="(suggestion, index) in filteredSuggestions"
-                :key="suggestion.uid || index"
-                class="suggestion-item"
-                :class="{ 'suggestion-active': index === activeSuggestionIndex }"
-                @click="selectSuggestion(suggestion)"
-                @mouseenter="activeSuggestionIndex = index"
-              >
-                <div class="suggestion-name" v-html="highlightKeyword(suggestion.name)"></div>
-                <div v-if="suggestion.district" class="suggestion-district">{{ suggestion.district }}</div>
-              </div>
-            </template>
-            <div v-else-if="showNoResults" class="search-status-tip">
-              {{ t('tools.geolocation-marker.noResults') }}
-            </div>
-          </div>
-
-          <div v-if="searchError" class="search-error-tip">
-            {{ searchError }}
-          </div>
-        </div>
-
-        <div class="coordinates-input-group">
-          <c-input-text
-            v-model:value="coordinatesInput"
-            :placeholder="t('tools.geolocation-marker.coordinatesPlaceholder')"
-            @keydown.enter="parseAndLocateOnMap"
-            class="coordinate-input"
-          />
-          <div class="coordinate-system-buttons">
-            <c-button 
-              @click="setCoordinateSystem('WGS84')" 
-              :type="coordinateSystem === 'WGS84' ? 'primary' : 'default'"
-              size="small"
-            >
-              {{ t('tools.geolocation-marker.wgs84Label') }}
-            </c-button>
-            <c-button 
-              @click="setCoordinateSystem('GCJ02')" 
-              :type="coordinateSystem === 'GCJ02' ? 'primary' : 'default'"
-              size="small"
-            >
-              {{ t('tools.geolocation-marker.gcj02Label') }}
-            </c-button>
-            <c-button 
-              @click="setCoordinateSystem('BD09')" 
-              :type="coordinateSystem === 'BD09' ? 'primary' : 'default'"
-              size="small"
-            >
-              {{ t('tools.geolocation-marker.bd09Label') }}
-            </c-button>
-          </div>
-          <c-button @click="parseAndLocateOnMap" type="primary" size="small">
-            {{ t('tools.geolocation-marker.locateButton') }}
-          </c-button>
-        </div>
-        
-        <!-- 点击坐标结果显示区域 -->
-        <div v-if="clickedCoordinates" class="clicked-coordinates-result">
-          <h4>{{ t('tools.geolocation-marker.clickResultTitle') }}</h4>
-          <div class="coordinate-item">
-            <span class="coordinate-label">WGS84:</span>
-            <div class="coordinate-value-with-button">
-              <span class="coordinate-value">{{ clickedCoordinates.WGS84.lng.toFixed(6) }},{{ clickedCoordinates.WGS84.lat.toFixed(6) }}</span>
-              <c-button size="small" @click="copyCoordinate('WGS84')" class="copy-btn">
-                {{ t('tools.geolocation-marker.copyButton') }}
-              </c-button>
-            </div>
-          </div>
-          <div class="coordinate-item">
-            <span class="coordinate-label">GCJ02:</span>
-            <div class="coordinate-value-with-button">
-              <span class="coordinate-value">{{ clickedCoordinates.GCJ02.lng.toFixed(6) }},{{ clickedCoordinates.GCJ02.lat.toFixed(6) }}</span>
-              <c-button size="small" @click="copyCoordinate('GCJ02')" class="copy-btn">
-                {{ t('tools.geolocation-marker.copyButton') }}
-              </c-button>
-            </div>
-          </div>
-          <div class="coordinate-item">
-            <span class="coordinate-label">BD09:</span>
-            <div class="coordinate-value-with-button">
-              <span class="coordinate-value">{{ clickedCoordinates.BD09.lng.toFixed(6) }},{{ clickedCoordinates.BD09.lat.toFixed(6) }}</span>
-              <c-button size="small" @click="copyCoordinate('BD09')" class="copy-btn">
-                {{ t('tools.geolocation-marker.copyButton') }}
-              </c-button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</template>
-
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, computed, watch } from 'vue'
-import { useI18n } from 'vue-i18n'
-import { useCopy } from '@/composable/copy'
-import AMapLoader from '@amap/amap-jsapi-loader'
-import CInputText from '@/ui/c-input-text/c-input-text.vue'
-import CButton from '@/ui/c-button/c-button.vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
+import AMapLoader from '@amap/amap-jsapi-loader';
+import { useCopy } from '@/composable/copy';
+import CInputText from '@/ui/c-input-text/c-input-text.vue';
+import CButton from '@/ui/c-button/c-button.vue';
 
 // 引入高德地图API（如果尚未引入）
 declare global {
@@ -134,77 +13,76 @@ declare global {
   }
 }
 
-const { t } = useI18n()
+const { t } = useI18n();
 
 // 响应式数据
-const coordinatesInput = ref('')
-const coordinateSystem = ref('WGS84')
-const mapContainerRef = ref<HTMLDivElement>()
-const placeSearchGroupRef = ref<HTMLDivElement>()
-const clickedCoordinates = ref<{ WGS84: { lng: number, lat: number }, GCJ02: { lng: number, lat: number }, BD09: { lng: number, lat: number } } | null>(null)
+const coordinatesInput = ref('');
+const coordinateSystem = ref('WGS84');
+const mapContainerRef = ref<HTMLDivElement>();
+const placeSearchGroupRef = ref<HTMLDivElement>();
+const clickedCoordinates = ref<{ WGS84: { lng: number; lat: number }; GCJ02: { lng: number; lat: number }; BD09: { lng: number; lat: number } } | null>(null);
 
 // 地点搜索相关状态
-const placeSearchQuery = ref('')
-const suggestions = ref<any[]>([])
-const showSuggestions = ref(false)
-const activeSuggestionIndex = ref(-1)
-const showNoResults = ref(false)
-const searchError = ref('')
-const isSearching = ref(false)
-let searchDebounceTimer: ReturnType<typeof setTimeout> | null = null
+const placeSearchQuery = ref('');
+const suggestions = ref<any[]>([]);
+const showSuggestions = ref(false);
+const activeSuggestionIndex = ref(-1);
+const showNoResults = ref(false);
+const searchError = ref('');
+const isSearching = ref(false);
+let searchDebounceTimer: ReturnType<typeof setTimeout> | null = null;
 
 // 提示栏最大显示数量
-const MAX_SUGGESTIONS = 10
+const MAX_SUGGESTIONS = 10;
 
 // 过滤后的提示列表（限制最大数量，优化渲染性能）
-const filteredSuggestions = computed(() => suggestions.value.slice(0, MAX_SUGGESTIONS))
+const filteredSuggestions = computed(() => suggestions.value.slice(0, MAX_SUGGESTIONS));
 
 // 坐标值计算属性
 const wgs84CoordinateString = computed(() => {
-  if (!clickedCoordinates.value) return '';
+  if (!clickedCoordinates.value) {
+    return '';
+  }
   const coord = clickedCoordinates.value.WGS84;
   return `${coord.lng.toFixed(6)},${coord.lat.toFixed(6)}`;
 });
 
 const gcj02CoordinateString = computed(() => {
-  if (!clickedCoordinates.value) return '';
+  if (!clickedCoordinates.value) {
+    return '';
+  }
   const coord = clickedCoordinates.value.GCJ02;
   return `${coord.lng.toFixed(6)},${coord.lat.toFixed(6)}`;
 });
 
 const bd09CoordinateString = computed(() => {
-  if (!clickedCoordinates.value) return '';
+  if (!clickedCoordinates.value) {
+    return '';
+  }
   const coord = clickedCoordinates.value.BD09;
   return `${coord.lng.toFixed(6)},${coord.lat.toFixed(6)}`;
 });
 
 // 定义复制功能
-const { copy: copyWGS84 } = useCopy({ 
-  source: wgs84CoordinateString, 
-  text: t('tools.geolocation-marker.copySuccessNotificationWGS84') 
+const { copy: copyWGS84 } = useCopy({
+  source: wgs84CoordinateString,
+  text: t('tools.geolocation-marker.copySuccessNotificationWGS84'),
 });
-const { copy: copyGCJ02 } = useCopy({ 
-  source: gcj02CoordinateString, 
-  text: t('tools.geolocation-marker.copySuccessNotificationGCJ02') 
+const { copy: copyGCJ02 } = useCopy({
+  source: gcj02CoordinateString,
+  text: t('tools.geolocation-marker.copySuccessNotificationGCJ02'),
 });
-const { copy: copyBD09 } = useCopy({ 
-  source: bd09CoordinateString, 
-  text: t('tools.geolocation-marker.copySuccessNotificationBD09') 
+const { copy: copyBD09 } = useCopy({
+  source: bd09CoordinateString,
+  text: t('tools.geolocation-marker.copySuccessNotificationBD09'),
 });
 
-let mapInstance: any = null
-let markerInstance: any = null
-
-// 坐标系统选项
-const coordinateSystems = [
-  { label: 'WGS84', value: 'WGS84' },
-  { label: 'GCJ02', value: 'GCJ02' },
-  { label: 'BD09', value: 'BD09' }
-]
+let mapInstance: any = null;
+let markerInstance: any = null;
 
 // 通用复制坐标函数
-const copyCoordinate = (coordinateType: 'WGS84' | 'GCJ02' | 'BD09') => {
-  switch(coordinateType) {
+function copyCoordinate(coordinateType: 'WGS84' | 'GCJ02' | 'BD09') {
+  switch (coordinateType) {
     case 'WGS84':
       copyWGS84();
       break;
@@ -215,125 +93,128 @@ const copyCoordinate = (coordinateType: 'WGS84' | 'GCJ02' | 'BD09') => {
       copyBD09();
       break;
   }
-};
+}
 
 // 坐标转换函数（WGS84 -> GCJ02）
-const wgs84togcj02 = (lng: number, lat: number) => {
-  const ee = 0.00669342162296594323
-  const a = 6378245.0
-  
+function wgs84togcj02(lng: number, lat: number) {
+  const ee = 0.006693421622965943;
+  const a = 6378245.0;
+
   if (outOfChina(lat, lng)) {
-    return [lng, lat]
+    return [lng, lat];
   }
-  
-  let dLat = transformLat(lng - 105.0, lat - 35.0)
-  let dLon = transformLon(lng - 105.0, lat - 35.0)
-  const radLat = (lat / 180.0) * Math.PI
-  let magic = Math.sin(radLat)
-  magic = 1 - ee * magic * magic
-  const sqrtMagic = Math.sqrt(magic)
-  dLat = (dLat * 180.0) / (((a * (1 - ee)) / (magic * sqrtMagic)) * Math.PI)
-  dLon = (dLon * 180.0) / ((a / sqrtMagic) * Math.cos(radLat) * Math.PI)
-  const mgLat = lat + dLat
-  const mgLon = lng + dLon
-  return [mgLon, mgLat]
+
+  let dLat = transformLat(lng - 105.0, lat - 35.0);
+  let dLon = transformLon(lng - 105.0, lat - 35.0);
+  const radLat = (lat / 180.0) * Math.PI;
+  let magic = Math.sin(radLat);
+  magic = 1 - ee * magic * magic;
+  const sqrtMagic = Math.sqrt(magic);
+  dLat = (dLat * 180.0) / (((a * (1 - ee)) / (magic * sqrtMagic)) * Math.PI);
+  dLon = (dLon * 180.0) / ((a / sqrtMagic) * Math.cos(radLat) * Math.PI);
+  const mgLat = lat + dLat;
+  const mgLon = lng + dLon;
+  return [mgLon, mgLat];
 }
 
 // 坐标转换函数（GCJ02 -> WGS84）
-const gcj02towgs84 = (lng: number, lat: number) => {
-  const d = wgs84togcj02(lng, lat)
-  const lngX = lng * 2 - d[0]
-  const latY = lat * 2 - d[1]
-  return [lngX, latY]
+function gcj02towgs84(lng: number, lat: number) {
+  const d = wgs84togcj02(lng, lat);
+  const lngX = lng * 2 - d[0];
+  const latY = lat * 2 - d[1];
+  return [lngX, latY];
 }
 
 // 坐标转换函数（GCJ02 -> BD09）
-const gcj02tobd09 = (lng: number, lat: number) => {
-  const xPi = (3.14159265358979324 * 3000.0) / 180.0
-  const z = Math.sqrt(lng * lng + lat * lat) + 0.00002 * Math.sin(lat * xPi)
-  const theta = Math.atan2(lat, lng) + 0.00003 * Math.cos(lng * xPi)
-  const bd_lng = z * Math.cos(theta) + 0.004686
-  const bd_lat = z * Math.sin(theta) + 0.006014
-  return [bd_lng, bd_lat]
+function gcj02tobd09(lng: number, lat: number) {
+  const xPi = (Math.PI * 3000.0) / 180.0;
+  const z = Math.sqrt(lng * lng + lat * lat) + 0.00002 * Math.sin(lat * xPi);
+  const theta = Math.atan2(lat, lng) + 0.00003 * Math.cos(lng * xPi);
+  const bd_lng = z * Math.cos(theta) + 0.004686;
+  const bd_lat = z * Math.sin(theta) + 0.006014;
+  return [bd_lng, bd_lat];
 }
 
 // 坐标转换函数（BD09 -> GCJ02）
-const bd09togcj02 = (lng: number, lat: number) => {
-  const xPi = (3.14159265358979324 * 3000.0) / 180.0
-  const x = lng - 0.0065
-  const y = lat - 0.006
-  const z = Math.sqrt(x * x + y * y) - 0.00002 * Math.sin(y * xPi)
-  const theta = Math.atan2(y, x) - 0.000003 * Math.cos(x * xPi)
-  const gg_lng = z * Math.cos(theta)
-  const gg_lat = z * Math.sin(theta)
-  return [gg_lng, gg_lat]
+function bd09togcj02(lng: number, lat: number) {
+  const xPi = (Math.PI * 3000.0) / 180.0;
+  const x = lng - 0.0065;
+  const y = lat - 0.006;
+  const z = Math.sqrt(x * x + y * y) - 0.00002 * Math.sin(y * xPi);
+  const theta = Math.atan2(y, x) - 0.000003 * Math.cos(x * xPi);
+  const gg_lng = z * Math.cos(theta);
+  const gg_lat = z * Math.sin(theta);
+  return [gg_lng, gg_lat];
 }
 
 // 坐标转换函数（BD09 -> WGS84）
-const bd09towgs84 = (lng: number, lat: number) => {
-  const gcj02 = bd09togcj02(lng, lat)
-  return gcj02towgs84(gcj02[0], gcj02[1])
+function bd09towgs84(lng: number, lat: number) {
+  const gcj02 = bd09togcj02(lng, lat);
+  return gcj02towgs84(gcj02[0], gcj02[1]);
 }
 
 // 坐标转换函数（WGS84 -> BD09）
-const wgs84tobd09 = (lng: number, lat: number) => {
-  const gcj02 = wgs84togcj02(lng, lat)
-  return gcj02tobd09(gcj02[0], gcj02[1])
+function wgs84tobd09(lng: number, lat: number) {
+  const gcj02 = wgs84togcj02(lng, lat);
+  return gcj02tobd09(gcj02[0], gcj02[1]);
 }
 
 // 辅助函数：判断是否在中国范围内
-const outOfChina = (lat: number, lng: number) => {
-  return lng < 72.004 || lng > 137.8347 || lat < 0.8293 || lat > 55.8271
+function outOfChina(lat: number, lng: number) {
+  return lng < 72.004 || lng > 137.8347 || lat < 0.8293 || lat > 55.8271;
 }
 
 // 辅助转换函数
-const transformLat = (x: number, y: number) => {
-  let ret = -100.0 + 2.0 * x + 3.0 * y + 0.2 * y * y + 0.1 * x * y + 0.2 * Math.sqrt(Math.abs(x))
-  ret += ((20.0 * Math.sin(6.0 * x * Math.PI) + 20.0 * Math.sin(2.0 * x * Math.PI)) * 2.0) / 3.0
-  ret += ((20.0 * Math.sin(y * Math.PI) + 40.0 * Math.sin((y / 3.0) * Math.PI)) * 2.0) / 3.0
-  ret += ((160.0 * Math.sin((y / 12.0) * Math.PI) + 320 * Math.sin((y * Math.PI) / 30.0)) * 2.0) / 3.0
-  return ret
+function transformLat(x: number, y: number) {
+  let ret = -100.0 + 2.0 * x + 3.0 * y + 0.2 * y * y + 0.1 * x * y + 0.2 * Math.sqrt(Math.abs(x));
+  ret += ((20.0 * Math.sin(6.0 * x * Math.PI) + 20.0 * Math.sin(2.0 * x * Math.PI)) * 2.0) / 3.0;
+  ret += ((20.0 * Math.sin(y * Math.PI) + 40.0 * Math.sin((y / 3.0) * Math.PI)) * 2.0) / 3.0;
+  ret += ((160.0 * Math.sin((y / 12.0) * Math.PI) + 320 * Math.sin((y * Math.PI) / 30.0)) * 2.0) / 3.0;
+  return ret;
 }
 
-const transformLon = (x: number, y: number) => {
-  let ret = 300.0 + x + 2.0 * y + 0.1 * x * x + 0.1 * x * y + 0.06 * Math.sqrt(Math.abs(x))
-  ret += ((20.0 * Math.sin(6.0 * x * Math.PI) + 20.0 * Math.sin(2.0 * x * Math.PI)) * 2.0) / 3.0
-  ret += ((20.0 * Math.sin(x * Math.PI) + 40.0 * Math.sin((x / 3.0) * Math.PI)) * 2.0) / 3.0
-  ret += ((150.0 * Math.sin((x / 12.0) * Math.PI) + 300.0 * Math.sin((x / 30.0) * Math.PI)) * 2.0) / 3.0
-  return ret
+function transformLon(x: number, y: number) {
+  let ret = 300.0 + x + 2.0 * y + 0.1 * x * x + 0.1 * x * y + 0.06 * Math.sqrt(Math.abs(x));
+  ret += ((20.0 * Math.sin(6.0 * x * Math.PI) + 20.0 * Math.sin(2.0 * x * Math.PI)) * 2.0) / 3.0;
+  ret += ((20.0 * Math.sin(x * Math.PI) + 40.0 * Math.sin((x / 3.0) * Math.PI)) * 2.0) / 3.0;
+  ret += ((150.0 * Math.sin((x / 12.0) * Math.PI) + 300.0 * Math.sin((x / 30.0) * Math.PI)) * 2.0) / 3.0;
+  return ret;
 }
 
 // 统一坐标转换函数
-const convertCoordinate = (lng: number, lat: number, from: string, to: string) => {
+function convertCoordinate(lng: number, lat: number, from: string, to: string) {
   if (from === to) {
-    return [lng, lat]
+    return [lng, lat];
   }
-  
+
   // 将输入的坐标转换为WGS84作为中间格式
-  let wgsLng = lng
-  let wgsLat = lat
-  
+  let wgsLng = lng;
+  let wgsLat = lat;
+
   if (from === 'GCJ02') {
-    [wgsLng, wgsLat] = gcj02towgs84(lng, lat)
-  } else if (from === 'BD09') {
-    [wgsLng, wgsLat] = bd09towgs84(lng, lat)
+    [wgsLng, wgsLat] = gcj02towgs84(lng, lat);
   }
-  
+  else if (from === 'BD09') {
+    [wgsLng, wgsLat] = bd09towgs84(lng, lat);
+  }
+
   // 将WGS84转换为目标坐标系
   if (to === 'GCJ02') {
-    return wgs84togcj02(wgsLng, wgsLat)
-  } else if (to === 'BD09') {
-    return wgs84tobd09(wgsLng, wgsLat)
-  } else {
-    return [wgsLng, wgsLat] // 返回WGS84
+    return wgs84togcj02(wgsLng, wgsLat);
+  }
+  else if (to === 'BD09') {
+    return wgs84tobd09(wgsLng, wgsLat);
+  }
+  else {
+    return [wgsLng, wgsLat]; // 返回WGS84
   }
 }
 
 // 初始化地图
-const initMap = () => {
+function initMap() {
   if (!window.AMap) {
-    console.error('高德地图API未加载')
-    return
+    console.error('高德地图API未加载');
+    return;
   }
 
   // 首先创建地图实例
@@ -341,7 +222,7 @@ const initMap = () => {
     zoom: 4,
     center: [108.946869, 34.260073], // 临时中心点
     mapStyle: 'amap://styles/normal',
-    resizeEnable: true
+    resizeEnable: true,
   });
 
   // 使用浏览器原生 Geolocation API 获取用户位置
@@ -360,10 +241,11 @@ const initMap = () => {
       {
         enableHighAccuracy: true,
         timeout: 10000,
-        maximumAge: 0
-      }
+        maximumAge: 0,
+      },
     );
-  } else {
+  }
+  else {
     // 如果浏览器不支持Geolocation API，则使用默认位置
     console.warn('浏览器不支持Geolocation API，使用默认位置');
     mapInstance.setZoomAndCenter(15, [116.3972, 39.9181]);
@@ -371,109 +253,111 @@ const initMap = () => {
 
   // 添加比例尺插件
   window.AMap.plugin(['AMap.Scale'], () => {
-    const scale = new window.AMap.Scale()
-    mapInstance.addControl(scale)
+    const scale = new window.AMap.Scale();
+    mapInstance.addControl(scale);
   });
-  
+
   // 添加鹰眼图插件
   window.AMap.plugin(['AMap.HawkEye'], () => {
-    const hawkEye = new window.AMap.HawkEye({ autoMove: true })
-    mapInstance.addControl(hawkEye)
+    const hawkEye = new window.AMap.HawkEye({ autoMove: true });
+    mapInstance.addControl(hawkEye);
   });
-  
+
   // 用于存储点击位置的标记
   let clickMarker: any = null;
-  
+
   // 添加地图点击事件监听器
   mapInstance.on('click', (event: any) => {
     // 点击地图空白区域时关闭地点提示栏
-    closeSuggestions()
+    closeSuggestions();
     // event.lnglat.lng 和 event.lnglat.lat 是点击位置的GCJ02坐标
     const gcj02Lng = event.lnglat.lng;
     const gcj02Lat = event.lnglat.lat;
-    
+
     // 将GCJ02坐标转换为其他坐标系
     const wgs84Coords = convertCoordinate(gcj02Lng, gcj02Lat, 'GCJ02', 'WGS84');
     const bd09Coords = convertCoordinate(gcj02Lng, gcj02Lat, 'GCJ02', 'BD09');
-    
+
     // 存储点击的坐标结果
     clickedCoordinates.value = {
       WGS84: { lng: wgs84Coords[0], lat: wgs84Coords[1] },
       GCJ02: { lng: gcj02Lng, lat: gcj02Lat },
-      BD09: { lng: bd09Coords[0], lat: bd09Coords[1] }
+      BD09: { lng: bd09Coords[0], lat: bd09Coords[1] },
     };
-    
+
     // 移除之前创建的点击标记（如果存在）
     if (clickMarker) {
       mapInstance.remove(clickMarker);
     }
-    
+
     // 在点击位置添加持久标记
     clickMarker = new window.AMap.Marker({
       position: [gcj02Lng, gcj02Lat],
       title: `点击位置: ${gcj02Lng.toFixed(6)}, ${gcj02Lat.toFixed(6)}`,
       label: {
         content: '点击点',
-        offset: new window.AMap.Pixel(0, 0)
-      }
+        offset: new window.AMap.Pixel(0, 0),
+      },
     });
-    
+
     // 添加标记到地图
     mapInstance.add(clickMarker);
   });
 }
 
 // 解析坐标输入
-const parseCoordinates = (): [number, number] | null => {
+function parseCoordinates(): [number, number] | null {
   if (!coordinatesInput.value) {
-    alert(t('tools.geolocation-marker.coordinatesRequired'))
-    return null
+    alert(t('tools.geolocation-marker.coordinatesRequired'));
+    return null;
   }
 
   // 支持多种格式："lng,lat", "lng lat", "lng|lat" 等
-  let parts = coordinatesInput.value.split(/[,，|\s]+/).filter(part => part.trim() !== '')
-  
+  const parts = coordinatesInput.value.split(/[,，|\s]+/).filter(part => part.trim() !== '');
+
   if (parts.length !== 2) {
-    alert(t('tools.geolocation-marker.invalidCoordinates'))
-    return null
+    alert(t('tools.geolocation-marker.invalidCoordinates'));
+    return null;
   }
 
-  let lng = parseFloat(parts[0].trim())
-  let lat = parseFloat(parts[1].trim())
+  const lng = Number.parseFloat(parts[0].trim());
+  const lat = Number.parseFloat(parts[1].trim());
 
-  if (isNaN(lat) || isNaN(lng)) {
-    alert(t('tools.geolocation-marker.invalidCoordinates'))
-    return null
+  if (Number.isNaN(lat) || Number.isNaN(lng)) {
+    alert(t('tools.geolocation-marker.invalidCoordinates'));
+    return null;
   }
 
   // 验证坐标范围
   if (lat < -90 || lat > 90 || lng < -180 || lng > 180) {
-    alert(t('tools.geolocation-marker.coordinatesOutOfRange'))
-    return null
+    alert(t('tools.geolocation-marker.coordinatesOutOfRange'));
+    return null;
   }
 
-  return [lng, lat]
+  return [lng, lat];
 }
 
 // 在地图上定位
-const parseAndLocateOnMap = () => {
-  const coords = parseCoordinates()
-  if (!coords) return
-  
-  const [lng, lat] = coords
+function parseAndLocateOnMap() {
+  const coords = parseCoordinates();
+  if (!coords) {
+    return;
+  }
+
+  const [lng, lat] = coords;
 
   // 高德地图使用GCJ02坐标系，将输入的坐标转换为GCJ02用于地图显示
-  let targetCoords = convertCoordinate(lng, lat, coordinateSystem.value, 'GCJ02')
-  let targetLng = targetCoords[0]
-  let targetLat = targetCoords[1]
+  const targetCoords = convertCoordinate(lng, lat, coordinateSystem.value, 'GCJ02');
+  const targetLng = targetCoords[0];
+  const targetLat = targetCoords[1];
 
   // 移除之前的标记
   if (markerInstance) {
-    mapInstance.remove(markerInstance)
+    mapInstance.remove(markerInstance);
   }
 
   // 设置地图中心点和缩放级别（约500米范围）
-  mapInstance.setZoomAndCenter(16, [targetLng, targetLat])
+  mapInstance.setZoomAndCenter(16, [targetLng, targetLat]);
 
   // 创建标记
   markerInstance = new window.AMap.Marker({
@@ -481,108 +365,115 @@ const parseAndLocateOnMap = () => {
     title: `${targetLng}, ${targetLat}`,
     label: {
       content: '定位点',
-      offset: new window.AMap.Pixel(0, 0)
-    }
-  })
+      offset: new window.AMap.Pixel(0, 0),
+    },
+  });
 
   // 添加标记到地图
-  mapInstance.add(markerInstance)
+  mapInstance.add(markerInstance);
 }
 
 // 设置坐标系
-const setCoordinateSystem = (system: string) => {
-  coordinateSystem.value = system
+function setCoordinateSystem(system: string) {
+  coordinateSystem.value = system;
 }
 
 // ============ 地点搜索与定位功能 ============
 
 // 关键词高亮（避免 XSS，仅对文本节点进行转义后高亮）
-const escapeHtml = (str: string) => {
-  if (!str) return ''
+function escapeHtml(str: string) {
+  if (!str) {
+    return '';
+  }
   return String(str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;')
+    .replace(/'/g, '&#39;');
 }
 
-const highlightKeyword = (name: string) => {
-  const safeName = escapeHtml(name)
-  const keyword = placeSearchQuery.value.trim()
-  if (!keyword) return safeName
-  const safeKeyword = escapeHtml(keyword)
+function highlightKeyword(name: string) {
+  const safeName = escapeHtml(name);
+  const keyword = placeSearchQuery.value.trim();
+  if (!keyword) {
+    return safeName;
+  }
+  const safeKeyword = escapeHtml(keyword);
   // 转义正则特殊字符
-  const escaped = safeKeyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  const reg = new RegExp(`(${escaped})`, 'gi')
-  return safeName.replace(reg, '<em class="suggestion-highlight">$1</em>')
+  const escaped = safeKeyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const reg = new RegExp(`(${escaped})`, 'gi');
+  return safeName.replace(reg, '<em class="suggestion-highlight">$1</em>');
 }
 
 // 防抖搜索：监听输入变化，300ms 内仅触发一次请求
-const handleSearchInput = (newQuery: string) => {
+function handleSearchInput(newQuery: string) {
   if (searchDebounceTimer) {
-    clearTimeout(searchDebounceTimer)
-    searchDebounceTimer = null
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = null;
   }
   // 重置键盘选中索引与错误提示
-  activeSuggestionIndex.value = -1
-  searchError.value = ''
+  activeSuggestionIndex.value = -1;
+  searchError.value = '';
 
-  const query = newQuery.trim()
+  const query = newQuery.trim();
   if (!query) {
-    suggestions.value = []
-    showSuggestions.value = false
-    showNoResults.value = false
-    isSearching.value = false
-    return
+    suggestions.value = [];
+    showSuggestions.value = false;
+    showNoResults.value = false;
+    isSearching.value = false;
+    return;
   }
 
   // 显示下拉框，进入"搜索中"状态
-  showSuggestions.value = true
-  showNoResults.value = false
-  isSearching.value = true
+  showSuggestions.value = true;
+  showNoResults.value = false;
+  isSearching.value = true;
 
   searchDebounceTimer = setTimeout(() => {
-    performSearch(query)
-  }, 300)
+    performSearch(query);
+  }, 300);
 }
 
 // 获取地图当前中心点所在的城市（用于 AutoComplete 城市优先级排序，对齐高德首页行为）
 // 返回城市名（如"北京"）或空字符串。使用 Geocoder 反向地理编码。
-const getMapCenterCity = (): Promise<string> => {
+function getMapCenterCity(): Promise<string> {
   return new Promise((resolve) => {
     if (!window.AMap || !mapInstance || typeof mapInstance.getCenter !== 'function') {
-      resolve('')
-      return
+      resolve('');
+      return;
     }
-    const geocoder = new window.AMap.Geocoder()
-    const center = mapInstance.getCenter()
+    const geocoder = new window.AMap.Geocoder();
+    const center = mapInstance.getCenter();
     geocoder.getAddress(center, (status: string, result: any) => {
       if (status === 'complete' && result && result.regeocode && result.regeocode.addressComponent) {
         // 城市字段：直辖市是空字符串（用 province 替代），其他城市返回城市名
-        const comp = result.regeocode.addressComponent
-        const city = comp.city || comp.province || ''
-        resolve(city.replace(/[省市自治区特别行政区]$/, '') || '')
-      } else {
-        resolve('')
+        const comp = result.regeocode.addressComponent;
+        const city = comp.city || comp.province || '';
+        resolve(city.replace(/[省市自治区特别行政区]$/, '') || '');
       }
-    })
-  })
+      else {
+        resolve('');
+      }
+    });
+  });
 }
 
 // 创建 AutoComplete 实例：用地图中心所在城市做优先级（不硬限制），对齐高德首页行为
-const createAutoComplete = (city: string) => {
-  if (!window.AMap) return null
+function createAutoComplete(city: string) {
+  if (!window.AMap) {
+    return null;
+  }
   return new window.AMap.AutoComplete({
-    city: city || '',     // 城市优先级：该城市内的结果排在前面；空则全国
-    datatype: 'all',      // POI、公交、行政区等混合
-    citylimit: false,     // 不硬限制，只做优先级排序
-  })
+    city: city || '', // 城市优先级：该城市内的结果排在前面；空则全国
+    datatype: 'all', // POI、公交、行政区等混合
+    citylimit: false, // 不硬限制，只做优先级排序
+  });
 }
 
 // 将 AutoComplete tips 统一映射为提示项结构
-const normalizeTips = (tips: any[]) =>
-  tips
+function normalizeTips(tips: any[]) {
+  return tips
     .filter((tip: any) => tip && tip.location && (tip.location.lng || tip.location.getLng?.()))
     .map((tip: any, idx: number) => ({
       ...tip,
@@ -590,129 +481,139 @@ const normalizeTips = (tips: any[]) =>
       lat: tip.location.lat ?? tip.location.getLat?.(),
       uid: tip.uid || `${tip.name}-${idx}`,
       district: tip.district || tip.address || [tip.province, tip.city, tip.adcode].filter(Boolean).join(''),
-    }))
+    }));
+}
 
 // 执行搜索：以地图中心点所在城市为优先级搜索，无结果时全国兜底
 // 这是高德首页 ditu.amap.com 的真实行为：同城优先 + 全国匹配
-const performSearch = async (query: string) => {
+async function performSearch(query: string) {
   if (!window.AMap) {
-    isSearching.value = false
-    searchError.value = t('tools.geolocation-marker.searchError')
-    return
+    isSearching.value = false;
+    searchError.value = t('tools.geolocation-marker.searchError');
+    return;
   }
 
   const run = (city: string) => {
-    const instance = createAutoComplete(city)
+    const instance = createAutoComplete(city);
     if (!instance) {
-      isSearching.value = false
-      searchError.value = t('tools.geolocation-marker.searchError')
-      return
+      isSearching.value = false;
+      searchError.value = t('tools.geolocation-marker.searchError');
+      return;
     }
-    isSearching.value = true
+    isSearching.value = true;
     instance.search(query, (status: string, result: any) => {
-      isSearching.value = false
-      console.log('[AutoComplete] city:', city || '(全国)', 'status:', status, 'result:', result)
+      isSearching.value = false;
       if (status === 'complete' && result && result.tips) {
-        const validTips = normalizeTips(result.tips)
+        const validTips = normalizeTips(result.tips);
         if (validTips.length > 0) {
-          suggestions.value = validTips
-          showSuggestions.value = true
-          showNoResults.value = false
-          activeSuggestionIndex.value = -1
-          return
+          suggestions.value = validTips;
+          showSuggestions.value = true;
+          showNoResults.value = false;
+          activeSuggestionIndex.value = -1;
+          return;
         }
       }
       // 城市级无结果 → 全国兜底（去掉 city 限制）
       if (city) {
-        console.log('[AutoComplete] 城市级无结果，回退全国搜索')
-        run('')
-        return
+        run('');
+        return;
       }
-      suggestions.value = []
-      showSuggestions.value = true
-      showNoResults.value = true
-    })
-  }
+      suggestions.value = [];
+      showSuggestions.value = true;
+      showNoResults.value = true;
+    });
+  };
 
   // 先反地理编码拿到地图中心所在城市，再以该城市为优先级搜索
-  const city = await getMapCenterCity()
+  const city = await getMapCenterCity();
   if (typeof window.AMap.AutoComplete === 'function') {
-    run(city)
-  } else {
-    window.AMap.plugin('AMap.AutoComplete', () => run(city))
+    run(city);
+  }
+  else {
+    window.AMap.plugin('AMap.AutoComplete', () => run(city));
   }
 }
 
 // 键盘事件：上下键选择、回车确认、ESC 关闭
-const handleSearchKeydown = (event: KeyboardEvent) => {
+function handleSearchKeydown(event: KeyboardEvent) {
   // ESC 关闭提示栏
   if (event.key === 'Escape') {
-    event.preventDefault()
-    showSuggestions.value = false
-    return
+    event.preventDefault();
+    showSuggestions.value = false;
+    return;
   }
 
-  const hasItems = showSuggestions.value && filteredSuggestions.value.length > 0
+  const hasItems = showSuggestions.value && filteredSuggestions.value.length > 0;
 
   if (event.key === 'ArrowDown') {
-    if (!hasItems) return
-    event.preventDefault()
-    activeSuggestionIndex.value =
-      (activeSuggestionIndex.value + 1) % filteredSuggestions.value.length
-    return
+    if (!hasItems) {
+      return;
+    }
+    event.preventDefault();
+    activeSuggestionIndex.value
+      = (activeSuggestionIndex.value + 1) % filteredSuggestions.value.length;
+    return;
   }
 
   if (event.key === 'ArrowUp') {
-    if (!hasItems) return
-    event.preventDefault()
-    activeSuggestionIndex.value =
-      activeSuggestionIndex.value <= 0
+    if (!hasItems) {
+      return;
+    }
+    event.preventDefault();
+    activeSuggestionIndex.value
+      = activeSuggestionIndex.value <= 0
         ? filteredSuggestions.value.length - 1
-        : activeSuggestionIndex.value - 1
-    return
+        : activeSuggestionIndex.value - 1;
+    return;
   }
 
   if (event.key === 'Enter') {
-    event.preventDefault()
+    event.preventDefault();
     // 优先选择当前键盘选中的提示项
     if (activeSuggestionIndex.value >= 0 && hasItems) {
-      selectSuggestion(filteredSuggestions.value[activeSuggestionIndex.value])
-    } else {
-      searchAndLocate()
+      selectSuggestion(filteredSuggestions.value[activeSuggestionIndex.value]);
+    }
+    else {
+      searchAndLocate();
     }
   }
 }
 
 // 选中提示项：填充输入框并平滑跳转
-const selectSuggestion = (suggestion: any) => {
-  if (!suggestion) return
-  const lng = suggestion.lng ?? suggestion.location?.lng
-  const lat = suggestion.lat ?? suggestion.location?.lat
-  placeSearchQuery.value = suggestion.name || placeSearchQuery.value
-  showSuggestions.value = false
-  showNoResults.value = false
-  activeSuggestionIndex.value = -1
-  searchError.value = ''
+function selectSuggestion(suggestion: any) {
+  if (!suggestion) {
+    return;
+  }
+  const lng = suggestion.lng ?? suggestion.location?.lng;
+  const lat = suggestion.lat ?? suggestion.location?.lat;
+  placeSearchQuery.value = suggestion.name || placeSearchQuery.value;
+  showSuggestions.value = false;
+  showNoResults.value = false;
+  activeSuggestionIndex.value = -1;
+  searchError.value = '';
 
   if (lng && lat) {
-    locateOnMapSmoothly(Number(lng), Number(lat), suggestion.name)
-  } else {
-    searchError.value = t('tools.geolocation-marker.placeNotFound')
+    locateOnMapSmoothly(Number(lng), Number(lat), suggestion.name);
+  }
+  else {
+    searchError.value = t('tools.geolocation-marker.placeNotFound');
   }
 }
 
 // 平滑跳转地图到指定 GCJ02 经纬度并添加标记
-const locateOnMapSmoothly = (lng: number, lat: number, label?: string) => {
-  if (!mapInstance || !window.AMap) return
+function locateOnMapSmoothly(lng: number, lat: number, label?: string) {
+  if (!mapInstance || !window.AMap) {
+    return;
+  }
 
   // 移除之前创建的定位标记
   if (markerInstance) {
-    mapInstance.remove(markerInstance)
-    markerInstance = null
+    mapInstance.remove(markerInstance);
+    markerInstance = null;
   }
 
   // 平滑过渡：immediately=false 启用动画，duration 控制时长（毫秒）
-  mapInstance.setZoomAndCenter(16, [lng, lat], false, 500)
+  mapInstance.setZoomAndCenter(16, [lng, lat], false, 500);
 
   markerInstance = new window.AMap.Marker({
     position: [lng, lat],
@@ -721,93 +622,94 @@ const locateOnMapSmoothly = (lng: number, lat: number, label?: string) => {
       content: label || '定位点',
       offset: new window.AMap.Pixel(0, 0),
     },
-  })
-  mapInstance.add(markerInstance)
+  });
+  mapInstance.add(markerInstance);
 }
 
 // 直接输入完整地点名称并确认搜索
-const searchAndLocate = async () => {
-  const query = placeSearchQuery.value.trim()
+async function searchAndLocate() {
+  const query = placeSearchQuery.value.trim();
   if (!query) {
-    searchError.value = t('tools.geolocation-marker.placeSearchRequired')
-    showSuggestions.value = false
-    return
+    searchError.value = t('tools.geolocation-marker.placeSearchRequired');
+    showSuggestions.value = false;
+    return;
   }
-  searchError.value = ''
+  searchError.value = '';
 
   // 若提示栏已有结果，直接使用第一个有效提示项
   if (suggestions.value.length > 0) {
-    selectSuggestion(suggestions.value[0])
-    return
+    selectSuggestion(suggestions.value[0]);
+    return;
   }
 
   // 否则按高德首页逻辑：城市优先 + 全国兜底，命中则跳转
   if (!window.AMap) {
-    searchError.value = t('tools.geolocation-marker.searchError')
-    return
+    searchError.value = t('tools.geolocation-marker.searchError');
+    return;
   }
 
   const run = (city: string) => {
-    const instance = createAutoComplete(city)
+    const instance = createAutoComplete(city);
     if (!instance) {
-      isSearching.value = false
-      searchError.value = t('tools.geolocation-marker.searchError')
-      return
+      isSearching.value = false;
+      searchError.value = t('tools.geolocation-marker.searchError');
+      return;
     }
-    isSearching.value = true
-    showSuggestions.value = true
-    showNoResults.value = false
+    isSearching.value = true;
+    showSuggestions.value = true;
+    showNoResults.value = false;
     instance.search(query, (status: string, result: any) => {
-      isSearching.value = false
+      isSearching.value = false;
       if (status === 'complete' && result && result.tips) {
-        const validTips = normalizeTips(result.tips)
-        const validTip = validTips[0]
+        const validTips = normalizeTips(result.tips);
+        const validTip = validTips[0];
         if (validTip) {
-          placeSearchQuery.value = validTip.name || query
-          showSuggestions.value = false
-          showNoResults.value = false
-          locateOnMapSmoothly(Number(validTip.lng), Number(validTip.lat), validTip.name)
-          return
+          placeSearchQuery.value = validTip.name || query;
+          showSuggestions.value = false;
+          showNoResults.value = false;
+          locateOnMapSmoothly(Number(validTip.lng), Number(validTip.lat), validTip.name);
+          return;
         }
       }
       // 城市级无结果 → 全国兜底
       if (city) {
-        run('')
-        return
+        run('');
+        return;
       }
-      suggestions.value = []
-      showSuggestions.value = true
-      showNoResults.value = true
-    })
-  }
+      suggestions.value = [];
+      showSuggestions.value = true;
+      showNoResults.value = true;
+    });
+  };
 
-  const city = await getMapCenterCity()
+  const city = await getMapCenterCity();
   if (typeof window.AMap.AutoComplete === 'function') {
-    run(city)
-  } else {
-    window.AMap.plugin('AMap.AutoComplete', () => run(city))
+    run(city);
+  }
+  else {
+    window.AMap.plugin('AMap.AutoComplete', () => run(city));
   }
 }
 
 // 关闭提示栏（供地图点击等外部事件调用）
-const closeSuggestions = () => {
-  showSuggestions.value = false
+function closeSuggestions() {
+  showSuggestions.value = false;
 }
 
 // 监听输入框内容变化，触发防抖搜索
 watch(placeSearchQuery, (newVal) => {
-  handleSearchInput(newVal)
-})
+  handleSearchInput(newVal);
+});
 
 // 加载高德地图API
-const loadAMapApi = () => {
+function loadAMapApi() {
   return new Promise<void>((resolve, reject) => {
     try {
       if (window.AMap) {
         resolve();
         return;
       }
-  
+
       // 检查是否配置了API密钥
       const apiKey = import.meta.env.VITE_AMAP_API_KEY;
       if (!apiKey || apiKey === 'YOUR_API_KEY_HERE') {
@@ -821,23 +723,24 @@ const loadAMapApi = () => {
       if (securityCode) {
         (window as any)._AMapSecurityConfig = { securityJsCode: securityCode };
       }
-      
+
       // 使用高德地图官方的JS API Loader
       AMapLoader.load({
         key: apiKey, // 申请好的Web端开发者Key
         version: '2.0', // 指定要加载的JSAPI的版本
         plugins: ['AMap.Scale', 'AMap.HawkEye', 'AMap.Geocoder', 'AMap.AutoComplete'], // 插件列表
       })
-      .then((AMap) => {
+        .then((AMap) => {
         // 将AMap对象挂载到window对象上，以便其他地方可以访问
-        window.AMap = AMap;
-        resolve();
-      })
-      .catch((error) => {
-        console.error('高德地图API加载失败:', error);
-        reject(new Error('高德地图API加载失败，请检查网络连接或API密钥是否有效'));
-      });
-    } catch (error) {
+          window.AMap = AMap;
+          resolve();
+        })
+        .catch((error) => {
+          console.error('高德地图API加载失败:', error);
+          reject(new Error('高德地图API加载失败，请检查网络连接或API密钥是否有效'));
+        });
+    }
+    catch (error) {
       console.error('Error loading AMap API:', error);
       reject(error);
     }
@@ -846,24 +749,148 @@ const loadAMapApi = () => {
 
 onMounted(async () => {
   try {
-    await loadAMapApi()
-    initMap()
-  } catch (error) {
-    console.error('地图初始化失败:', error)
+    await loadAMapApi();
+    initMap();
   }
-})
+  catch (error) {
+    console.error('地图初始化失败:', error);
+  }
+});
 
 onUnmounted(() => {
   // 清理防抖定时器，避免组件卸载后触发状态更新
   if (searchDebounceTimer) {
-    clearTimeout(searchDebounceTimer)
-    searchDebounceTimer = null
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = null;
   }
   if (mapInstance) {
-    mapInstance.destroy()
+    mapInstance.destroy();
   }
-})
+});
 </script>
+
+<template>
+  <div class="geolocation-marker-container">
+    <div id="geolocation-map" ref="mapContainerRef" class="map-container">
+      <!-- 地图控件覆盖层（搜索框 + 坐标输入统一在同一面板内） -->
+      <div class="map-controls-overlay">
+        <!-- 地点搜索框：与坐标输入框使用相同的 c-input-text + c-button 组件模式 -->
+        <div ref="placeSearchGroupRef" class="place-search-group">
+          <div class="search-input-row">
+            <CInputText
+              v-model:value="placeSearchQuery"
+              :placeholder="t('tools.geolocation-marker.placeSearchPlaceholder')"
+              class="place-search-input"
+              autocomplete="off"
+              raw-text
+              clearable
+              @keydown="handleSearchKeydown"
+            />
+            <CButton type="primary" size="small" @click="searchAndLocate">
+              {{ t('tools.geolocation-marker.searchButton') }}
+            </CButton>
+          </div>
+
+          <!-- 地点提示下拉框 -->
+          <div v-if="showSuggestions" class="suggestions-dropdown">
+            <div v-if="isSearching" class="search-status-tip">
+              {{ t('tools.geolocation-marker.searching') }}
+            </div>
+            <template v-else-if="filteredSuggestions.length > 0">
+              <div
+                v-for="(suggestion, index) in filteredSuggestions"
+                :key="suggestion.uid || index"
+                class="suggestion-item"
+                :class="{ 'suggestion-active': index === activeSuggestionIndex }"
+                @click="selectSuggestion(suggestion)"
+                @mouseenter="activeSuggestionIndex = index"
+              >
+                <div class="suggestion-name" v-html="highlightKeyword(suggestion.name)" />
+                <div v-if="suggestion.district" class="suggestion-district">
+                  {{ suggestion.district }}
+                </div>
+              </div>
+            </template>
+            <div v-else-if="showNoResults" class="search-status-tip">
+              {{ t('tools.geolocation-marker.noResults') }}
+            </div>
+          </div>
+
+          <div v-if="searchError" class="search-error-tip">
+            {{ searchError }}
+          </div>
+        </div>
+
+        <div class="coordinates-input-group">
+          <CInputText
+            v-model:value="coordinatesInput"
+            :placeholder="t('tools.geolocation-marker.coordinatesPlaceholder')"
+            class="coordinate-input"
+            @keydown.enter="parseAndLocateOnMap"
+          />
+          <div class="coordinate-system-buttons">
+            <CButton
+              :type="coordinateSystem === 'WGS84' ? 'primary' : 'default'"
+              size="small"
+              @click="setCoordinateSystem('WGS84')"
+            >
+              {{ t('tools.geolocation-marker.wgs84Label') }}
+            </CButton>
+            <CButton
+              :type="coordinateSystem === 'GCJ02' ? 'primary' : 'default'"
+              size="small"
+              @click="setCoordinateSystem('GCJ02')"
+            >
+              {{ t('tools.geolocation-marker.gcj02Label') }}
+            </CButton>
+            <CButton
+              :type="coordinateSystem === 'BD09' ? 'primary' : 'default'"
+              size="small"
+              @click="setCoordinateSystem('BD09')"
+            >
+              {{ t('tools.geolocation-marker.bd09Label') }}
+            </CButton>
+          </div>
+          <CButton type="primary" size="small" @click="parseAndLocateOnMap">
+            {{ t('tools.geolocation-marker.locateButton') }}
+          </CButton>
+        </div>
+
+        <!-- 点击坐标结果显示区域 -->
+        <div v-if="clickedCoordinates" class="clicked-coordinates-result">
+          <h4>{{ t('tools.geolocation-marker.clickResultTitle') }}</h4>
+          <div class="coordinate-item">
+            <span class="coordinate-label">WGS84:</span>
+            <div class="coordinate-value-with-button">
+              <span class="coordinate-value">{{ clickedCoordinates.WGS84.lng.toFixed(6) }},{{ clickedCoordinates.WGS84.lat.toFixed(6) }}</span>
+              <CButton size="small" class="copy-btn" @click="copyCoordinate('WGS84')">
+                {{ t('tools.geolocation-marker.copyButton') }}
+              </CButton>
+            </div>
+          </div>
+          <div class="coordinate-item">
+            <span class="coordinate-label">GCJ02:</span>
+            <div class="coordinate-value-with-button">
+              <span class="coordinate-value">{{ clickedCoordinates.GCJ02.lng.toFixed(6) }},{{ clickedCoordinates.GCJ02.lat.toFixed(6) }}</span>
+              <CButton size="small" class="copy-btn" @click="copyCoordinate('GCJ02')">
+                {{ t('tools.geolocation-marker.copyButton') }}
+              </CButton>
+            </div>
+          </div>
+          <div class="coordinate-item">
+            <span class="coordinate-label">BD09:</span>
+            <div class="coordinate-value-with-button">
+              <span class="coordinate-value">{{ clickedCoordinates.BD09.lng.toFixed(6) }},{{ clickedCoordinates.BD09.lat.toFixed(6) }}</span>
+              <CButton size="small" class="copy-btn" @click="copyCoordinate('BD09')">
+                {{ t('tools.geolocation-marker.copyButton') }}
+              </CButton>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
 
 <style scoped>
 .geolocation-marker-container {
@@ -1022,11 +1049,11 @@ onUnmounted(() => {
     top: 10px;
     min-width: auto;
   }
-  
+
   .coordinate-system-buttons {
     flex-wrap: wrap;
   }
-  
+
   .coordinate-system-buttons .c-button {
     flex: 0 0 calc(33% - 3px);
   }

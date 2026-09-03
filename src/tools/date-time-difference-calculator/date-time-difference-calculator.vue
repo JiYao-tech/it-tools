@@ -14,9 +14,9 @@ watch(targetDate, () => {
   referenceNow.value = new Date();
 });
 
-const getEffectiveDate = (): Date => {
+function getEffectiveDate(): Date {
   return targetDate.value != null ? new Date(targetDate.value) : new Date();
-};
+}
 
 const diffMs = computed(() => Math.abs(getEffectiveDate().getTime() - now.value.getTime()));
 
@@ -88,10 +88,12 @@ const formattedNow = computed(() => format(now.value, 'yyyy-MM-dd HH:mm:ss'));
 const formattedTarget = computed(() => format(getEffectiveDate(), 'yyyy-MM-dd HH:mm:ss'));
 
 const directionText = computed(() => {
-  if (isNow.value)
+  if (isNow.value) {
     return t('tools.date-time-difference-calculator.now');
-  if (getEffectiveDate().getTime() > referenceNow.value.getTime())
+  }
+  if (getEffectiveDate().getTime() > referenceNow.value.getTime()) {
     return t('tools.date-time-difference-calculator.future');
+  }
   return t('tools.date-time-difference-calculator.past');
 });
 
@@ -144,7 +146,7 @@ function resetToNow() {
   <div>
     <c-card>
       <div flex flex-col gap-4>
-        <div flex items-center justify-between flex-wrap gap-2>
+        <div flex flex-wrap items-center justify-between gap-2>
           <div>
             <span text-muted>{{ t('tools.date-time-difference-calculator.currentTime') }}:</span>
             <span ml-2 font-mono>{{ formattedNow }}</span>
@@ -221,7 +223,7 @@ function resetToNow() {
               {{ dateDiff.days }}
               <span text-xl font-normal>{{ t('tools.date-time-difference-calculator.units.days') }}</span>
             </div>
-            <div text-lg op-70 mt-1>
+            <div mt-1 text-lg op-70>
               {{ dateDiff.hours }}
               <span font-normal>{{ t('tools.date-time-difference-calculator.units.hours') }}</span>
               {{ dateDiff.minutes }}
@@ -234,26 +236,42 @@ function resetToNow() {
 
         <n-divider style="width: 100%" />
 
-        <div grid grid-cols-2 md:grid-cols-4 gap-4 w-full>
-          <div text-center p-3 rounded bg-gray-5 dark:bg-gray-800>
-            <div text-sm op-70>{{ t('tools.date-time-difference-calculator.summary.totalDays') }}</div>
-            <div text-xl font-bold>{{ dateDiff.totalDays.toLocaleString() }}</div>
+        <div grid grid-cols-2 w-full gap-4 md:grid-cols-4>
+          <div rounded bg-gray-5 p-3 text-center dark:bg-gray-800>
+            <div text-sm op-70>
+              {{ t('tools.date-time-difference-calculator.summary.totalDays') }}
+            </div>
+            <div text-xl font-bold>
+              {{ dateDiff.totalDays.toLocaleString() }}
+            </div>
           </div>
-          <div text-center p-3 rounded bg-gray-5 dark:bg-gray-800>
-            <div text-sm op-70>{{ t('tools.date-time-difference-calculator.summary.totalWeeks') }}</div>
-            <div text-xl font-bold>{{ dateDiff.totalWeeks.toLocaleString() }}</div>
+          <div rounded bg-gray-5 p-3 text-center dark:bg-gray-800>
+            <div text-sm op-70>
+              {{ t('tools.date-time-difference-calculator.summary.totalWeeks') }}
+            </div>
+            <div text-xl font-bold>
+              {{ dateDiff.totalWeeks.toLocaleString() }}
+            </div>
           </div>
-          <div text-center p-3 rounded bg-gray-5 dark:bg-gray-800>
-            <div text-sm op-70>{{ t('tools.date-time-difference-calculator.summary.totalHours') }}</div>
-            <div text-xl font-bold>{{ dateDiff.totalHours.toLocaleString() }}</div>
+          <div rounded bg-gray-5 p-3 text-center dark:bg-gray-800>
+            <div text-sm op-70>
+              {{ t('tools.date-time-difference-calculator.summary.totalHours') }}
+            </div>
+            <div text-xl font-bold>
+              {{ dateDiff.totalHours.toLocaleString() }}
+            </div>
           </div>
-          <div text-center p-3 rounded bg-gray-5 dark:bg-gray-800>
-            <div text-sm op-70>{{ t('tools.date-time-difference-calculator.summary.totalMinutes') }}</div>
-            <div text-xl font-bold>{{ dateDiff.totalMinutes.toLocaleString() }}</div>
+          <div rounded bg-gray-5 p-3 text-center dark:bg-gray-800>
+            <div text-sm op-70>
+              {{ t('tools.date-time-difference-calculator.summary.totalMinutes') }}
+            </div>
+            <div text-xl font-bold>
+              {{ dateDiff.totalMinutes.toLocaleString() }}
+            </div>
           </div>
         </div>
 
-        <div text-center mt-2 op-70 text-sm>
+        <div mt-2 text-center text-sm op-70>
           <div>{{ t('tools.date-time-difference-calculator.from') }}: {{ formattedNow }}</div>
           <div>{{ t('tools.date-time-difference-calculator.to') }}: {{ formattedTarget }}</div>
         </div>
