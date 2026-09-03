@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>IT Tools</title>
+    <script>
+      (function () {
+        sessionStorage.setItem('gh-pages-redirect', location.href);
+        var root = location.pathname.split('/').slice(0, 2).join('/') + '/';
+        location.replace(root);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
