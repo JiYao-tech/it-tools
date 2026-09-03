@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { MessageType, composerize } from 'composerize-ts';
+import { parse, stringify } from 'yaml';
 import { withDefaultOnError } from '@/utils/defaults';
 import { useDownloadFileFromBase64 } from '@/composable/downloadBase64';
 import { textToBase64 } from '@/utils/base64';
@@ -13,7 +14,13 @@ const dockerRun = ref(
 const conversionResult = computed(() =>
   withDefaultOnError(() => composerize(dockerRun.value.trim()), { yaml: '', messages: [] }),
 );
-const dockerCompose = computed(() => conversionResult.value.yaml);
+const dockerCompose = computed(() => {
+  const rawYaml = conversionResult.value.yaml;
+  if (!rawYaml) {
+    return '';
+  }
+  return withDefaultOnError(() => stringify(parse(rawYaml), { lineWidth: 0 }), rawYaml);
+});
 const notImplemented = computed(() =>
   conversionResult.value.messages.filter(msg => msg.type === MessageType.notImplemented).map(msg => msg.value),
 );

@@ -32,6 +32,8 @@ jobs:
         run: pnpm build
         env:
           BASE_URL: /${{ github.event.repository.name }}/
+          VITE_AMAP_API_KEY: ${{ secrets.VITE_AMAP_API_KEY }}
+          VITE_AMAP_SECURITY_CODE: ${{ secrets.VITE_AMAP_SECURITY_CODE }}
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
