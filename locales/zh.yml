@@ -1585,6 +1585,13 @@ tools:
     gcj02Label: GCJ02
     bd09Label: BD09
     locateButton: 定位
+    placeSearchPlaceholder: 搜索位置、公交站、地铁站
+    searchButton: 搜索
+    searching: 搜索中...
+    noResults: 未找到相关地点
+    searchError: 搜索失败，请稍后重试
+    placeNotFound: 未找到该地点的位置信息
+    placeSearchRequired: 请输入地点名称
   
   # Missing translation keys added to resolve console warnings
   excel-geolocation-marker:

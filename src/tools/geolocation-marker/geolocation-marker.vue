@@ -79,6 +79,15 @@ const { copy: copyBD09 } = useCopy({
 
 let mapInstance: any = null;
 let markerInstance: any = null;
+let clickMarker: any = null; // 地图点击产生的标记
+
+// 蓝色 pin 标记的 SVG 图标内容（与 excel-geolocation-marker 工具保持一致）
+const BLUE_PIN_SVG = `<div style="width:28px;height:40px;display:flex;align-items:flex-end;justify-content:center;">
+  <svg width="28" height="40" viewBox="0 0 28 40" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
+    <path d="M14 0C6.27 0 0 6.27 0 14c0 9.5 14 26 14 26s14-16.5 14-26C28 6.27 21.73 0 14 0z" fill="#409eff" stroke="#fff" stroke-width="2"/>
+    <circle cx="14" cy="14" r="5" fill="#fff"/>
+  </svg>
+</div>`;
 
 // 通用复制坐标函数
 function copyCoordinate(coordinateType: 'WGS84' | 'GCJ02' | 'BD09') {
@@ -263,9 +272,6 @@ function initMap() {
     mapInstance.addControl(hawkEye);
   });
 
-  // 用于存储点击位置的标记
-  let clickMarker: any = null;
-
   // 添加地图点击事件监听器
   mapInstance.on('click', (event: any) => {
     // 点击地图空白区域时关闭地点提示栏
@@ -285,19 +291,23 @@ function initMap() {
       BD09: { lng: bd09Coords[0], lat: bd09Coords[1] },
     };
 
+    // 互斥逻辑：点击地图时移除搜索/定位产生的标记，确保地图上只保留一个标记
+    if (markerInstance) {
+      mapInstance.remove(markerInstance);
+      markerInstance = null;
+    }
+
     // 移除之前创建的点击标记（如果存在）
     if (clickMarker) {
       mapInstance.remove(clickMarker);
     }
 
-    // 在点击位置添加持久标记
+    // 在点击位置添加蓝色 pin 标记
     clickMarker = new window.AMap.Marker({
       position: [gcj02Lng, gcj02Lat],
+      content: BLUE_PIN_SVG,
+      anchor: 'bottom-center',
       title: `点击位置: ${gcj02Lng.toFixed(6)}, ${gcj02Lat.toFixed(6)}`,
-      label: {
-        content: '点击点',
-        offset: new window.AMap.Pixel(0, 0),
-      },
     });
 
     // 添加标记到地图
@@ -351,6 +361,12 @@ function parseAndLocateOnMap() {
   const targetLng = targetCoords[0];
   const targetLat = targetCoords[1];
 
+  // 互斥逻辑：输入坐标定位时移除点击产生的标记，确保地图上只保留一个标记
+  if (clickMarker) {
+    mapInstance.remove(clickMarker);
+    clickMarker = null;
+  }
+
   // 移除之前的标记
   if (markerInstance) {
     mapInstance.remove(markerInstance);
@@ -359,14 +375,12 @@ function parseAndLocateOnMap() {
   // 设置地图中心点和缩放级别（约500米范围）
   mapInstance.setZoomAndCenter(16, [targetLng, targetLat]);
 
-  // 创建标记
+  // 创建蓝色 pin 标记
   markerInstance = new window.AMap.Marker({
     position: [targetLng, targetLat],
+    content: BLUE_PIN_SVG,
+    anchor: 'bottom-center',
     title: `${targetLng}, ${targetLat}`,
-    label: {
-      content: '定位点',
-      offset: new window.AMap.Pixel(0, 0),
-    },
   });
 
   // 添加标记到地图
@@ -606,6 +620,12 @@ function locateOnMapSmoothly(lng: number, lat: number, label?: string) {
     return;
   }
 
+  // 互斥逻辑：选择搜索结果时移除点击产生的标记，确保地图上只保留一个标记
+  if (clickMarker) {
+    mapInstance.remove(clickMarker);
+    clickMarker = null;
+  }
+
   // 移除之前创建的定位标记
   if (markerInstance) {
     mapInstance.remove(markerInstance);
@@ -617,13 +637,20 @@ function locateOnMapSmoothly(lng: number, lat: number, label?: string) {
 
   markerInstance = new window.AMap.Marker({
     position: [lng, lat],
+    content: BLUE_PIN_SVG,
+    anchor: 'bottom-center',
     title: label || `${lng.toFixed(6)}, ${lat.toFixed(6)}`,
-    label: {
-      content: label || '定位点',
-      offset: new window.AMap.Pixel(0, 0),
-    },
   });
   mapInstance.add(markerInstance);
+
+  // 将搜索结果坐标（GCJ02）转换为三坐标系并输出到坐标结果面板
+  const wgs84Coords = convertCoordinate(lng, lat, 'GCJ02', 'WGS84');
+  const bd09Coords = convertCoordinate(lng, lat, 'GCJ02', 'BD09');
+  clickedCoordinates.value = {
+    WGS84: { lng: wgs84Coords[0], lat: wgs84Coords[1] },
+    GCJ02: { lng, lat },
+    BD09: { lng: bd09Coords[0], lat: bd09Coords[1] },
+  };
 }
 
 // 直接输入完整地点名称并确认搜索

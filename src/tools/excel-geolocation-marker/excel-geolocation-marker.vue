@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import * as XLSX from 'xlsx';
 import AMapLoader from '@amap/amap-jsapi-loader';
 import { NCheckbox } from 'naive-ui';
+import { useCopy } from '@/composable/copy';
 import CCard from '@/ui/c-card/c-card.vue';
 import CButton from '@/ui/c-button/c-button.vue';
 import CInputText from '@/ui/c-input-text/c-input-text.vue';
@@ -32,12 +33,25 @@ const isLoading = ref(false);
 const errorMessage = ref('');
 const successMessage = ref('');
 
+// ============ 地点搜索与定位功能 ============
+const placeSearchQuery = ref('');
+const suggestions = ref<any[]>([]);
+const showSuggestions = ref(false);
+const activeSuggestionIndex = ref(-1);
+const showNoResults = ref(false);
+const searchError = ref('');
+const isSearching = ref(false);
+let searchDebounceTimer: ReturnType<typeof setTimeout> | null = null;
+let searchMarker: any = null; // 搜索产生的定位标记
+const MAX_SUGGESTIONS = 10;
+const filteredSuggestions = computed(() => suggestions.value.slice(0, MAX_SUGGESTIONS));
+
 // 地图定位与点击交互相关状态
 const isLocating = ref(false); // 设备定位加载状态
 const locatingMessage = ref(''); // 定位状态提示文本
 const clickMarker = ref<any>(null); // 地图点击产生的标记
-const clickCoords = ref<{ lat: number; lng: number } | null>(null); // 点击位置坐标
-const copySuccess = ref(false); // 复制成功反馈
+// 点击位置坐标（三坐标系，与 geolocation-marker 工具保持一致）
+const clickedCoordinates = ref<{ WGS84: { lng: number; lat: number }; GCJ02: { lng: number; lat: number }; BD09: { lng: number; lat: number } } | null>(null);
 
 // 配置选项
 const locationColumn = ref('1'); // 默认第1列
@@ -76,6 +90,58 @@ const paginatedData = computed(() => {
 });
 
 const totalPages = computed(() => Math.ceil(parsedData.value.length / pageSize));
+
+// 点击坐标三坐标系字符串（用于复制）
+const wgs84CoordinateString = computed(() => {
+  if (!clickedCoordinates.value) {
+    return '';
+  }
+  const c = clickedCoordinates.value.WGS84;
+  return `${c.lng.toFixed(6)},${c.lat.toFixed(6)}`;
+});
+
+const gcj02CoordinateString = computed(() => {
+  if (!clickedCoordinates.value) {
+    return '';
+  }
+  const c = clickedCoordinates.value.GCJ02;
+  return `${c.lng.toFixed(6)},${c.lat.toFixed(6)}`;
+});
+
+const bd09CoordinateString = computed(() => {
+  if (!clickedCoordinates.value) {
+    return '';
+  }
+  const c = clickedCoordinates.value.BD09;
+  return `${c.lng.toFixed(6)},${c.lat.toFixed(6)}`;
+});
+
+const { copy: copyWGS84, isJustCopied: isWGS84Copied } = useCopy({
+  source: wgs84CoordinateString,
+  text: 'WGS84 坐标已复制',
+});
+const { copy: copyGCJ02, isJustCopied: isGCJ02Copied } = useCopy({
+  source: gcj02CoordinateString,
+  text: 'GCJ02 坐标已复制',
+});
+const { copy: copyBD09, isJustCopied: isBD09Copied } = useCopy({
+  source: bd09CoordinateString,
+  text: 'BD09 坐标已复制',
+});
+
+function copyCoordinate(type: 'WGS84' | 'GCJ02' | 'BD09') {
+  switch (type) {
+    case 'WGS84':
+      copyWGS84();
+      break;
+    case 'GCJ02':
+      copyGCJ02();
+      break;
+    case 'BD09':
+      copyBD09();
+      break;
+  }
+}
 
 // 方法
 function triggerFileSelect() {
@@ -537,26 +603,43 @@ function hasError(row: any[]) {
          || lat < -90 || lat > 90;
 }
 
-// 红色 pin 标记的 SVG 图标内容
-const RED_PIN_SVG = `<div style="width:28px;height:40px;display:flex;align-items:flex-end;justify-content:center;">
+// 蓝色 pin 标记的 SVG 图标内容（与 geolocation-marker 工具保持一致）
+const BLUE_PIN_SVG = `<div style="width:28px;height:40px;display:flex;align-items:flex-end;justify-content:center;">
   <svg width="28" height="40" viewBox="0 0 28 40" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
-    <path d="M14 0C6.27 0 0 6.27 0 14c0 9.5 14 26 14 26s14-16.5 14-26C28 6.27 21.73 0 14 0z" fill="#FF3B30" stroke="#fff" stroke-width="2"/>
+    <path d="M14 0C6.27 0 0 6.27 0 14c0 9.5 14 26 14 26s14-16.5 14-26C28 6.27 21.73 0 14 0z" fill="#409eff" stroke="#fff" stroke-width="2"/>
     <circle cx="14" cy="14" r="5" fill="#fff"/>
   </svg>
 </div>`;
 
-// 处理地图点击事件：在点击位置生成红色 pin 标记并显示坐标
+// 处理地图点击事件：在点击位置生成蓝色 pin 标记并显示坐标
 function handleMapClick(e: any) {
   if (!mapInstance || !window.AMap) {
     return;
   }
 
-  // 获取点击位置的经纬度（高德地图使用 GCJ02 坐标系）
-  const lng = e.lnglat.getLng();
-  const lat = e.lnglat.getLat();
+  // 点击地图空白区域时关闭搜索提示栏
+  closeSuggestions();
 
-  // 更新点击坐标信息
-  clickCoords.value = { lat, lng };
+  // 获取点击位置的经纬度（高德地图使用 GCJ02 坐标系）
+  const gcj02Lng = e.lnglat.getLng();
+  const gcj02Lat = e.lnglat.getLat();
+
+  // 将 GCJ02 转换为 WGS84 和 BD09，统一展示三坐标系（与 geolocation-marker 工具保持一致）
+  const wgs84Coords = convertCoordinate(gcj02Lng, gcj02Lat, 'GCJ02', 'WGS84');
+  const bd09Coords = convertCoordinate(gcj02Lng, gcj02Lat, 'GCJ02', 'BD09');
+
+  // 存储点击的坐标结果
+  clickedCoordinates.value = {
+    WGS84: { lng: wgs84Coords[0], lat: wgs84Coords[1] },
+    GCJ02: { lng: gcj02Lng, lat: gcj02Lat },
+    BD09: { lng: bd09Coords[0], lat: bd09Coords[1] },
+  };
+
+  // 互斥逻辑：点击地图时移除搜索产生的标记，确保地图上只保留一个标记
+  if (searchMarker) {
+    mapInstance.remove(searchMarker);
+    searchMarker = null;
+  }
 
   // 移除之前的点击标记（多次点击时更新标记位置）
   if (clickMarker.value) {
@@ -564,62 +647,17 @@ function handleMapClick(e: any) {
     clickMarker.value = null;
   }
 
-  // 创建红色 pin 标记，使用 anchor 使针尖底部中心精准对准点击位置
+  // 创建蓝色 pin 标记，使用 anchor 使针尖底部中心精准对准点击位置
   // 注意：anchor 与 offset 不能同时使用，否则会产生双重偏移
   const marker = new window.AMap.Marker({
-    position: [lng, lat],
-    content: RED_PIN_SVG,
+    position: [gcj02Lng, gcj02Lat],
+    content: BLUE_PIN_SVG,
     anchor: 'bottom-center',
   });
 
   // 添加标记到地图
   mapInstance.add(marker);
   clickMarker.value = marker;
-}
-
-// 复制经纬度坐标到剪贴板（纬度 经度，单个空格间隔）
-async function copyCoordinates() {
-  if (!clickCoords.value) {
-    return;
-  }
-
-  // 格式：纬度 经度（单个空格间隔）
-  const text = `${clickCoords.value.lat} ${clickCoords.value.lng}`;
-
-  try {
-    // 优先使用现代 Clipboard API
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(text);
-    }
-    else {
-      // 兼容旧浏览器或不安全上下文
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      textarea.style.pointerEvents = 'none';
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-    }
-
-    // 显示复制成功反馈
-    copySuccess.value = true;
-    // 2 秒后恢复按钮状态
-    setTimeout(() => {
-      copySuccess.value = false;
-    }, 2000);
-  }
-  catch (error) {
-    console.error('复制坐标失败:', error);
-    errorMessage.value = '复制坐标失败，请手动复制';
-    setTimeout(() => {
-      if (errorMessage.value === '复制坐标失败，请手动复制') {
-        errorMessage.value = '';
-      }
-    }, 3000);
-  }
 }
 
 // 清除点击标记
@@ -629,13 +667,337 @@ function clearClickMarker() {
       mapInstance.remove(clickMarker.value);
     }
     clickMarker.value = null;
-    clickCoords.value = null;
-    copySuccess.value = false;
+    clickedCoordinates.value = null;
   }
   catch (error) {
     console.error('Error clearing click marker:', error);
   }
 }
+
+// ============ 地点搜索与定位功能 ============
+
+// 关键词高亮（避免 XSS，仅对文本节点进行转义后高亮）
+function escapeHtml(str: string) {
+  if (!str) {
+    return '';
+  }
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function highlightKeyword(name: string) {
+  const safeName = escapeHtml(name);
+  const keyword = placeSearchQuery.value.trim();
+  if (!keyword) {
+    return safeName;
+  }
+  const safeKeyword = escapeHtml(keyword);
+  const escaped = safeKeyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const reg = new RegExp(`(${escaped})`, 'gi');
+  return safeName.replace(reg, '<em class="suggestion-highlight">$1</em>');
+}
+
+// 防抖搜索：监听输入变化，300ms 内仅触发一次请求
+function handleSearchInput(newQuery: string) {
+  if (searchDebounceTimer) {
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = null;
+  }
+  activeSuggestionIndex.value = -1;
+  searchError.value = '';
+
+  const query = newQuery.trim();
+  if (!query) {
+    suggestions.value = [];
+    showSuggestions.value = false;
+    showNoResults.value = false;
+    isSearching.value = false;
+    return;
+  }
+
+  showSuggestions.value = true;
+  showNoResults.value = false;
+  isSearching.value = true;
+
+  searchDebounceTimer = setTimeout(() => {
+    performSearch(query);
+  }, 300);
+}
+
+// 获取地图当前中心点所在的城市（用于 AutoComplete 城市优先级排序，对齐高德首页行为）
+function getMapCenterCity(): Promise<string> {
+  return new Promise((resolve) => {
+    if (!window.AMap || !mapInstance || typeof mapInstance.getCenter !== 'function') {
+      resolve('');
+      return;
+    }
+    const geocoder = new window.AMap.Geocoder();
+    const center = mapInstance.getCenter();
+    geocoder.getAddress(center, (status: string, result: any) => {
+      if (status === 'complete' && result && result.regeocode && result.regeocode.addressComponent) {
+        const comp = result.regeocode.addressComponent;
+        const city = comp.city || comp.province || '';
+        resolve(city.replace(/[省市自治区特别行政区]$/, '') || '');
+      }
+      else {
+        resolve('');
+      }
+    });
+  });
+}
+
+// 创建 AutoComplete 实例：用地图中心所在城市做优先级（不硬限制）
+function createAutoComplete(city: string) {
+  if (!window.AMap) {
+    return null;
+  }
+  return new window.AMap.AutoComplete({
+    city: city || '',
+    datatype: 'all',
+    citylimit: false,
+  });
+}
+
+// 将 AutoComplete tips 统一映射为提示项结构
+function normalizeTips(tips: any[]) {
+  return tips
+    .filter((tip: any) => tip && tip.location && (tip.location.lng || tip.location.getLng?.()))
+    .map((tip: any, idx: number) => ({
+      ...tip,
+      lng: tip.location.lng ?? tip.location.getLng?.(),
+      lat: tip.location.lat ?? tip.location.getLat?.(),
+      uid: tip.uid || `${tip.name}-${idx}`,
+      district: tip.district || tip.address || [tip.province, tip.city, tip.adcode].filter(Boolean).join(''),
+    }));
+}
+
+// 执行搜索：以地图中心点所在城市为优先级搜索，无结果时全国兜底
+async function performSearch(query: string) {
+  if (!window.AMap) {
+    isSearching.value = false;
+    searchError.value = t('tools.excelGeolocationMarker.searchError');
+    return;
+  }
+
+  const run = (city: string) => {
+    const instance = createAutoComplete(city);
+    if (!instance) {
+      isSearching.value = false;
+      searchError.value = t('tools.excelGeolocationMarker.searchError');
+      return;
+    }
+    isSearching.value = true;
+    instance.search(query, (status: string, result: any) => {
+      isSearching.value = false;
+      if (status === 'complete' && result && result.tips) {
+        const validTips = normalizeTips(result.tips);
+        if (validTips.length > 0) {
+          suggestions.value = validTips;
+          showSuggestions.value = true;
+          showNoResults.value = false;
+          activeSuggestionIndex.value = -1;
+          return;
+        }
+      }
+      // 城市级无结果 → 全国兜底
+      if (city) {
+        run('');
+        return;
+      }
+      suggestions.value = [];
+      showSuggestions.value = true;
+      showNoResults.value = true;
+    });
+  };
+
+  const city = await getMapCenterCity();
+  if (typeof window.AMap.AutoComplete === 'function') {
+    run(city);
+  }
+  else {
+    window.AMap.plugin('AMap.AutoComplete', () => run(city));
+  }
+}
+
+// 键盘事件：上下键选择、回车确认、ESC 关闭
+function handleSearchKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    showSuggestions.value = false;
+    return;
+  }
+
+  const hasItems = showSuggestions.value && filteredSuggestions.value.length > 0;
+
+  if (event.key === 'ArrowDown') {
+    if (!hasItems) {
+      return;
+    }
+    event.preventDefault();
+    activeSuggestionIndex.value
+      = (activeSuggestionIndex.value + 1) % filteredSuggestions.value.length;
+    return;
+  }
+
+  if (event.key === 'ArrowUp') {
+    if (!hasItems) {
+      return;
+    }
+    event.preventDefault();
+    activeSuggestionIndex.value
+      = activeSuggestionIndex.value <= 0
+        ? filteredSuggestions.value.length - 1
+        : activeSuggestionIndex.value - 1;
+    return;
+  }
+
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    if (activeSuggestionIndex.value >= 0 && hasItems) {
+      selectSuggestion(filteredSuggestions.value[activeSuggestionIndex.value]);
+    }
+    else {
+      searchAndLocate();
+    }
+  }
+}
+
+// 选中提示项：填充输入框并平滑跳转
+function selectSuggestion(suggestion: any) {
+  if (!suggestion) {
+    return;
+  }
+  const lng = suggestion.lng ?? suggestion.location?.lng;
+  const lat = suggestion.lat ?? suggestion.location?.lat;
+  placeSearchQuery.value = suggestion.name || placeSearchQuery.value;
+  showSuggestions.value = false;
+  showNoResults.value = false;
+  activeSuggestionIndex.value = -1;
+  searchError.value = '';
+
+  if (lng && lat) {
+    locateOnMapSmoothly(Number(lng), Number(lat), suggestion.name);
+  }
+  else {
+    searchError.value = t('tools.excelGeolocationMarker.placeNotFound');
+  }
+}
+
+// 平滑跳转地图到指定 GCJ02 经纬度并添加标记
+function locateOnMapSmoothly(lng: number, lat: number, label?: string) {
+  if (!mapInstance || !window.AMap) {
+    return;
+  }
+
+  // 互斥逻辑：选择搜索结果时移除点击产生的标记，确保地图上只保留一个标记
+  if (clickMarker.value) {
+    mapInstance.remove(clickMarker.value);
+    clickMarker.value = null;
+  }
+
+  // 移除之前创建的搜索定位标记
+  if (searchMarker) {
+    mapInstance.remove(searchMarker);
+    searchMarker = null;
+  }
+
+  // 平滑过渡：immediately=false 启用动画，duration 控制时长（毫秒）
+  mapInstance.setZoomAndCenter(16, [lng, lat], false, 500);
+
+  searchMarker = new window.AMap.Marker({
+    position: [lng, lat],
+    content: BLUE_PIN_SVG,
+    anchor: 'bottom-center',
+    title: label || `${lng.toFixed(6)}, ${lat.toFixed(6)}`,
+  });
+  mapInstance.add(searchMarker);
+
+  // 将搜索结果坐标（GCJ02）转换为三坐标系并输出到坐标结果面板
+  const wgs84Coords = convertCoordinate(lng, lat, 'GCJ02', 'WGS84');
+  const bd09Coords = convertCoordinate(lng, lat, 'GCJ02', 'BD09');
+  clickedCoordinates.value = {
+    WGS84: { lng: wgs84Coords[0], lat: wgs84Coords[1] },
+    GCJ02: { lng, lat },
+    BD09: { lng: bd09Coords[0], lat: bd09Coords[1] },
+  };
+}
+
+// 直接输入完整地点名称并确认搜索
+async function searchAndLocate() {
+  const query = placeSearchQuery.value.trim();
+  if (!query) {
+    searchError.value = t('tools.excelGeolocationMarker.placeSearchRequired');
+    showSuggestions.value = false;
+    return;
+  }
+  searchError.value = '';
+
+  // 若提示栏已有结果，直接使用第一个有效提示项
+  if (suggestions.value.length > 0) {
+    selectSuggestion(suggestions.value[0]);
+    return;
+  }
+
+  if (!window.AMap) {
+    searchError.value = t('tools.excelGeolocationMarker.searchError');
+    return;
+  }
+
+  const run = (city: string) => {
+    const instance = createAutoComplete(city);
+    if (!instance) {
+      isSearching.value = false;
+      searchError.value = t('tools.excelGeolocationMarker.searchError');
+      return;
+    }
+    isSearching.value = true;
+    showSuggestions.value = true;
+    showNoResults.value = false;
+    instance.search(query, (status: string, result: any) => {
+      isSearching.value = false;
+      if (status === 'complete' && result && result.tips) {
+        const validTips = normalizeTips(result.tips);
+        const validTip = validTips[0];
+        if (validTip) {
+          placeSearchQuery.value = validTip.name || query;
+          showSuggestions.value = false;
+          showNoResults.value = false;
+          locateOnMapSmoothly(Number(validTip.lng), Number(validTip.lat), validTip.name);
+          return;
+        }
+      }
+      if (city) {
+        run('');
+        return;
+      }
+      suggestions.value = [];
+      showSuggestions.value = true;
+      showNoResults.value = true;
+    });
+  };
+
+  const city = await getMapCenterCity();
+  if (typeof window.AMap.AutoComplete === 'function') {
+    run(city);
+  }
+  else {
+    window.AMap.plugin('AMap.AutoComplete', () => run(city));
+  }
+}
+
+// 关闭提示栏（供地图点击等外部事件调用）
+function closeSuggestions() {
+  showSuggestions.value = false;
+}
+
+// 监听输入框内容变化，触发防抖搜索
+watch(placeSearchQuery, (newVal) => {
+  handleSearchInput(newVal);
+});
 
 // 初始化地图
 function initMap() {
@@ -736,11 +1098,17 @@ function loadAMapApi() {
         return;
       }
 
+      // 配置 JS API 安全密钥（高德 2.0 要求：未配置时 AutoComplete/Geocoder 等服务类插件会失败）
+      const securityCode = import.meta.env.VITE_AMAP_SECURITY_CODE;
+      if (securityCode) {
+        (window as any)._AMapSecurityConfig = { securityJsCode: securityCode };
+      }
+
       // 使用高德地图官方的JS API Loader
       AMapLoader.load({
         key: apiKey, // 申请好的Web端开发者Key
         version: '2.0', // 指定要加载的JSAPI的版本
-        plugins: ['AMap.Scale', 'AMap.HawkEye', 'AMap.Geolocation'], // 插件列表
+        plugins: ['AMap.Scale', 'AMap.HawkEye', 'AMap.Geolocation', 'AMap.Geocoder', 'AMap.AutoComplete'], // 插件列表
       })
         .then((AMap) => {
         // 将AMap对象挂载到window对象上，以便其他地方可以访问
@@ -770,6 +1138,16 @@ onMounted(async () => {
 });
 
 onUnmounted(() => {
+  // 清理搜索防抖定时器
+  if (searchDebounceTimer) {
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = null;
+  }
+  // 清理搜索标记
+  if (mapInstance && searchMarker) {
+    mapInstance.remove(searchMarker);
+    searchMarker = null;
+  }
   // 清理点击标记
   clearClickMarker();
   if (mapInstance) {
@@ -964,41 +1342,137 @@ onUnmounted(() => {
     <div class="right-panel">
       <div id="excel-geolocation-map" ref="mapContainerRef" class="map-container" />
 
+      <!-- 地点搜索框浮层（与高德首页风格一致，左上角 banner） -->
+      <div class="search-overlay">
+        <div class="search-input-row">
+          <CInputText
+            v-model:value="placeSearchQuery"
+            :placeholder="t('tools.excelGeolocationMarker.placeSearchPlaceholder')"
+            @keydown="handleSearchKeydown"
+            class="place-search-input"
+            autocomplete="off"
+            raw-text
+            clearable
+          />
+          <CButton type="primary" size="small" @click="searchAndLocate">
+            {{ t('tools.excelGeolocationMarker.searchButton') }}
+          </CButton>
+        </div>
+
+        <!-- 地点提示下拉框 -->
+        <div v-if="showSuggestions" class="suggestions-dropdown">
+          <div v-if="isSearching" class="search-status-tip">
+            {{ t('tools.excelGeolocationMarker.searching') }}
+          </div>
+          <template v-else-if="filteredSuggestions.length > 0">
+            <div
+              v-for="(suggestion, index) in filteredSuggestions"
+              :key="suggestion.uid || index"
+              class="suggestion-item"
+              :class="{ 'suggestion-active': index === activeSuggestionIndex }"
+              @click="selectSuggestion(suggestion)"
+              @mouseenter="activeSuggestionIndex = index"
+            >
+              <div class="suggestion-name" v-html="highlightKeyword(suggestion.name)"></div>
+              <div v-if="suggestion.district" class="suggestion-district">{{ suggestion.district }}</div>
+            </div>
+          </template>
+          <div v-else-if="showNoResults" class="search-status-tip">
+            {{ t('tools.excelGeolocationMarker.noResults') }}
+          </div>
+        </div>
+
+        <div v-if="searchError" class="search-error-tip">
+          {{ searchError }}
+        </div>
+
+        <!-- 坐标结果面板（点击点或搜索结果，放在搜索框下方） -->
+        <div v-if="clickedCoordinates" class="click-info-panel" role="region" aria-label="坐标结果">
+          <div class="info-header">
+            <IconMdiMapMarker class="info-header-icon" />
+            <span class="info-title">坐标结果</span>
+            <button
+              class="info-close-btn"
+              title="清除标记"
+              aria-label="清除标记"
+              @click="clearClickMarker"
+            >
+              <IconMdiClose />
+            </button>
+          </div>
+
+          <div class="info-coords">
+            <div class="coordinate-item">
+              <span class="coordinate-label">WGS84</span>
+              <span
+                class="coordinate-value"
+                :title="`${clickedCoordinates.WGS84.lng.toFixed(6)}, ${clickedCoordinates.WGS84.lat.toFixed(6)}`"
+              >{{ clickedCoordinates.WGS84.lng.toFixed(6) }},{{ clickedCoordinates.WGS84.lat.toFixed(6) }}</span>
+              <CButton
+                size="small"
+                class="copy-btn"
+                :class="{ 'is-copied': isWGS84Copied }"
+                aria-label="复制 WGS84 坐标"
+                @click="copyCoordinate('WGS84')"
+              >
+                <template #icon>
+                  <IconMdiCheck v-if="isWGS84Copied" />
+                  <IconMdiContentCopy v-else />
+                </template>
+                {{ isWGS84Copied ? '已复制' : '复制' }}
+              </CButton>
+            </div>
+
+            <div class="coordinate-item">
+              <span class="coordinate-label">GCJ02</span>
+              <span
+                class="coordinate-value"
+                :title="`${clickedCoordinates.GCJ02.lng.toFixed(6)}, ${clickedCoordinates.GCJ02.lat.toFixed(6)}`"
+              >{{ clickedCoordinates.GCJ02.lng.toFixed(6) }},{{ clickedCoordinates.GCJ02.lat.toFixed(6) }}</span>
+              <CButton
+                size="small"
+                class="copy-btn"
+                :class="{ 'is-copied': isGCJ02Copied }"
+                aria-label="复制 GCJ02 坐标"
+                @click="copyCoordinate('GCJ02')"
+              >
+                <template #icon>
+                  <IconMdiCheck v-if="isGCJ02Copied" />
+                  <IconMdiContentCopy v-else />
+                </template>
+                {{ isGCJ02Copied ? '已复制' : '复制' }}
+              </CButton>
+            </div>
+
+            <div class="coordinate-item">
+              <span class="coordinate-label">BD09</span>
+              <span
+                class="coordinate-value"
+                :title="`${clickedCoordinates.BD09.lng.toFixed(6)}, ${clickedCoordinates.BD09.lat.toFixed(6)}`"
+              >{{ clickedCoordinates.BD09.lng.toFixed(6) }},{{ clickedCoordinates.BD09.lat.toFixed(6) }}</span>
+              <CButton
+                size="small"
+                class="copy-btn"
+                :class="{ 'is-copied': isBD09Copied }"
+                aria-label="复制 BD09 坐标"
+                @click="copyCoordinate('BD09')"
+              >
+                <template #icon>
+                  <IconMdiCheck v-if="isBD09Copied" />
+                  <IconMdiContentCopy v-else />
+                </template>
+                {{ isBD09Copied ? '已复制' : '复制' }}
+              </CButton>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- 设备定位状态提示 -->
       <div v-if="isLocating || locatingMessage" class="locating-status" :class="{ 'is-loading': isLocating }">
         <IconMdiLoading v-if="isLocating" class="locating-icon spinning" />
         <IconMdiMapMarker v-else class="locating-icon" />
         <span>{{ locatingMessage }}</span>
-      </div>
-
-      <!-- 点击位置坐标信息面板 -->
-      <div v-if="clickCoords" class="click-info-panel">
-        <div class="info-header">
-          <IconMdiMapMarker class="info-header-icon" />
-          <span>点击位置坐标</span>
-          <button class="info-close-btn" title="清除标记" @click="clearClickMarker">
-            <IconMdiClose />
-          </button>
-        </div>
-        <div class="info-content">
-          <span class="coord-value" :title="`${clickCoords.lat} ${clickCoords.lng}`">
-            {{ clickCoords.lat }} {{ clickCoords.lng }}
-          </span>
-          <CButton
-            size="small"
-            :type="copySuccess ? 'primary' : 'default'"
-            @click="copyCoordinates"
-          >
-            <template #icon>
-              <IconMdiCheck v-if="copySuccess" />
-              <IconMdiContentCopy v-else />
-            </template>
-            {{ copySuccess ? '已复制' : '复制' }}
-          </CButton>
-        </div>
-        <div v-if="copySuccess" class="copy-feedback">
-          坐标已复制到剪贴板
-        </div>
       </div>
     </div>
   </div>
@@ -1349,6 +1823,94 @@ onUnmounted(() => {
   position: relative;
 }
 
+/* ============ 地点搜索框浮层 ============ */
+.search-overlay {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 8px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  width: 320px;
+}
+
+.search-input-row {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+}
+
+.place-search-input {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* 地点提示下拉框 */
+.suggestions-dropdown {
+  position: relative;
+  margin-top: 4px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.suggestion-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #f5f5f5;
+  transition: background-color 0.15s ease;
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.suggestion-item:hover,
+.suggestion-item.suggestion-active {
+  background-color: #f0f7ff;
+}
+
+.suggestion-name {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+.suggestion-name :deep(.suggestion-highlight) {
+  color: #2e8b57;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.suggestion-district {
+  font-size: 12px;
+  color: #999;
+  margin-top: 2px;
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+.search-status-tip {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #999;
+  text-align: center;
+}
+
+.search-error-tip {
+  padding: 6px 12px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #e74c3c;
+  text-align: left;
+}
+
 /* 设备定位状态提示 */
 .locating-status {
   position: absolute;
@@ -1387,18 +1949,24 @@ onUnmounted(() => {
   to { transform: rotate(360deg); }
 }
 
-/* 点击位置坐标信息面板 */
+/* ============ 坐标结果面板（位于搜索框下方，与 geolocation-marker 工具风格统一） ============ */
 .click-info-panel {
-  position: absolute;
-  bottom: 20px;
-  right: 20px;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-  padding: 12px 14px;
-  z-index: 1000;
-  min-width: 260px;
-  max-width: 360px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+  box-sizing: border-box;
+  animation: click-panel-in 0.2s ease-out;
+}
+
+@keyframes click-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .info-header {
@@ -1407,16 +1975,19 @@ onUnmounted(() => {
   gap: 6px;
   font-size: 12px;
   color: #909399;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   font-weight: 600;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f0f0;
 }
 
 .info-header-icon {
   font-size: 16px;
-  color: #FF3B30;
+  color: #409eff;
+  flex-shrink: 0;
 }
 
-.info-header span {
+.info-title {
   flex: 1;
 }
 
@@ -1424,8 +1995,8 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   padding: 0;
   border: none;
   background: transparent;
@@ -1433,7 +2004,8 @@ onUnmounted(() => {
   cursor: pointer;
   color: #909399;
   font-size: 14px;
-  transition: background-color 0.2s, color 0.2s;
+  flex-shrink: 0;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
 }
 
 .info-close-btn:hover {
@@ -1441,28 +2013,81 @@ onUnmounted(() => {
   color: #f56c6c;
 }
 
-.info-content {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.info-close-btn:focus-visible {
+  outline: none;
+  background: #f5f5f5;
+  color: #f56c6c;
+  box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.5);
 }
 
-.coord-value {
+.info-coords {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.coordinate-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.coordinate-label {
+  font-weight: 600;
+  color: #606266;
+  width: 52px;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.coordinate-value {
   flex: 1;
   font-family: 'Courier New', Consolas, monospace;
-  font-size: 14px;
+  font-size: 13px;
   color: #303133;
-  font-weight: 600;
+  font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.2px;
+  min-width: 0;
 }
 
-.copy-feedback {
-  margin-top: 8px;
-  font-size: 12px;
+/* 复制按钮：与 geolocation-marker 工具保持一致的浅蓝绿风格 */
+.info-coords :deep(.copy-btn) {
+  flex-shrink: 0;
+  background-color: #f0f9ff;
+  border-color: #b3d8ff;
+  color: #2e8b57;
+}
+
+.info-coords :deep(.copy-btn:hover) {
+  background-color: #e1f3ef;
+  border-color: #2e8b57;
+  color: #2e8b57;
+}
+
+.info-coords :deep(.copy-btn:focus-visible) {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.5);
+}
+
+/* 复制成功状态：强调绿色反馈 */
+.info-coords :deep(.copy-btn.is-copied) {
+  background-color: #f0f9eb;
+  border-color: #67c23a;
   color: #67c23a;
-  text-align: center;
+}
+
+/* 响应式：小屏幕下坐标项允许换行，避免溢出 */
+@media (max-width: 768px) {
+  .coordinate-item {
+    flex-wrap: wrap;
+  }
+
+  .coordinate-value {
+    min-width: 120px;
+  }
 }
 </style>
