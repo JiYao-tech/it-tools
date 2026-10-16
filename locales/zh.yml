@@ -1541,8 +1541,8 @@ tools:
     asciiArtLabel: 'ASCII艺术文字:'
 
   excelGeolocationMarker:
-    title: Excel地理位置标记器
-    description: 从Excel文件读取位置数据并在地图上显示标记
+    title: Excel坐标标记器
+    description: 从Excel文件读取坐标数据并在地图上显示标记
     uploadSectionTitle: 文件上传
     dropOrClickToUpload: 拖拽Excel文件到此处或点击选择
     selectFile: 选择文件
@@ -1595,8 +1595,8 @@ tools:
   
   # Missing translation keys added to resolve console warnings
   excel-geolocation-marker:
-    title: Excel地理位置标记器
-    description: 从Excel文件读取位置数据并在地图上显示标记
+    title: Excel坐标标记器
+    description: 从Excel文件读取坐标数据并在地图上显示标记
   
   coordinate-converter:
     title: 坐标转换器
