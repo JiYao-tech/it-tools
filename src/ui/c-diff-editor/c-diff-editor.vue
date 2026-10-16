@@ -11,6 +11,7 @@ const { options } = toRefs(props);
 
 const editorContainer = ref<HTMLElement | null>(null);
 let editor: monaco.editor.IStandaloneDiffEditor | null = null;
+let resizeObserver: ResizeObserver | null = null;
 
 monaco.editor.defineTheme('it-tools-dark', {
   base: 'vs-dark',
@@ -44,16 +45,14 @@ watch(
   { immediate: true, deep: true },
 );
 
-useResizeObserver(editorContainer, () => {
-  editor?.layout();
-});
-
 onMounted(() => {
-  if (!editorContainer.value) {
+  // vue-tsc 1.8 对模板 ref 的类型推断与 lib.dom 类型存在结构性冲突，此处显式收窄
+  const container = editorContainer.value as unknown as HTMLElement | null;
+  if (!container) {
     return;
   }
 
-  editor = monaco.editor.createDiffEditor(editorContainer.value, {
+  editor = monaco.editor.createDiffEditor(container, {
     originalEditable: true,
     minimap: {
       enabled: false,
@@ -64,6 +63,19 @@ onMounted(() => {
     original: monaco.editor.createModel(t('ui.cDiffEditor.originalText'), 'txt'),
     modified: monaco.editor.createModel(t('ui.cDiffEditor.modifiedText'), 'txt'),
   });
+
+  // 监听容器尺寸变化，重新布局编辑器
+  resizeObserver = new ResizeObserver(() => {
+    editor?.layout();
+  });
+  resizeObserver.observe(container);
+});
+
+onUnmounted(() => {
+  resizeObserver?.disconnect();
+  resizeObserver = null;
+  editor?.dispose();
+  editor = null;
 });
 </script>
 

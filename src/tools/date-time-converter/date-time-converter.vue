@@ -182,7 +182,7 @@ function formatDateUsingFormatter(formatter: (date: Date) => string, date?: Date
       label-align="right"
       :value="formatDateUsingFormatter(fromDate, normalizedDate)"
       :placeholder="t('tools.date-converter.invalidDate')"
-      :test-id="name"
+      :test-id="t(`tools.date-converter.${name}`)"
       readonly
       mt-2
     />

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { RouterView, useRoute } from 'vue-router';
 import { syncRef } from '@vueuse/core';
-import { NGlobalStyle, NMessageProvider, NNotificationProvider, darkTheme, zhCN, dateZhCN, enUS, dateEnUS } from 'naive-ui';
+import { NGlobalStyle, NMessageProvider, NNotificationProvider, darkTheme, dateEnUS, dateZhCN, enUS, zhCN } from 'naive-ui';
 import { darkThemeOverrides, lightThemeOverrides } from './themes';
 import { layouts } from './layouts';
 import { useStyleStore } from './stores/style.store';
@@ -16,14 +16,16 @@ const themeOverrides = computed(() => (styleStore.isDarkTheme ? darkThemeOverrid
 const { locale } = useI18n();
 
 const nLocale = computed(() => {
-  if (locale.value === 'zh')
+  if (locale.value === 'zh') {
     return zhCN;
+  }
   return enUS;
 });
 
 const nDateLocale = computed(() => {
-  if (locale.value === 'zh')
+  if (locale.value === 'zh') {
     return dateZhCN;
+  }
   return dateEnUS;
 });
 
@@ -31,13 +33,13 @@ const nDateLocale = computed(() => {
 const urlParams = new URLSearchParams(window.location.search);
 const urlLang = urlParams.get('lang');
 
-// Set locale based on URL parameter first, otherwise default to Chinese, then browser language
+// Set locale based on URL parameter first, otherwise detect from browser language
 if (urlLang && ['en', 'zh', 'de', 'es', 'fr', 'no', 'pt', 'ru', 'uk', 'vi'].includes(urlLang)) {
   locale.value = urlLang;
 }
 else {
-  // Default to Chinese, but check browser language if it's Chinese
-  const browserLang = navigator.language.startsWith('zh') ? 'zh' : 'zh';
+  // Chinese browsers default to Chinese, others fall back to English
+  const browserLang = navigator.language.startsWith('zh') ? 'zh' : 'en';
   locale.value = browserLang;
 }
 

@@ -157,6 +157,13 @@ tools:
     gcj02Label: GCJ02
     bd09Label: BD09
     locateButton: Locate
+    placeSearchPlaceholder: Search places, bus stops, metro stations
+    searchButton: Search
+    searching: Searching...
+    noResults: No results found
+    searchError: Search failed, please try again later
+    placeNotFound: Location not found
+    placeSearchRequired: Please enter a place name
   geolocation-marker:
     title: Geolocation Marker
     description: Locate coordinates on map with support for multiple coordinate systems (WGS84, GCJ02, BD09)
