@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { RouterView, useRoute } from 'vue-router';
-import { syncRef } from '@vueuse/core';
 import { NGlobalStyle, NMessageProvider, NNotificationProvider, darkTheme, dateEnUS, dateZhCN, enUS, zhCN } from 'naive-ui';
 import { darkThemeOverrides, lightThemeOverrides } from './themes';
 import { layouts } from './layouts';
@@ -13,7 +12,7 @@ const styleStore = useStyleStore();
 const theme = computed(() => (styleStore.isDarkTheme ? darkTheme : null));
 const themeOverrides = computed(() => (styleStore.isDarkTheme ? darkThemeOverrides : lightThemeOverrides));
 
-const { locale } = useI18n();
+const { locale, availableLocales } = useI18n();
 
 const nLocale = computed(() => {
   if (locale.value === 'zh') {
@@ -29,24 +28,37 @@ const nDateLocale = computed(() => {
   return dateEnUS;
 });
 
-// Set initial locale based on URL parameters before syncing with storage
-const urlParams = new URLSearchParams(window.location.search);
-const urlLang = urlParams.get('lang');
+// 语言优先级：URL 参数 > 本地存储 > 浏览器语言
+const browserLocale = navigator.language.startsWith('zh') ? 'zh' : 'en';
+const localeStorage = useStorage<string>('locale', browserLocale);
+const urlLang = new URLSearchParams(window.location.search).get('lang');
 
-// Set locale based on URL parameter first, otherwise detect from browser language
-if (urlLang && ['en', 'zh', 'de', 'es', 'fr', 'no', 'pt', 'ru', 'uk', 'vi'].includes(urlLang)) {
+// vue-i18n 的 useI18n() 在这里返回的是普通数组，不是 ref
+function isSupportedLocale(value: string | null | undefined): value is string {
+  return !!value && (availableLocales as readonly string[]).includes(value);
+}
+
+if (isSupportedLocale(urlLang)) {
   locale.value = urlLang;
+}
+else if (isSupportedLocale(localeStorage.value)) {
+  locale.value = localeStorage.value;
 }
 else {
   // Chinese browsers default to Chinese, others fall back to English
-  const browserLang = navigator.language.startsWith('zh') ? 'zh' : 'en';
-  locale.value = browserLang;
+  locale.value = browserLocale;
 }
 
-syncRef(
-  locale,
-  useStorage('locale', locale),
-);
+watch(locale, (value) => {
+  localeStorage.value = value;
+});
+
+// 其他标签页切换语言时同步过来
+watch(localeStorage, (value) => {
+  if (isSupportedLocale(value) && value !== locale.value) {
+    locale.value = value;
+  }
+});
 </script>
 
 <template>
