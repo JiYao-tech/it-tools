@@ -1601,3 +1601,35 @@ tools:
   coordinate-converter:
     title: Coordinate Converter
     description: Convert coordinates between WGS84, GCJ02, and BD09 coordinate systems
+
+configBackup:
+  button: 'Backup and restore configuration'
+  title: 'Backup and restore'
+  subtitle: 'Favorites, their order and preferences are stored in this browser only'
+  close: 'Close'
+  hint: 'Favorites, their order and preferences live in this browser. Clearing site data removes them permanently, so keep an exported file somewhere safe.'
+  current: 'Current configuration'
+  favoritesCount: '{count} favorite tools'
+  locale: 'Language'
+  theme: 'Theme'
+  themeAuto: 'System'
+  themeLight: 'Light'
+  themeDark: 'Dark'
+  menuCollapsed: 'Side menu collapsed'
+  collapsedCategories: 'Collapsed categories'
+  yes: 'Yes'
+  no: 'No'
+  export: 'Export'
+  import: 'Import'
+  exported: 'Configuration exported to {filename}'
+  importPreview: 'Ready to import'
+  replaceWarning: 'Importing replaces the configuration of this browser, then the page reloads.'
+  confirmImport: 'Replace and reload'
+  cancel: 'Cancel'
+  errors:
+    invalid-json: 'This file is not valid JSON'
+    invalid-format: 'This file is not an IT-Tools configuration backup'
+    unsupported-version: 'This backup was created by a newer version of IT-Tools'
+    read-failed: 'The selected file could not be read'
+    write-failed: 'Could not write to the browser storage, it may be disabled'
+

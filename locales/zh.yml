@@ -1601,3 +1601,34 @@ tools:
   coordinate-converter:
     title: 坐标转换器
     description: 在WGS84、GCJ02和BD09坐标系之间转换坐标
+
+configBackup:
+  button: '备份与恢复配置'
+  title: '备份与恢复配置'
+  subtitle: '收藏、收藏顺序和偏好只保存在当前浏览器中'
+  close: '关闭'
+  hint: '收藏、收藏顺序和偏好设置只保存在当前浏览器里，清除站点数据会一并删除且无法恢复，建议导出一份文件备份。'
+  current: '当前配置'
+  favoritesCount: '收藏 {count} 个工具'
+  locale: '语言'
+  theme: '主题'
+  themeAuto: '跟随系统'
+  themeLight: '浅色'
+  themeDark: '深色'
+  menuCollapsed: '侧边菜单折叠'
+  collapsedCategories: '已折叠分类'
+  yes: '是'
+  no: '否'
+  export: '导出配置'
+  import: '导入配置'
+  exported: '配置已导出：{filename}'
+  importPreview: '可导入'
+  replaceWarning: '导入会覆盖当前浏览器中的配置，完成后页面将自动刷新。'
+  confirmImport: '覆盖并刷新'
+  cancel: '取消'
+  errors:
+    invalid-json: '该文件不是有效的 JSON'
+    invalid-format: '该文件不是 IT-Tools 的配置文件'
+    unsupported-version: '该备份由更新版本的 IT-Tools 生成'
+    read-failed: '无法读取所选文件'
+    write-failed: '无法写入浏览器存储，可能已被禁用'
