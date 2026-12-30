@@ -16,18 +16,18 @@ export const configBackupColorSchemes = ['auto', 'light', 'dark'] as const;
 export type ConfigBackupColorScheme = typeof configBackupColorSchemes[number];
 
 export interface ConfigBackupSettings {
-  locale?: string;
-  colorScheme?: ConfigBackupColorScheme;
-  isMenuCollapsed?: boolean;
-  collapsedCategories?: Record<string, boolean>;
+  locale?: string
+  colorScheme?: ConfigBackupColorScheme
+  isMenuCollapsed?: boolean
+  collapsedCategories?: Record<string, boolean>
 }
 
 export interface ConfigBackup {
-  app: typeof configBackupAppId;
-  version: number;
-  exportedAt: string;
-  favorites: string[];
-  settings: ConfigBackupSettings;
+  app: typeof configBackupAppId
+  version: number
+  exportedAt: string
+  favorites: string[]
+  settings: ConfigBackupSettings
 }
 
 export type ConfigBackupErrorCode = 'invalid-json' | 'invalid-format' | 'unsupported-version';
